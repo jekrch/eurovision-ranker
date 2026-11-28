@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
 
+import GroupUsernameNudge from './GroupUsernameNudge';
 import { useAppDispatch } from '../../../../hooks/stateHooks';
 import { upsertGroup } from '../../../../redux/rootSlice';
 import { createGroup } from '../../../../utilities/api/groups';
@@ -57,6 +58,8 @@ const CreateGroupModal: React.FC<{
 
   return (
     <NestedSheet onClose={onClose} title="New group">
+      {/* Outside the form: the username field saves on Enter. */}
+      <GroupUsernameNudge className="mb-3" />
       <form onSubmit={submit} className="space-y-3">
         <label className="block">
           <span className={`${sectionLabel} block mb-1`}>Name</span>

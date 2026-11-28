@@ -7,7 +7,6 @@ export type AuthStatus = 'idle' | 'loading' | 'error';
 
 export interface LoadedAuthor {
   username?: string;
-  email?: string;
   userId?: string;
 }
 

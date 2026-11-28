@@ -14,6 +14,7 @@ import GroupAvatar from './GroupAvatar';
 import GroupInvitesSection from './GroupInvitesSection';
 import GroupMembersSection from './GroupMembersSection';
 import GroupSharedRankingsSection from './GroupSharedRankingsSection';
+import GroupUsernameNudge from './GroupUsernameNudge';
 import { useGroupDetail } from './useGroupDetail';
 import { Group } from '../../../../utilities/api/types';
 import GlobalConfirmationModal from '../../GlobalConfirmationModal';
@@ -132,6 +133,8 @@ const GroupDetailView: React.FC<{
           </div>
         </div>
       </div>
+
+      <GroupUsernameNudge />
 
       {/* Members */}
       <GroupMembersSection detail={detail} user={d.user} />

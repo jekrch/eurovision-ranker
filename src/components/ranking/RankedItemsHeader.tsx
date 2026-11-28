@@ -57,7 +57,7 @@ const RankedItemsHeader: React.FC<IRankedItemsHeaderProps> = ({
   // it over as their own working copy.
   const isPristineLoaded = !!(loadedAuthor && currentRankingId && !isDirty);
   const isOwnLoaded = !!(loadedAuthor && user && loadedAuthor.userId === user.id);
-  const authorLabel = loadedAuthor?.username || loadedAuthor?.email;
+  const authorLabel = loadedAuthor?.username;
 
   useEffect(() => {
     if (activeTab === 0) {

@@ -59,7 +59,7 @@ const GroupSharedRankingsSection: React.FC<{
                     {r.name || <span className="italic text-(--er-text-subtle)">Untitled</span>}
                   </div>
                   <div className="text-[10px] text-(--er-text-subtle)">
-                    {r.owner_email}
+                    {mine ? 'You' : r.owner_username || 'Member'}
                     {r.year
                       ? ` · ${formatContestYear(storedRankingContest(r.ranking ?? ''), r.year)}`
                       : ''}

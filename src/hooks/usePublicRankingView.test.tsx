@@ -30,7 +30,6 @@ const savedRanking = (overrides = {}) => ({
   ranking: 'r=abc&v=f-t',
   year: 2023,
   author_username: 'sigrit',
-  author_email: 'sigrit@example.com',
   user_id: 'u9',
   ...overrides,
 });
@@ -76,7 +75,6 @@ describe('opening a shared ranking', () => {
 
     expect(store.getState().auth.loadedAuthor).toEqual({
       username: 'sigrit',
-      email: 'sigrit@example.com',
       userId: 'u9',
     });
   });

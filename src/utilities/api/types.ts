@@ -22,9 +22,8 @@ export interface UserRanking {
   created_at?: string;
   updated_at?: string;
   // Read-only author attribution, only present on single-ranking reads
-  // (load-by-id). Username is preferred; email is the fallback.
+  // (load-by-id). Absent when the author hasn't set a username.
   author_username?: string;
-  author_email?: string;
 }
 
 export interface CreateRankingPayload {
@@ -61,7 +60,8 @@ export type GroupRole = 'owner' | 'member';
 
 export interface GroupMember {
   user_id: string;
-  email: string;
+  // Absent when the member hasn't set a username. Emails are never shared.
+  username?: string;
   role: GroupRole;
   joined_at: string;
 }
@@ -101,7 +101,8 @@ export interface GroupInvitePreview {
 }
 
 export interface SharedRanking extends UserRanking {
-  owner_email: string;
+  // Absent when the owner hasn't set a username.
+  owner_username?: string;
   shared_at: string;
 }
 

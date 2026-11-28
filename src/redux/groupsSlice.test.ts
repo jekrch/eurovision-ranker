@@ -29,7 +29,7 @@ const group = (overrides: Partial<Group> = {}): Group => ({
 
 const member = (id: string): GroupMember => ({
   user_id: id,
-  email: `${id}@x.c`,
+  username: `name-${id}`,
   role: 'member',
   joined_at: '2026-01-01',
 });

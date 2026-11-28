@@ -12,6 +12,7 @@ import { setGroups } from '../../../redux/rootSlice';
 import { AppState } from '../../../redux/store';
 import { acceptInvite, previewInvite } from '../../../utilities/api/groups';
 import { ApiError, GroupInvitePreview } from '../../../utilities/api/types';
+import GroupUsernameNudge from '../config/groups/GroupUsernameNudge';
 import Modal from '../Modal';
 import ModalHeader from '../ModalHeader';
 
@@ -188,14 +189,17 @@ const JoinGroupModal: React.FC<JoinGroupModalProps> = ({
                 </button>
               </>
             ) : (
-              <button
-                type="button"
-                onClick={handleAccept}
-                disabled={accepting}
-                className={primaryBtn}
-              >
-                {accepting ? 'Joining…' : `Join ${preview.group_name}`}
-              </button>
+              <>
+                <GroupUsernameNudge />
+                <button
+                  type="button"
+                  onClick={handleAccept}
+                  disabled={accepting}
+                  className={primaryBtn}
+                >
+                  {accepting ? 'Joining…' : `Join ${preview.group_name}`}
+                </button>
+              </>
             )}
             <button type="button" onClick={onClose} className={secondaryBtn}>
               Not now

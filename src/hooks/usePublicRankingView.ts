@@ -77,7 +77,6 @@ export function usePublicRankingView({
       dispatch(
         setLoadedAuthor({
           username: full.author_username,
-          email: full.author_email,
           userId: full.user_id,
         }),
       );

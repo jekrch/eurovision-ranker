@@ -26,10 +26,10 @@ const UnrankedEmptyState: React.FC<UnrankedEmptyStateProps> = ({
   onShowRanking,
   onOpenGlobalSearch,
 }) => (
-  <div className="m-2">
+  <div className="mx-1.5 my-2 sm:m-2">
     <div
       className={classNames(
-        'flex flex-col items-center gap-2 rounded-card border px-3 pt-4 pb-3 text-center',
+        'flex flex-col items-center gap-3 rounded-card border px-2.5 pt-5 pb-2.5 text-center sm:px-3',
         'bg-(--er-card-surface) transition-[border-color,background-color] duration-200 ease-(--er-view-ease)',
         isDraggingOver
           ? 'border-(--er-border-secondary) bg-(--er-surface-tertiary)'
@@ -38,22 +38,22 @@ const UnrankedEmptyState: React.FC<UnrankedEmptyStateProps> = ({
     >
       <FontAwesomeIcon icon={faCircleCheck} className="text-2xl text-(--er-text-tertiary)" />
 
-      <div>
+      <div className="px-1 text-balance">
         <div className="text-sm font-bold text-(--er-text-secondary) leading-tight">
           All countries ranked
         </div>
-        <div className="mt-1 text-xs text-(--er-text-subtle) whitespace-normal">
+        <div className="mt-1.5 text-xs leading-snug text-(--er-text-subtle) whitespace-normal">
           {isDraggingOver ? 'Drop to unrank it' : 'Drag one back here to unrank it'}
         </div>
       </div>
 
       {(onShowRanking || onOpenGlobalSearch) && (
-        <div className="mt-1 flex w-full flex-col gap-1.5">
+        <div className="flex w-full flex-col gap-2">
           {onShowRanking && (
             <Button
               variant="primary"
               size="sm"
-              className="w-full h-auto! min-h-[1.875rem] py-1.5 leading-tight"
+              className="w-full h-auto! min-h-8 px-2! py-1.5 leading-tight whitespace-nowrap"
               icon={faArrowRight}
               onClick={onShowRanking}
             >
@@ -64,11 +64,14 @@ const UnrankedEmptyState: React.FC<UnrankedEmptyStateProps> = ({
             <Button
               variant="neutral"
               size="sm"
-              className="w-full h-auto! min-h-[1.875rem] py-1.5 leading-tight"
+              className="w-full h-auto! min-h-8 px-2! py-1.5 leading-tight whitespace-nowrap"
               icon={faGlobe}
               onClick={onOpenGlobalSearch}
             >
-              Add from other years
+              {/* the short label keeps the button to one line in the
+                  narrow phone column */}
+              <span className="sm:hidden">Other years</span>
+              <span className="hidden sm:inline">Add from other years</span>
             </Button>
           )}
         </div>

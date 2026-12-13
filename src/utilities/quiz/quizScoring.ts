@@ -1,3 +1,6 @@
+import { QUESTION_GROUP_META, QuizResult } from '../../data/quiz/quizTypes';
+import { QUIZ_YEARS } from './quizGenerator';
+
 /** Format an elapsed millisecond duration as m:ss (or h:mm:ss). */
 export const formatDuration = (ms: number): string => {
   const totalSec = Math.round(ms / 1000);
@@ -9,9 +12,6 @@ export const formatDuration = (ms: number): string => {
   }
   return `${m}:${String(s).padStart(2, '0')}`;
 };
-
-import { QUIZ_YEARS } from './quizGenerator';
-import { QUESTION_GROUP_META, QuizResult } from '../../data/quiz/quizTypes';
 
 /**
  * Format the selected quiz years compactly, collapsing blocks that are

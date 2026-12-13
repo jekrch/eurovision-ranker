@@ -1,4 +1,6 @@
 // @vitest-environment jsdom
+import { Contestant } from '../../data/Contestant';
+import { CountryContestant } from '../../data/CountryContestant';
 import {
   buildSrc,
   computePipGeom,
@@ -7,8 +9,6 @@ import {
   PIP_MAX_WIDTH,
   videoInfoFor,
 } from './videoPipShared';
-import { Contestant } from '../../data/Contestant';
-import { CountryContestant } from '../../data/CountryContestant';
 
 function countryContestant(
   overrides: { youtube?: string; artist?: string; song?: string; uid?: string; id?: string } = {},

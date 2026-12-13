@@ -1,6 +1,6 @@
+import { CountryContestant } from '../../data/CountryContestant';
 import { getAllCategoryRankingsFromUrl } from './categoryUrl';
 import { Category } from './types';
-import { CountryContestant } from '../../data/CountryContestant';
 
 /**
  * Reorders the provided rankedList according to the rankings for all provided categories.

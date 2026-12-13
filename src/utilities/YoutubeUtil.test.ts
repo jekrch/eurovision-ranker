@@ -1,3 +1,6 @@
+import { Contestant } from '../data/Contestant';
+import { Country } from '../data/Country';
+import { CountryContestant } from '../data/CountryContestant';
 import {
   generateYoutubePlaylistUrl,
   getYoutubeThumbnail,
@@ -5,9 +8,6 @@ import {
   getYouTubeVideoId,
   rankedHasAnyYoutubeLinks,
 } from './YoutubeUtil';
-import { Contestant } from '../data/Contestant';
-import { Country } from '../data/Country';
-import { CountryContestant } from '../data/CountryContestant';
 
 const mockRankedItems = [
   {

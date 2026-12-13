@@ -1,5 +1,7 @@
+import { faYoutube } from '@fortawesome/free-brands-svg-icons';
+import { faClone } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import React from 'react';
-import { FaYoutube, FaClone } from 'react-icons/fa';
 
 import { CountryContestant } from '../../../data/CountryContestant';
 import { VideoDock, VideoInfo } from '../../video/VideoPipContext';
@@ -44,7 +46,7 @@ const SongVideoTab: React.FC<SongVideoTabProps> = ({
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 rounded-md bg-(--er-surface-tertiary-70) hover:bg-(--er-interactive-secondary) border-[0.1em] border-(--er-border-tertiary) px-3 py-[0.35em] text-sm font-medium text-(--er-text-secondary) transition-colors"
         >
-          <FaYoutube className="text-lg text-[#FF0000]" />
+          <FontAwesomeIcon icon={faYoutube} className="text-lg text-[#FF0000]" />
           Watch on YouTube
         </a>
         <button
@@ -53,7 +55,7 @@ const SongVideoTab: React.FC<SongVideoTabProps> = ({
           title="Keep playing in a floating window"
           className="inline-flex items-center gap-2 rounded-md bg-(--er-surface-tertiary-70) hover:bg-(--er-interactive-secondary) border-[0.1em] border-(--er-border-tertiary) px-3 py-[0.35em] text-sm font-medium text-(--er-text-secondary) transition-colors"
         >
-          <FaClone className="text-base" />
+          <FontAwesomeIcon icon={faClone} className="text-base" />
           Pop out
         </button>
       </div>

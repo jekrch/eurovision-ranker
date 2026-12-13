@@ -1,18 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 
-import {
-  SHOW_ENG_LYRICS_KEY,
-  ACTIVE_TAB_KEY,
-  ROUND_ORDER,
-  RoundVotes,
-  SortKey,
-  TabKey,
-  formatLyrics,
-  isPresent,
-  readStickyTab,
-  resolveTab,
-  toNumber,
-} from './songModalUtils';
 import { countries } from '../../../data/Countries';
 import { CountryContestant } from '../../../data/CountryContestant';
 import { Vote } from '../../../data/Vote';
@@ -23,6 +10,19 @@ import { logger } from '../../../utilities/logger';
 import { fetchVotesForYear } from '../../../utilities/VoteRepository';
 import { getYouTubeVideoId } from '../../../utilities/YoutubeUtil';
 import { useVideoPip } from '../../video/VideoPipContext';
+import {
+  ACTIVE_TAB_KEY,
+  formatLyrics,
+  isPresent,
+  readStickyTab,
+  resolveTab,
+  ROUND_ORDER,
+  RoundVotes,
+  SHOW_ENG_LYRICS_KEY,
+  SortKey,
+  TabKey,
+  toNumber,
+} from './songModalUtils';
 
 type UseSongModalArgs = {
   isOpen: boolean;

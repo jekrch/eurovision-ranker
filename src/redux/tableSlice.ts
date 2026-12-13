@@ -1,12 +1,8 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 
-import {
-  setRankedItems,
-  setUnrankedItems,
-  appendCountriesToOtherCategories,
-} from './rootSlice';
-import { AppState } from './store';
 import { ContestantRow, TableState } from '../components/table/tableTypes';
+import { appendCountriesToOtherCategories, setRankedItems, setUnrankedItems } from './rootSlice';
+import { AppState } from './store';
 
 export interface TableSliceState {
   tableState: TableState;

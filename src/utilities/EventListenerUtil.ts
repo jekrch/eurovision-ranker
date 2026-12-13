@@ -1,6 +1,6 @@
-import { loadAllCategoryRankingsFromURL } from './UrlUtil';
 import { setShowUnranked } from '../redux/rootSlice';
 import { AppDispatch } from '../redux/store';
+import { loadAllCategoryRankingsFromURL } from './UrlUtil';
 
 export const setVh = () => {
   const vh = window.innerHeight * 0.01;

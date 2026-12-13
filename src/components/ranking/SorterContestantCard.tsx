@@ -1,11 +1,12 @@
+import { faPlay } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import classNames from 'classnames';
 import React from 'react';
-import { FaPlay } from 'react-icons/fa';
 
 import { CountryContestant } from '../../data/CountryContestant';
 import { useAppSelector } from '../../hooks/stateHooks';
 import { useImageFadeIn } from '../../hooks/useImageFadeIn';
-import { getYouTubeVideoId, getYoutubeThumbnail } from '../../utilities/YoutubeUtil';
+import { getYoutubeThumbnail, getYouTubeVideoId } from '../../utilities/YoutubeUtil';
 import { LazyLoadedFlag } from '../LazyFlag';
 import { useVideoPip } from '../video/VideoPipContext';
 
@@ -186,7 +187,11 @@ const SorterContestantCard: React.FC<SorterContestantCardProps> = ({
               // Enter on the link plays the video; it mustn't also pick the card
               onKeyDown={(e) => e.stopPropagation()}
             >
-              <FaPlay className="text-xs translate-x-px" aria-hidden="true" />
+              <FontAwesomeIcon
+                icon={faPlay}
+                className="text-xs translate-x-px"
+                aria-hidden="true"
+              />
             </a>
           )}
         </div>

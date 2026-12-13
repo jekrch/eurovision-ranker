@@ -1,7 +1,10 @@
-import { faUpload, faCircleInfo, faRotate } from '@fortawesome/free-solid-svg-icons';
+import { faCircleInfo, faRotate, faUpload } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import React from 'react';
 
+import { formatContestYear } from '../../../data/Contests';
+import { useAppSelector } from '../../../hooks/stateHooks';
+import { AppState } from '../../../redux/store';
 import GlobalConfirmationModal from '../GlobalConfirmationModal';
 import SignInPrompt from './cloud/SignInPrompt';
 import { sectionLabel } from './cloud/styles';
@@ -11,9 +14,6 @@ import SavedRankingRow from './saved/SavedRankingRow';
 import ShareWithGroupsSheet from './saved/ShareWithGroupsSheet';
 import { useSavedRankings } from './saved/useSavedRankings';
 import UsernameField from './UsernameField';
-import { formatContestYear } from '../../../data/Contests';
-import { useAppSelector } from '../../../hooks/stateHooks';
-import { AppState } from '../../../redux/store';
 
 interface SavedRankingsTabProps {
   openAuthModal: () => void;

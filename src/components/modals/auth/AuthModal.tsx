@@ -1,23 +1,23 @@
 import {
-  faRightToBracket,
-  faKey,
-  faUserPlus,
-  faShieldHalved,
   faArrowLeft,
+  faKey,
+  faRightToBracket,
+  faShieldHalved,
+  faUserPlus,
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import React from 'react';
 
+import { SegmentedControl } from '../../SegmentedControl';
 import Modal from '../Modal';
 import ModalHeader from '../ModalHeader';
 import { InviteAlert } from './AuthFormElements';
 import { tabBtn, tabThumb } from './authStyles';
 import { AuthView } from './authTypes';
 import LoginForm from './LoginForm';
-import { RegisterInitiateForm, RegisterCompleteForm } from './RegisterForm';
-import { ResetInitiateForm, ResetCompleteForm } from './ResetForm';
+import { RegisterCompleteForm, RegisterInitiateForm } from './RegisterForm';
+import { ResetCompleteForm, ResetInitiateForm } from './ResetForm';
 import { useAuthForms } from './useAuthForms';
-import { SegmentedControl } from '../../SegmentedControl';
 
 // re-exported for existing importers (e.g. App.tsx)
 export type { AuthTab, AuthView } from './authTypes';

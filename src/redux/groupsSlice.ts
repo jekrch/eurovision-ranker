@@ -1,7 +1,7 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
-import { logout } from './authSlice';
 import { Group, GroupInvite, SharedRanking } from '../utilities/api/types';
+import { logout } from './authSlice';
 
 export interface GroupsState {
   groups: Group[] | null;

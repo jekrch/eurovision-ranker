@@ -18,7 +18,6 @@ import {
 import classNames from 'classnames';
 import React, { useEffect, useState } from 'react';
 
-import SettingsSection, { settingsFieldLabel, settingsIntro } from './SettingsSection';
 import { contests } from '../../../data/Contests';
 import { countries, escCountries } from '../../../data/Countries';
 import { CountryContestant } from '../../../data/CountryContestant';
@@ -26,13 +25,13 @@ import { Vote } from '../../../data/Vote';
 import { useAppDispatch, useAppSelector } from '../../../hooks/stateHooks';
 import { selectActiveRankedItems } from '../../../redux/rankingSelectors';
 import {
+  assignVotesToContestants,
+  setRankedItems,
+  setShowComparison,
+  setShowPlace,
+  setShowThumbnail,
   setTheme,
   setVote,
-  setShowComparison,
-  setRankedItems,
-  assignVotesToContestants,
-  setShowThumbnail,
-  setShowPlace,
 } from '../../../redux/rootSlice';
 import { AppState } from '../../../redux/store';
 import { EXPORT_TYPE, getExportType } from '../../../utilities/export/ExportType';
@@ -53,6 +52,7 @@ import { Button } from '../../Button';
 import Checkbox from '../../Checkbox';
 import Dropdown from '../../Dropdown';
 import TooltipHelp from '../../TooltipHelp';
+import SettingsSection, { settingsFieldLabel, settingsIntro } from './SettingsSection';
 
 // Theme configuration with icons
 export const THEME_OPTIONS = [

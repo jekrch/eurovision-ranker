@@ -2,7 +2,11 @@
 import { DragDropContext } from '@hello-pangea/dnd';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import React from 'react';
-import { describe, it, expect, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+
+import { CountryContestant } from '../../data/CountryContestant';
+import { makeTestStore, storeWrapper } from '../../test/storeHarness';
+import RankedCountriesList from './RankedCountriesList';
 
 // YouTube side effects aren't relevant to a render smoke test.
 vi.mock('../../utilities/YoutubeUtil', () => ({ generateYoutubePlaylistUrl: vi.fn(() => '') }));
@@ -17,10 +21,6 @@ vi.mock('./IntroColumnWrapper', () => ({
   IntroColumnWrapper: () => <div data-testid="intro-column" />,
   preloadIntroColumn: () => {},
 }));
-
-import RankedCountriesList from './RankedCountriesList';
-import { CountryContestant } from '../../data/CountryContestant';
-import { makeTestStore, storeWrapper } from '../../test/storeHarness';
 
 const cc = (id: string): CountryContestant =>
   ({

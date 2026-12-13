@@ -1,7 +1,7 @@
 import { useLayoutEffect } from 'react';
 
-import { useAppSelector } from './stateHooks';
 import { THEME_OPTIONS } from '../components/modals/config/DisplayTab';
+import { useAppSelector } from './stateHooks';
 
 const DEFAULT_THEME_CODE = THEME_OPTIONS.find((t) => t.default)?.code || '';
 

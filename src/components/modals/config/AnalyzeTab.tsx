@@ -1,20 +1,19 @@
 import { faChartLine, faListOl, faPlus } from '@fortawesome/free-solid-svg-icons';
 import React, { useState } from 'react';
 
-import SettingsSection, { settingsIntro } from './SettingsSection';
 import { escCountries } from '../../../data/Countries';
 import { Country } from '../../../data/Country';
 import { CountryContestant } from '../../../data/CountryContestant';
 import { useAppDispatch, useAppSelector } from '../../../hooks/stateHooks';
 import { selectActiveRankedItems } from '../../../redux/rankingSelectors';
-import { setShowComparison, setCategoryRankingAtSlot } from '../../../redux/rootSlice';
+import { setCategoryRankingAtSlot, setShowComparison } from '../../../redux/rootSlice';
 import { AppState } from '../../../redux/store';
 import { saveCategories } from '../../../utilities/CategoryUtil';
 import { fetchCountryContestantsByYear } from '../../../utilities/ContestantRepository';
 import {
-  RankingComparison,
   findMostDissimilarLists,
   findMostSimilarLists,
+  RankingComparison,
 } from '../../../utilities/RankAnalyzer';
 import { getUrlParams, orderContestantsByRankingStr } from '../../../utilities/UrlUtil';
 import { sortByVotes } from '../../../utilities/VoteProcessor';
@@ -28,6 +27,7 @@ import { Button } from '../../Button';
 import Checkbox from '../../Checkbox';
 import Dropdown from '../../Dropdown';
 import TooltipHelp from '../../TooltipHelp';
+import SettingsSection, { settingsIntro } from './SettingsSection';
 
 const AnalyzeTab: React.FC = () => {
   const dispatch = useAppDispatch();

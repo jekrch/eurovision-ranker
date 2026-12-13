@@ -1,24 +1,24 @@
-import { fetchCountryContestantsByYear, getCountryContestantsByUids } from './ContestantRepository';
 import { ContestId, contests, sanitizeContest, sanitizeYear } from '../data/Contests';
 import { countries } from '../data/Countries';
 import { CountryContestant, createCountryContestant } from '../data/CountryContestant';
-import { parseCategoriesUrlParam } from './category/categoryUrl';
 import {
-  setName,
-  setContest,
-  setYear,
-  setRankedItems,
   setCategoryRankings,
-  setUnrankedItems,
+  setContest,
   setContestants,
-  setTheme,
-  setVote,
-  setShowComparison,
   setGlobalSearch,
-  setShowThumbnail,
+  setName,
+  setRankedItems,
+  setShowComparison,
   setShowPlace,
+  setShowThumbnail,
+  setTheme,
+  setUnrankedItems,
+  setVote,
+  setYear,
 } from '../redux/rootSlice';
 import { AppDispatch } from '../redux/store';
+import { parseCategoriesUrlParam } from './category/categoryUrl';
+import { fetchCountryContestantsByYear, getCountryContestantsByUids } from './ContestantRepository';
 
 export type UrlParams = {
   rankingName: string | null; // n

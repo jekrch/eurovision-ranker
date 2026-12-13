@@ -1,5 +1,5 @@
-import { logger } from './logger';
 import { CountryContestant } from '../data/CountryContestant';
+import { logger } from './logger';
 
 // state for a single merge step
 interface MergeStep {
@@ -408,7 +408,7 @@ export const getSortedItems = (state: SortState): CountryContestant[] => {
       `getSortedItems: final ranking count (${state.currentRanking?.length ?? 'undefined'}) mismatch vs original valid items (${originalValidCount}). Returning original items as fallback.`,
     );
     // fallback: return original items if ranking seems corrupt
-    return [...state.allItems.filter((item) => !!item?.uid)];
+    return state.allItems.filter((item) => !!item?.uid);
   }
   // return a copy to prevent external mutation
   return [...state.currentRanking];

@@ -1,10 +1,10 @@
 import { faHeart, faHouseUser } from '@fortawesome/free-solid-svg-icons';
 import React, { useEffect, useState } from 'react';
 
-import { hairline } from './modalStyles';
 import TabBar from '../TabBar';
 import TabButton from '../TabButton';
 import Modal from './Modal';
+import { hairline } from './modalStyles';
 
 type MainModalProps = {
   isOpen: boolean;

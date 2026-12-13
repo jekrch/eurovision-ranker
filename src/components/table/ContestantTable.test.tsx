@@ -1,6 +1,10 @@
 // @vitest-environment jsdom
 import { render, screen } from '@testing-library/react';
-import { describe, it, expect, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+
+import { makeTestStore, storeWrapper } from '../../test/storeHarness';
+import ContestantTable from './ContestantTable';
+import { ContestantRow } from './tableTypes';
 
 // Stub the I/O boundaries reached through useContestantTable et al. so the
 // component mounts without fetching the contestant CSV or rewriting the URL.
@@ -17,10 +21,6 @@ vi.mock('../../utilities/UrlUtil', () => ({
 // react-tooltip's mount effect probes CSS APIs that jsdom doesn't implement;
 // it's irrelevant to this smoke test, so render a no-op stub.
 vi.mock('../TooltipHelp', () => ({ default: () => null }));
-
-import ContestantTable from './ContestantTable';
-import { ContestantRow } from './tableTypes';
-import { makeTestStore, storeWrapper } from '../../test/storeHarness';
 
 const row = (id: string): ContestantRow => ({
   id,

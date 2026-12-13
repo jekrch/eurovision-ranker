@@ -3,9 +3,9 @@ import { act, render, screen } from '@testing-library/react';
 import React from 'react';
 import { describe, expect, it } from 'vitest';
 
-import GroupUsernameNudge from './GroupUsernameNudge';
 import { patchUser } from '../../../../redux/rootSlice';
 import { makeTestStore, storeWrapper } from '../../../../test/storeHarness';
+import GroupUsernameNudge from './GroupUsernameNudge';
 
 const renderNudge = (user: { id: string; email: string; username?: string } | null) => {
   const store = makeTestStore({ auth: { user } });

@@ -2,7 +2,7 @@
 import { faHeart, faHouseUser } from '@fortawesome/free-solid-svg-icons';
 import { fireEvent, render, screen } from '@testing-library/react';
 import React, { useState } from 'react';
-import { describe, it, expect, beforeAll } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 
 import TabBar from './TabBar';
 import TabButton from './TabButton';

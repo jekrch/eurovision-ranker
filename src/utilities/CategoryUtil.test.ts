@@ -1,6 +1,6 @@
-import { isValidCategoryName, reorderByAllWeightedRankings, Category } from './CategoryUtil';
-import { convertRankingsStrToArray } from './UrlUtil';
 import { CountryContestant } from '../data/CountryContestant';
+import { Category, isValidCategoryName, reorderByAllWeightedRankings } from './CategoryUtil';
+import { convertRankingsStrToArray } from './UrlUtil';
 
 vi.mock('./UrlUtil', () => ({
   convertRankingsStrToArray: vi.fn(),

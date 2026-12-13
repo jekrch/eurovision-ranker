@@ -14,9 +14,7 @@ interface SorterCompletionListProps {
  * completion screen for the sorter: a header plus the scrollable,
  * medal-colored final ranking list.
  */
-const SorterCompletionList: React.FC<SorterCompletionListProps> = ({
-  finalRanking,
-}) => {
+const SorterCompletionList: React.FC<SorterCompletionListProps> = ({ finalRanking }) => {
   return (
     <>
       {/* Fixed header content */}

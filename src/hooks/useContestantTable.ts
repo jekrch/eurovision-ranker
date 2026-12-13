@@ -1,7 +1,6 @@
 import Papa from 'papaparse';
-import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-import { useAppDispatch, useAppSelector } from './stateHooks';
 import { ContestantRow } from '../components/table/tableTypes';
 import { CountryContestant } from '../data/CountryContestant';
 import { selectActiveRankedItems } from '../redux/rankingSelectors';
@@ -19,6 +18,7 @@ import { getCountryContestantsByUids } from '../utilities/ContestantRepository';
 import { fetchContestantCsv } from '../utilities/CsvCache';
 import { logger } from '../utilities/logger';
 import { getUrlParam } from '../utilities/UrlUtil';
+import { useAppDispatch, useAppSelector } from './stateHooks';
 
 export const useContestantTable = () => {
   const dispatch = useAppDispatch();

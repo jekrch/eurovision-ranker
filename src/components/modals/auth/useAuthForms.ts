@@ -1,19 +1,19 @@
 import React, { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
 
-import { AuthTab, AuthView } from './authTypes';
 import { useAppDispatch, useAppSelector } from '../../../hooks/stateHooks';
 import { userFromToken } from '../../../redux/authSlice';
 import { loginSuccess, setAuthError, setAuthStatus } from '../../../redux/rootSlice';
 import { AppState } from '../../../redux/store';
 import {
   login as apiLogin,
-  passwordResetInitiate,
   passwordResetComplete,
-  registerInitiate,
+  passwordResetInitiate,
   registerComplete,
+  registerInitiate,
 } from '../../../utilities/api/auth';
 import { ApiError } from '../../../utilities/api/types';
+import { AuthTab, AuthView } from './authTypes';
 
 type UseAuthFormsArgs = {
   isOpen: boolean;

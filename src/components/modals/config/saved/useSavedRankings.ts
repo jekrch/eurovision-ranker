@@ -5,17 +5,17 @@ import { useAppDispatch, useAppSelector } from '../../../../hooks/stateHooks';
 import { useRankingDirty } from '../../../../hooks/useRankingDirty';
 import { selectActiveRankedItems } from '../../../../redux/rankingSelectors';
 import {
-  setCurrentRankingId,
-  setLastSavedSignature,
-  setName,
+  addGroupIdToRanking,
   clearCurrentRanking,
   logout,
+  removeGroupIdFromRanking,
+  removeSavedRanking,
+  setCurrentRankingId,
+  setGroups,
+  setLastSavedSignature,
+  setName,
   setSavedRankings,
   upsertSavedRanking,
-  removeSavedRanking,
-  setGroups,
-  addGroupIdToRanking,
-  removeGroupIdFromRanking,
 } from '../../../../redux/rootSlice';
 import { AppState } from '../../../../redux/store';
 import {
@@ -25,10 +25,10 @@ import {
 } from '../../../../utilities/api/groups';
 import { MAX_RANKING_LENGTH } from '../../../../utilities/api/rankingParams';
 import {
-  listRankings,
   createRanking,
-  updateRanking,
   deleteRanking,
+  listRankings,
+  updateRanking,
 } from '../../../../utilities/api/rankings';
 import { signatureFromRanking } from '../../../../utilities/api/rankingSignature';
 import { ApiError, UserRanking } from '../../../../utilities/api/types';

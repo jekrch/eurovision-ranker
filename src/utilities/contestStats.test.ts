@@ -1,3 +1,6 @@
+import { ContestInfo } from '../data/ContestInfo';
+import { countries } from '../data/Countries';
+import { CountryContestant } from '../data/CountryContestant';
 import {
   computeResults,
   countryCount,
@@ -7,9 +10,6 @@ import {
   participationChanges,
   StatEntry,
 } from './contestStats';
-import { ContestInfo } from '../data/ContestInfo';
-import { countries } from '../data/Countries';
-import { CountryContestant } from '../data/CountryContestant';
 
 const entry = (key: string, fields: Partial<StatEntry> = {}): StatEntry => {
   const country = countries.find((c) => c.key === key)!;

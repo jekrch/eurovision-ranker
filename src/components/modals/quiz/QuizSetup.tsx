@@ -4,14 +4,6 @@ import classNames from 'classnames';
 import React, { useMemo, useState } from 'react';
 
 import {
-  quizChip,
-  quizLabel,
-  quizPrimaryBtn,
-  quizSelected,
-  quizTitle,
-  quizWell,
-} from './quizStyles';
-import {
   DIFFICULTY_META,
   LENGTH_META,
   QUESTION_GROUP_META,
@@ -23,6 +15,14 @@ import {
 import { QUIZ_YEARS } from '../../../utilities/quiz/quizGenerator';
 import { Button } from '../../Button';
 import { SegmentedControl } from '../../SegmentedControl';
+import {
+  quizChip,
+  quizLabel,
+  quizPrimaryBtn,
+  quizSelected,
+  quizTitle,
+  quizWell,
+} from './quizStyles';
 
 interface QuizSetupProps {
   onStart: (config: QuizConfig) => void;

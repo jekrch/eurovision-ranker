@@ -1,12 +1,12 @@
 import {
-  faHouseUser,
-  faHeart,
-  faList,
-  faGlasses,
-  faSort,
   faCircleQuestion,
-  IconDefinition,
+  faGlasses,
+  faHeart,
+  faHouseUser,
+  faList,
   faRightToBracket,
+  faSort,
+  IconDefinition,
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import React from 'react';

@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 import { act, renderHook } from '@testing-library/react';
 
-import { usePipPlayer } from './usePipPlayer';
-import { AUTO_CONTINUE_KEY } from './videoPipShared';
 import { Contestant } from '../../data/Contestant';
 import { CountryContestant } from '../../data/CountryContestant';
+import { usePipPlayer } from './usePipPlayer';
+import { AUTO_CONTINUE_KEY } from './videoPipShared';
 
 let rankedItems: CountryContestant[] = [];
 

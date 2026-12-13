@@ -1,9 +1,15 @@
 // @vitest-environment jsdom
-import { render, act } from '@testing-library/react';
+import { act, render } from '@testing-library/react';
 import React, { useEffect } from 'react';
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { CountryContestant } from '../data/CountryContestant';
+import { setActiveCategory, setShowTotalRank } from '../redux/rootSlice';
+import { AppState } from '../redux/store';
+import { makeTestStore, storeWrapper } from '../test/storeHarness';
+import { useAppDispatch, useAppSelector } from './stateHooks';
+import { useContestantTable } from './useContestantTable';
+import { useUrlWriter } from './useUrlWriter';
 
 vi.mock('../utilities/CsvCache', () => ({ fetchContestantCsv: vi.fn() }));
 
@@ -16,13 +22,6 @@ vi.mock('../utilities/ContestantRepository', () => ({
       new Promise((resolve) => setTimeout(() => resolve(uids.map((uid) => cc(uid))), 40)),
   ),
 }));
-
-import { useContestantTable } from './useContestantTable';
-import { useUrlWriter } from './useUrlWriter';
-import { setActiveCategory, setShowTotalRank } from '../redux/rootSlice';
-import { useAppDispatch, useAppSelector } from './stateHooks';
-import { AppState } from '../redux/store';
-import { makeTestStore, storeWrapper } from '../test/storeHarness';
 
 function cc(uid: string): CountryContestant {
   return {
@@ -42,9 +41,50 @@ const rrow = (uid: string) => ({
   place_contest: 1,
 });
 
-const slot0 = ['adb', 'aae', 'bpb', 'bpx', 'bpm', 'bps', 'bqc', 'bpl', 'bpn', 'bph', 'box', 'bov', 'aag'];
-const slot1 = ['bpb', 'adb', 'bpx', 'bpm', 'bps', 'bpl', 'bqc', 'bpn', 'bph', 'bov', 'box', 'aag', 'aaf'];
-const slot2 = [...slot1, 'aae', 'boy', 'bpa', 'bpc', 'bpd', 'bpe', 'bpf', 'bpi', 'bpk', 'bpp', 'bpr'];
+const slot0 = [
+  'adb',
+  'aae',
+  'bpb',
+  'bpx',
+  'bpm',
+  'bps',
+  'bqc',
+  'bpl',
+  'bpn',
+  'bph',
+  'box',
+  'bov',
+  'aag',
+];
+const slot1 = [
+  'bpb',
+  'adb',
+  'bpx',
+  'bpm',
+  'bps',
+  'bpl',
+  'bqc',
+  'bpn',
+  'bph',
+  'bov',
+  'box',
+  'aag',
+  'aaf',
+];
+const slot2 = [
+  ...slot1,
+  'aae',
+  'boy',
+  'bpa',
+  'bpc',
+  'bpd',
+  'bpe',
+  'bpf',
+  'bpi',
+  'bpk',
+  'bpp',
+  'bpr',
+];
 const allUids = Array.from(new Set([...slot0, ...slot1, ...slot2]));
 
 function Harness() {

@@ -3,9 +3,9 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
+import { AuthUser, Group, GroupMember, SharedRanking } from '../../../../utilities/api/types';
 import GroupMembersSection from './GroupMembersSection';
 import GroupSharedRankingsSection from './GroupSharedRankingsSection';
-import { AuthUser, Group, GroupMember, SharedRanking } from '../../../../utilities/api/types';
 
 const me: AuthUser = { id: 'u1', email: 'me@example.com' };
 

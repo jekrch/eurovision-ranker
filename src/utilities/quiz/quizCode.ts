@@ -14,13 +14,13 @@
  * from. If the underlying CSVs change, an old code may yield a different quiz.
  * VERSION is bumped if the code format itself changes (older codes then reject).
  */
-import { QUIZ_YEARS } from './quizGenerator';
 import {
   QuizConfig,
   QuizDifficulty,
   QuizLength,
   QuizQuestionType,
 } from '../../data/quiz/quizTypes';
+import { QUIZ_YEARS } from './quizGenerator';
 
 /** Code format version. Bump on any breaking layout change. */
 const VERSION = 1n;

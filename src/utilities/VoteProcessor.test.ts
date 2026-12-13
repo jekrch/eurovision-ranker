@@ -1,4 +1,4 @@
-import { updateVoteTypeCode, voteCodeHasType, voteCodeHasSourceCountry } from './VoteProcessor';
+import { updateVoteTypeCode, voteCodeHasSourceCountry, voteCodeHasType } from './VoteProcessor';
 
 vi.mock('./VoteRepository', () => ({
   fetchVotesForYear: vi.fn(),

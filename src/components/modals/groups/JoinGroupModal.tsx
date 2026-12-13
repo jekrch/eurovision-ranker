@@ -1,7 +1,7 @@
 import {
-  faUserGroup,
   faShieldHalved,
   faTriangleExclamation,
+  faUserGroup,
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import React, { useCallback, useEffect, useState } from 'react';

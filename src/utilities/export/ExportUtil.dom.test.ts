@@ -1,4 +1,6 @@
 // @vitest-environment jsdom
+import { Contestant } from '../../data/Contestant';
+import { CountryContestant } from '../../data/CountryContestant';
 import { EXPORT_TYPE, getExportType } from './ExportType';
 import {
   convertDataToText,
@@ -9,8 +11,6 @@ import {
   downloadFile,
   getExportDataString,
 } from './ExportUtil';
-import { Contestant } from '../../data/Contestant';
-import { CountryContestant } from '../../data/CountryContestant';
 
 const toastSuccess = vi.hoisted(() => vi.fn());
 vi.mock('react-hot-toast', () => ({

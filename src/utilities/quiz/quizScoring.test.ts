@@ -1,8 +1,8 @@
-import { describe, it, expect } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
-import { QUIZ_YEARS } from './quizGenerator';
-import { formatDuration, formatYearRanges, typeBreakdown, scoreMessage } from './quizScoring';
 import { QuizAnswer, QuizQuestion, QuizResult } from '../../data/quiz/quizTypes';
+import { QUIZ_YEARS } from './quizGenerator';
+import { formatDuration, formatYearRanges, scoreMessage, typeBreakdown } from './quizScoring';
 
 describe('formatDuration', () => {
   it('formats sub-hour durations as m:ss', () => {

@@ -3,11 +3,11 @@ import {
   faAngleDoubleUp,
   faAngleDown,
   faAngleUp,
+  faCircleInfo,
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import classNames from 'classnames';
-import { type FC, useRef, useEffect } from 'react';
-import { FaInfoCircle } from 'react-icons/fa';
+import { useEffect, useRef, type FC } from 'react';
 
 import { CountryContestant } from '../../data/CountryContestant';
 import { useAppSelector } from '../../hooks/stateHooks';
@@ -292,7 +292,7 @@ export const DetailsCard: FC<DetailsCardProps> = (props) => {
                   onClick={props.openSongModal}
                   className="w-6 h-6 grid place-items-center rounded-full text-(--er-text-muted) hover:text-(--er-text-secondary) transition-colors duration-150"
                 >
-                  <FaInfoCircle className="text-base" aria-hidden="true" />
+                  <FontAwesomeIcon icon={faCircleInfo} className="text-base" aria-hidden="true" />
                 </button>
               ) : (
                 <span />

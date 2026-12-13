@@ -2,10 +2,8 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import React from 'react';
 import { Provider } from 'react-redux';
-import { describe, it, expect } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
-import { useAppSelector } from './stateHooks';
-import { useDetailsViewToggle } from './useDetailsViewToggle';
 import {
   ModalControllerProvider,
   useModalController,
@@ -13,6 +11,8 @@ import {
 import { CountryContestant } from '../data/CountryContestant';
 import { AppState } from '../redux/store';
 import { makeTestStore, TestStore } from '../test/storeHarness';
+import { useAppSelector } from './stateHooks';
+import { useDetailsViewToggle } from './useDetailsViewToggle';
 
 function cc(uid: string): CountryContestant {
   return {

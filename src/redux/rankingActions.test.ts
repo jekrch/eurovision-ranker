@@ -1,6 +1,9 @@
 // @vitest-environment jsdom
 import { combineReducers, configureStore } from '@reduxjs/toolkit';
 
+import { Contestant } from '../data/Contestant';
+import { countries } from '../data/Countries';
+import { CountryContestant } from '../data/CountryContestant';
 import { deleteRankedCountry, reloadRankingsForYear } from './rankingActions';
 import rootReducer, {
   setActiveCategory,
@@ -10,9 +13,6 @@ import rootReducer, {
   setUnrankedItems,
   setVote,
 } from './rootSlice';
-import { Contestant } from '../data/Contestant';
-import { countries } from '../data/Countries';
-import { CountryContestant } from '../data/CountryContestant';
 
 const repository = vi.hoisted(() => ({
   fetchCountryContestantsByYear: vi.fn(),

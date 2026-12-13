@@ -1,10 +1,10 @@
 import { useMemo } from 'react';
 
-import { useAppSelector } from './stateHooks';
 import { selectActiveRankedItems } from '../redux/rankingSelectors';
 import { AppState } from '../redux/store';
 import { buildRankingParamsFromUrl } from '../utilities/api/rankingParams';
 import { buildSignature } from '../utilities/api/rankingSignature';
+import { useAppSelector } from './stateHooks';
 
 export interface RankingDirtyState {
   /** Id of the saved/loaded ranking currently in view, or null. */

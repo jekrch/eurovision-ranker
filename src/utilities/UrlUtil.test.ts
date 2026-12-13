@@ -1,5 +1,16 @@
+import { defaultYear } from '../data/Contestants';
+import { CountryContestant } from '../data/CountryContestant';
 import {
-  UrlParams,
+  setGlobalSearch,
+  setName,
+  setShowComparison,
+  setShowPlace,
+  setShowThumbnail,
+  setTheme,
+  setVote,
+  setYear,
+} from '../redux/rootSlice';
+import {
   convertRankingsStrToArray,
   encodeRankingsToURL,
   extractParams,
@@ -7,19 +18,8 @@ import {
   updateQueryParams,
   updateStates,
   urlParamHasValue,
+  UrlParams,
 } from './UrlUtil';
-import { CountryContestant } from '../data/CountryContestant';
-import { defaultYear } from '../data/Contestants';
-import {
-  setName,
-  setYear,
-  setTheme,
-  setVote,
-  setGlobalSearch,
-  setShowComparison,
-  setShowThumbnail,
-  setShowPlace,
-} from '../redux/rootSlice';
 
 // mocks for dependencies
 vi.mock('redux', () => ({

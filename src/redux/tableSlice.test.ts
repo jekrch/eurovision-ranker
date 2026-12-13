@@ -1,7 +1,9 @@
 // @vitest-environment jsdom
 import { combineReducers, configureStore } from '@reduxjs/toolkit';
 
-import rootReducer, { setCategories, setUnrankedItems, setCategoryRankings } from './rootSlice';
+import { ContestantRow } from '../components/table/tableTypes';
+import { CountryContestant } from '../data/CountryContestant';
+import rootReducer, { setCategories, setCategoryRankings, setUnrankedItems } from './rootSlice';
 import tableReducer, {
   addAllPaginatedContestants,
   addAllUnranked,
@@ -13,8 +15,6 @@ import tableReducer, {
   setTableCurrentPage,
   sortTable,
 } from './tableSlice';
-import { ContestantRow } from '../components/table/tableTypes';
-import { CountryContestant } from '../data/CountryContestant';
 
 function makeStore() {
   return configureStore({

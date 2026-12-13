@@ -1,9 +1,9 @@
 import classNames from 'classnames';
-import React, { ReactNode, useEffect, useRef, useState, useCallback } from 'react';
+import React, { ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 
+import { useScrollLock } from '../../hooks/useScrollLock';
 import GlobalConfirmationModal from './GlobalConfirmationModal';
 import { modalBackdrop, modalPanel } from './modalStyles';
-import { useScrollLock } from '../../hooks/useScrollLock';
 
 type ModalContainerProps = {
   isOpen: boolean;

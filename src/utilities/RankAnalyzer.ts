@@ -1,6 +1,6 @@
+import { CountryContestant } from '../data/CountryContestant';
 import { fetchCountryContestantsByYear } from './ContestantRepository';
 import { convertRankingsStrToArray } from './UrlUtil';
-import { CountryContestant } from '../data/CountryContestant';
 
 export type RankingComparison = {
   year: string;

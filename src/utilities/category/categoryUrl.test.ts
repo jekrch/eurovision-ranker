@@ -1,4 +1,6 @@
 // @vitest-environment jsdom
+import { Country } from '../../data/Country';
+import { CountryContestant } from '../../data/CountryContestant';
 import {
   areCategoriesSet,
   categoryRankingsExist,
@@ -8,8 +10,6 @@ import {
   parseCategoriesUrlParam,
 } from './categoryUrl';
 import { Category } from './types';
-import { Country } from '../../data/Country';
-import { CountryContestant } from '../../data/CountryContestant';
 
 const setUrl = (search: string) => window.history.replaceState(null, '', search);
 

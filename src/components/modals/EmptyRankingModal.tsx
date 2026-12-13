@@ -2,10 +2,10 @@ import { faGlasses, faList } from '@fortawesome/free-solid-svg-icons';
 import classNames from 'classnames';
 import React from 'react';
 
+import IconButton from '../IconButton';
 import Modal from './Modal';
 import ModalHeader from './ModalHeader';
 import { modalActionBtnSm, modalFooter } from './modalStyles';
-import IconButton from '../IconButton';
 
 interface EmptyRankingModalProps {
   isOpen: boolean;

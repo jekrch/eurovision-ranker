@@ -1,8 +1,7 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-
-import { initSortState, processChoice, getSortedItems, ActionType, SortState } from './SorterUtils'; // adjust path if necessary
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { CountryContestant } from '../data/CountryContestant'; // adjust path if necessary
+import { ActionType, getSortedItems, initSortState, processChoice, SortState } from './SorterUtils'; // adjust path if necessary
 
 // mock countryContestant data
 const createMockContestant = (id: string, name: string): CountryContestant => ({
@@ -232,7 +231,7 @@ describe('SorterUtils - Merge Sort Implementation', () => {
   for (let i = 0; i < 5; i++) {
     it(`should sort a randomly shuffled list (10 items) to match a random target order - Run ${i + 1}`, () => {
       // shuffle the base data for both initial and target orders
-      const shuffledData = shuffleArray([...contestantsData.slice(0, 10)]);
+      const shuffledData = shuffleArray(contestantsData.slice(0, 10));
       const initialList = shuffledData.slice(0, 10); // ensure we use 10 distinct items
       const targetOrder = shuffleArray([...initialList]); // shuffle the *same* 10 items
       const n = initialList.length;

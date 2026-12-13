@@ -1,21 +1,21 @@
 import {
-  faCheck,
-  faXmark,
   faArrowRight,
-  faStopwatch,
+  faCheck,
   faPlay,
+  faStopwatch,
+  faXmark,
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import classNames from 'classnames';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 
-import { quizCorrect, quizIncorrect, quizPrimaryBtn, quizWell } from './quizStyles';
 import { QuizAnswer, QuizOption, QuizQuestion } from '../../../data/quiz/quizTypes';
 import { prefersReducedMotion } from '../../../hooks/useRankedExit';
 import { staggerStyle } from '../../../utilities/animationUtil';
 import { formatDuration } from '../../../utilities/quiz/quizScoring';
 import { getYoutubeThumbnail } from '../../../utilities/YoutubeUtil';
 import { LazyLoadedFlag } from '../../LazyFlag';
+import { quizCorrect, quizIncorrect, quizPrimaryBtn, quizWell } from './quizStyles';
 
 interface QuizPlayProps {
   questions: QuizQuestion[];

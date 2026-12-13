@@ -13,22 +13,22 @@ import { useUrlSync } from './hooks/useUrlSync';
 import { useUrlWriter } from './hooks/useUrlWriter';
 import { selectActiveRankedItems } from './redux/rankingSelectors';
 import {
-  setShowUnranked,
-  setActiveCategory,
-  setShowTotalRank,
-  setGlobalSearch,
   patchUser,
+  setActiveCategory,
+  setGlobalSearch,
+  setShowTotalRank,
+  setShowUnranked,
 } from './redux/rootSlice';
 import { AppDispatch, AppState } from './redux/store';
 import { getMe } from './utilities/api/me';
 import { areCategoriesSet } from './utilities/CategoryUtil';
 import {
-  cameFromTour,
   areRankingsSet,
-  isAuthDeepLink,
+  cameFromTour,
   hasIdParam,
-  hasQuizCode,
   hasJoinToken,
+  hasQuizCode,
+  isAuthDeepLink,
 } from './utilities/deepLinkUtil';
 import {
   addWindowEventListeners,

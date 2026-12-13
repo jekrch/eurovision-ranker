@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState, useEffect, CSSProperties } from 'react';
+import { CSSProperties, lazy, Suspense, useEffect, useState } from 'react';
 
 const LazyFlag = lazy(() => import('./Flag'));
 

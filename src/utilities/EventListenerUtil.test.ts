@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
+import { setShowUnranked } from '../redux/rootSlice';
 import {
   addWindowEventListeners,
   handlePopState,
   removeWindowEventListeners,
   setVh,
 } from './EventListenerUtil';
-import { setShowUnranked } from '../redux/rootSlice';
 
 const urlUtil = vi.hoisted(() => ({
   loadAllCategoryRankingsFromURL: vi.fn(),

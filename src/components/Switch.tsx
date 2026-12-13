@@ -1,4 +1,4 @@
-import { Field, Label, Switch as HeadlessSwitch } from '@headlessui/react';
+import { Field, Switch as HeadlessSwitch, Label } from '@headlessui/react';
 import classNames from 'classnames';
 import React from 'react';
 
@@ -11,7 +11,7 @@ interface SwitchProps {
 }
 
 export const Switch: React.FC<SwitchProps> = ({
-  checked: checked,
+  checked,
   setChecked,
   className,
   label,

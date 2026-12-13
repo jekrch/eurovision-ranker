@@ -3,7 +3,7 @@ import { faQuestionCircle } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import classNames from 'classnames';
 import React from 'react';
-import { Tooltip, PlacesType } from 'react-tooltip';
+import { PlacesType, Tooltip } from 'react-tooltip';
 
 interface TooltipHelpProps {
   icon?: IconDefinition;

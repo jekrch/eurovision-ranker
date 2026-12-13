@@ -1,8 +1,8 @@
 import {
+  faCancel,
+  faCheck,
   faChevronLeft,
   faChevronRight,
-  faCheck,
-  faCancel,
 } from '@fortawesome/free-solid-svg-icons';
 import classNames from 'classnames';
 import React from 'react';
@@ -57,8 +57,7 @@ const SorterModal: React.FC<SorterModalProps> = ({ isOpen, onClose, initialItems
   const btnBase = classNames(modalActionBtn, 'ring-1 ring-inset disabled:cursor-not-allowed');
   const btnNeutralEnabled =
     'bg-white/6! hover:bg-white/12! text-(--er-text-secondary)! hover:text-(--er-text-primary)! ring-white/10';
-  const btnNeutralDisabled =
-    'bg-transparent! text-(--er-text-subtle)! ring-white/5 opacity-40';
+  const btnNeutralDisabled = 'bg-transparent! text-(--er-text-subtle)! ring-white/5 opacity-40';
   const btnCancel = classNames(
     btnBase,
     'bg-transparent! hover:bg-white/6! text-(--er-text-subtle)! hover:text-(--er-text-secondary)! ring-white/10 disabled:opacity-40',
@@ -132,11 +131,7 @@ const SorterModal: React.FC<SorterModalProps> = ({ isOpen, onClose, initialItems
     // render completion screen
     const finalRanking = currentSortState ? getSortedItems(currentSortState) : [];
 
-    content = (
-      <SorterCompletionList
-        finalRanking={finalRanking}
-      />
-    );
+    content = <SorterCompletionList finalRanking={finalRanking} />;
   } else if (isSessionLoaded && currentComparison) {
     // render active comparison screen
     content = (

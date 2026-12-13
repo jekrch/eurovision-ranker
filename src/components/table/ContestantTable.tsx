@@ -1,10 +1,6 @@
 import classNames from 'classnames';
 import React, { useState } from 'react';
 
-import Pagination from './Pagination';
-import SearchBar from './SearchBar';
-import TableBody from './TableBody';
-import TableHeader from './TableHeader';
 import { useAppDispatch, useAppSelector } from '../../hooks/stateHooks';
 import { useContestantTable } from '../../hooks/useContestantTable';
 import { useResetRanking } from '../../hooks/useResetRanking';
@@ -17,6 +13,10 @@ import IconButton from '../IconButton';
 import GlobalConfirmationModal from '../modals/GlobalConfirmationModal';
 import { Switch } from '../Switch';
 import TooltipHelp from '../TooltipHelp';
+import Pagination from './Pagination';
+import SearchBar from './SearchBar';
+import TableBody from './TableBody';
+import TableHeader from './TableHeader';
 
 const ContestantTable: React.FC = () => {
   const dispatch = useAppDispatch();

@@ -1,7 +1,7 @@
-import { IconDefinition, faChevronRight } from '@fortawesome/free-solid-svg-icons';
+import { faChevronRight, IconDefinition } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import classNames from 'classnames';
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 
 interface SubmenuContainerProps {

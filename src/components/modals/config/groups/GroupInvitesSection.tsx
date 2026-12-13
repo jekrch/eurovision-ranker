@@ -4,7 +4,7 @@ import React from 'react';
 
 import { Group, GroupInvite } from '../../../../utilities/api/types';
 import { timeUntil } from '../cloud/helpers';
-import { sectionLabel, primaryBtn, actionBtn, dangerActionBtn } from '../cloud/styles';
+import { actionBtn, dangerActionBtn, primaryBtn, sectionLabel } from '../cloud/styles';
 
 // Owner-only invite-link management: generate a single-use link, copy it, or
 // revoke an active one.

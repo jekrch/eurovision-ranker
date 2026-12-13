@@ -3,8 +3,8 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
-import WelcomeOverlay from './WelcomeOverlay';
 import { makeTestStore, storeWrapper } from '../../test/storeHarness';
+import WelcomeOverlay from './WelcomeOverlay';
 
 function renderOverlay({ exiting = false } = {}) {
   const store = makeTestStore();

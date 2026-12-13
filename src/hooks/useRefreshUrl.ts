@@ -1,15 +1,15 @@
 import { useCallback } from 'react';
 import { useStore } from 'react-redux';
 
-import { useAppDispatch } from './stateHooks';
 import { CountryContestant } from '../data/CountryContestant';
 import { selectActiveRankedItems } from '../redux/rankingSelectors';
 import {
+  appendCountriesToOtherCategories,
   setRankedItems,
   setUnrankedItems,
-  appendCountriesToOtherCategories,
 } from '../redux/rootSlice';
 import { AppState } from '../redux/store';
+import { useAppDispatch } from './stateHooks';
 
 export const useRefreshUrl = () => {
   const dispatch = useAppDispatch();

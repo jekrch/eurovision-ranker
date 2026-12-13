@@ -1,5 +1,12 @@
+import {
+  faChevronLeft,
+  faChevronRight,
+  faExpand,
+  faInfinity,
+  faXmark,
+} from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import React from 'react';
-import { FaChevronLeft, FaChevronRight, FaExpand, FaInfinity, FaTimes } from 'react-icons/fa';
 
 interface PipControlBarProps {
   autoContinue: boolean;
@@ -36,7 +43,7 @@ const PipControlBar: React.FC<PipControlBarProps> = ({
         onClick={() => navigate(-1)}
         className="flex h-7 w-7 items-center justify-center rounded-sm hover:bg-white/15 hover:text-white"
       >
-        <FaChevronLeft className="text-xs" />
+        <FontAwesomeIcon icon={faChevronLeft} className="text-xs" />
       </button>
       <button
         type="button"
@@ -45,7 +52,7 @@ const PipControlBar: React.FC<PipControlBarProps> = ({
         onClick={() => navigate(1)}
         className="flex h-7 w-7 items-center justify-center rounded-sm hover:bg-white/15 hover:text-white ml-2"
       >
-        <FaChevronRight className="text-xs" />
+        <FontAwesomeIcon icon={faChevronRight} className="text-xs" />
       </button>
       <button
         type="button"
@@ -59,7 +66,7 @@ const PipControlBar: React.FC<PipControlBarProps> = ({
             : 'text-white/80 hover:bg-white/15 hover:text-white'
         }`}
       >
-        <FaInfinity className="text-xs" />
+        <FontAwesomeIcon icon={faInfinity} className="text-xs" />
         Auto
       </button>
 
@@ -72,7 +79,7 @@ const PipControlBar: React.FC<PipControlBarProps> = ({
         onClick={expand}
         className="flex h-7 w-7 items-center justify-center rounded-sm hover:bg-white/15 hover:text-white mr-3"
       >
-        <FaExpand className="text-xs" />
+        <FontAwesomeIcon icon={faExpand} className="text-xs" />
       </button>
       <button
         type="button"
@@ -81,7 +88,7 @@ const PipControlBar: React.FC<PipControlBarProps> = ({
         onClick={closePip}
         className="flex h-7 w-7 items-center justify-center rounded-sm hover:bg-white/15 hover:text-white"
       >
-        <FaTimes className="text-sm" />
+        <FontAwesomeIcon icon={faXmark} className="text-sm" />
       </button>
     </div>
   );

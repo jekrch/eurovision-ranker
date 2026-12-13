@@ -2,8 +2,8 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import React from 'react';
 
-import MapCountryCard from './MapCountryCard';
 import { CountryContestant } from '../../data/CountryContestant';
+import MapCountryCard from './MapCountryCard';
 
 const france = (results: object = { contestRank: 7 }) =>
   ({

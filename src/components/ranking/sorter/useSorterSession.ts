@@ -1,25 +1,25 @@
-import { useState, useEffect, useCallback, useRef, useMemo } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-import {
-  MAX_CACHED_STATES,
-  ChoiceLogEntry,
-  StateCache,
-  NavigationAction,
-  compressFullState,
-  decompressFullState,
-} from './sorterStateCodec';
 import { CountryContestant } from '../../../data/CountryContestant';
 import { useAppDispatch, useAppSelector } from '../../../hooks/stateHooks';
 import { setRankedItems } from '../../../redux/rootSlice';
 import { AppDispatch, AppState } from '../../../redux/store';
 import { logger } from '../../../utilities/logger';
 import {
+  getCurrentComparison,
+  getSortedItems,
   initSortState,
   processChoice,
-  getSortedItems,
   SortState,
-  getCurrentComparison,
 } from '../../../utilities/SorterUtils';
+import {
+  ChoiceLogEntry,
+  compressFullState,
+  decompressFullState,
+  MAX_CACHED_STATES,
+  NavigationAction,
+  StateCache,
+} from './sorterStateCodec';
 
 /*
  * encapsulates the pairwise-comparison sorter's state machine: initialization,

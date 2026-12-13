@@ -1,9 +1,9 @@
 import Papa from 'papaparse';
 
-import { fetchContestantCsv, fetchContestInfoCsv, fetchVoteCsv } from './CsvCache';
 import { ContestInfo, ContestInfoCsvRow, parseContestInfoRow } from '../data/ContestInfo';
 import { ContestId, DEFAULT_CONTEST } from '../data/Contests';
 import { countries } from '../data/Countries';
+import { fetchContestantCsv, fetchContestInfoCsv, fetchVoteCsv } from './CsvCache';
 
 const infoCache = new Map<ContestId, Promise<Map<string, ContestInfo>>>();
 

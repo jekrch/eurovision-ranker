@@ -1,8 +1,8 @@
 import { createSelector } from '@reduxjs/toolkit';
 
-import { AppState } from './store';
 import { CountryContestant } from '../data/CountryContestant';
 import { reorderByStoreCategoryRankings } from '../utilities/CategoryUtil';
+import { AppState } from './store';
 
 const EMPTY: CountryContestant[] = [];
 

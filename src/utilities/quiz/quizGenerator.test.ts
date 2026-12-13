@@ -1,9 +1,11 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { Contestant } from '../../data/Contestant';
 import { Country } from '../../data/Country';
 import { CountryContestant } from '../../data/CountryContestant';
 import { QuizConfig } from '../../data/quiz/quizTypes';
+import { mulberry32 } from './quizCode';
+import { generateQuiz, QUIZ_YEARS } from './quizGenerator';
 
 // The generator loads contestant data per year through the repository, which
 // reads CSVs over the network. Mock it so the generator runs on a fixed,
@@ -18,9 +20,6 @@ vi.mock('../ContestantRepository', () => ({
 vi.mock('../../data/Contestants', () => ({
   supportedYears: ['2023', '2022', '2021', '2020'],
 }));
-
-import { generateQuiz, QUIZ_YEARS } from './quizGenerator';
-import { mulberry32 } from './quizCode';
 
 const cc = (
   key: string,
@@ -87,7 +86,7 @@ const semiFinalExit = (
 });
 
 const SEMI_FINAL_EXITS: CountryContestant[] = [
-  semiFinalExit('ie', 'Ireland', 'Wild Youth', "We Are One", 30),
+  semiFinalExit('ie', 'Ireland', 'Wild Youth', 'We Are One', 30),
   semiFinalExit('mt', 'Malta', 'The Busker', 'Dance (Our Own Party)', 35),
   semiFinalExit('nl', 'Netherlands', 'Mia Nicolai & Dion Cooper', 'Burning Daylight', 37),
 ];

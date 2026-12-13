@@ -1,5 +1,9 @@
 import Papa from 'papaparse';
 
+import { ContestId, DEFAULT_CONTEST, sanitizeYear } from '../data/Contests';
+import { Vote } from '../data/Vote';
+import { fetchVoteCsv } from './CsvCache';
+
 /** Shape of a row parsed from the votes CSV (all cells are strings). */
 /** Minimal structural view of a PapaParse result (only `data` is consumed). */
 interface CsvParseResult<T> {
@@ -16,9 +20,6 @@ interface VoteCsvRow {
   jury_points: string;
   [key: string]: string;
 }
-import { fetchVoteCsv } from './CsvCache';
-import { ContestId, DEFAULT_CONTEST, sanitizeYear } from '../data/Contests';
-import { Vote } from '../data/Vote';
 
 const voteCache: { [key: string]: Vote[] } = {};
 

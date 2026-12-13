@@ -1,10 +1,10 @@
 import { toast } from 'react-hot-toast';
 
-import { RankingCanvasConfig, RankingColors, RankingImageStyle } from './canvasTypes';
-import { DEFAULT_CONFIG, createRankingCanvas } from './classicCanvas';
-import { createModernRankingCanvas } from './modernCanvas';
 import { CountryContestant } from '../../data/CountryContestant';
 import { logger } from '../logger';
+import { RankingCanvasConfig, RankingColors, RankingImageStyle } from './canvasTypes';
+import { createRankingCanvas, DEFAULT_CONFIG } from './classicCanvas';
+import { createModernRankingCanvas } from './modernCanvas';
 
 export const downloadRankingImage = async (
   rankedItems: CountryContestant[],

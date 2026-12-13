@@ -1,9 +1,9 @@
 import { faEnvelope, faLock } from '@fortawesome/free-solid-svg-icons';
 import React from 'react';
 
+import { Button } from '../../Button';
 import { AuthErrorBox, EmailSentNotice, IconInput, InviteAlert } from './AuthFormElements';
 import { primaryBtn } from './authStyles';
-import { Button } from '../../Button';
 
 type RegisterInitiateFormProps = {
   email: string;

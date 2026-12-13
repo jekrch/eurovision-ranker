@@ -1,7 +1,13 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { Country } from '../data/Country';
 import { CountryContestant } from '../data/CountryContestant';
+import {
+  findMostDissimilarLists,
+  findMostSimilarLists,
+  getRankingComparison,
+  isArrayEqual,
+} from './RankAnalyzer';
 
 // getRankingComparison loads contestant data for the year to attach
 // CountryContestant objects to the diff rows; mock it so the comparison math
@@ -11,13 +17,6 @@ const fetchCountryContestantsByYear = vi.fn();
 vi.mock('./ContestantRepository', () => ({
   fetchCountryContestantsByYear: (year: string) => fetchCountryContestantsByYear(year),
 }));
-
-import {
-  getRankingComparison,
-  findMostSimilarLists,
-  findMostDissimilarLists,
-  isArrayEqual,
-} from './RankAnalyzer';
 
 // Ranking codes are single-character ids here, so 'abcde' → ['a','b','c','d','e'].
 const roster = (ids: string[]): CountryContestant[] =>

@@ -1,15 +1,18 @@
+import { IconDefinition } from '@fortawesome/fontawesome-svg-core';
+import { faChartBar, faCircleQuestion, faSort, faTv } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import classNames from 'classnames';
 import React, { useEffect, useId, useLayoutEffect, useRef } from 'react';
-import { IconType } from 'react-icons';
-import { FaChartBar, FaQuestionCircle, FaSort, FaTv } from 'react-icons/fa';
 
-import { modalPanel } from './modalStyles';
 import escAsiaHeart from '../../assets/promos/esc-asia-heart.webp';
 import { ContestId } from '../../data/Contests';
 import { useAppDispatch } from '../../hooks/stateHooks';
 import { setContest, setWelcomeOverlayIsOpen } from '../../redux/rootSlice';
 import { AppDispatch } from '../../redux/store';
+import { modalPanel } from './modalStyles';
+
 import '../../themes.css';
+
 import { HeartIcon } from '../HeartIcon';
 import IconButton from '../IconButton';
 
@@ -25,16 +28,16 @@ interface WelcomeOverlayProps {
  * to colour and shimmer. `contest` adds a button that closes the modal on that contest.
  */
 const FEATURES: {
-  icon: IconType | string;
+  icon: IconDefinition | string;
   text: string;
   highlight?: string;
   contest?: ContestId;
 }[] = [
   { icon: escAsiaHeart, text: 'Rank ESC Asia 2026', highlight: 'Asia', contest: 'asia' },
-  { icon: FaSort, text: 'Use a sorter to build your ranking' },
-  { icon: FaTv, text: 'Create YouTube playlists' },
-  { icon: FaChartBar, text: 'Explore past voting records' },
-  { icon: FaQuestionCircle, text: 'Test your knowledge with a quiz' },
+  { icon: faSort, text: 'Use a sorter to build your ranking' },
+  { icon: faTv, text: 'Create YouTube playlists' },
+  { icon: faChartBar, text: 'Explore past voting records' },
+  { icon: faCircleQuestion, text: 'Test your knowledge with a quiz' },
 ];
 
 /**
@@ -186,9 +189,9 @@ const WelcomeOverlay: React.FC<WelcomeOverlayProps> = ({
                   {typeof Icon === 'string' ? (
                     <img src={Icon} alt="" width={28} height={28} className="-my-1.5 h-7 w-7" />
                   ) : (
-                    <Icon
-                      aria-hidden="true"
-                      className="h-3.5 w-3.5 text-(--er-interactive-primary)"
+                    <FontAwesomeIcon
+                      icon={Icon}
+                      className="text-sm text-(--er-interactive-primary)"
                     />
                   )}
                 </span>

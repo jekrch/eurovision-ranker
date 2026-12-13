@@ -1,14 +1,14 @@
-import { describe, it, expect } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
-import reducer, {
-  upsertGroup,
-  setGroupDetail,
-  addGroupInvite,
-  removeGroupInvite,
-  setGroupSharedRankings,
-  GroupsState,
-} from './groupsSlice';
 import { Group, GroupInvite, GroupMember, SharedRanking } from '../utilities/api/types';
+import reducer, {
+  addGroupInvite,
+  GroupsState,
+  removeGroupInvite,
+  setGroupDetail,
+  setGroupSharedRankings,
+  upsertGroup,
+} from './groupsSlice';
 
 const initial: GroupsState = {
   groups: null,

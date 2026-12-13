@@ -1,13 +1,13 @@
-import { Category } from './types';
 import {
+  collapseCategoryRankingsToSlot,
+  removeCategoryRankingSlot,
+  seedCategoryRankingSlots,
   setActiveCategory,
   setCategories,
   setShowTotalRank,
-  seedCategoryRankingSlots,
-  removeCategoryRankingSlot,
-  collapseCategoryRankingsToSlot,
 } from '../../redux/rootSlice';
 import { AppDispatch } from '../../redux/store';
+import { Category } from './types';
 
 /**
  * Clear all categories: collapse the per-category rankings down to the kept

@@ -1,12 +1,12 @@
 import classNames from 'classnames';
 import React from 'react';
 
-import { RoundVotes, SortKey, isPresent, toNumber } from './songModalUtils';
 import { countries } from '../../../data/Countries';
 import { Vote } from '../../../data/Vote';
 import { staggerStyle } from '../../../utilities/animationUtil';
 import { LazyLoadedFlag } from '../../LazyFlag';
 import { SegmentedControl } from '../../SegmentedControl';
+import { isPresent, RoundVotes, SortKey, toNumber } from './songModalUtils';
 
 type SortableHeaderProps = {
   sortKeyName: SortKey;

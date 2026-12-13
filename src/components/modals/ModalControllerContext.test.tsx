@@ -2,10 +2,10 @@
 import { act, renderHook } from '@testing-library/react';
 import React from 'react';
 
-import { ModalControllerProvider, useModalController } from './ModalControllerContext';
-import { CountryContestant } from '../../data/CountryContestant';
 import { countries } from '../../data/Countries';
+import { CountryContestant } from '../../data/CountryContestant';
 import { makeTestStore, storeWrapper } from '../../test/storeHarness';
+import { ModalControllerProvider, useModalController } from './ModalControllerContext';
 
 vi.mock('../video/VideoPipContext', () => ({
   VideoPipProvider: ({ children }: { children: React.ReactNode }) => <>{children}</>,

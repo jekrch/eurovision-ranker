@@ -1,6 +1,10 @@
 // @vitest-environment jsdom
-import { renderHook, act, waitFor } from '@testing-library/react';
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { act, renderHook, waitFor } from '@testing-library/react';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { ContestantRow } from '../components/table/tableTypes';
+import { makeTestStore, storeWrapper } from '../test/storeHarness';
+import { useContestantTable } from './useContestantTable';
 
 // Stub every I/O boundary the hook touches so it can be exercised purely:
 // the CSV fetch, the repository join, URL reads/writes, and logging.
@@ -13,10 +17,6 @@ vi.mock('../utilities/UrlUtil', () => ({
   updateQueryParams: vi.fn(),
 }));
 vi.mock('../utilities/logger', () => ({ logger: { error: vi.fn(), warn: vi.fn() } }));
-
-import { useContestantTable } from './useContestantTable';
-import { ContestantRow } from '../components/table/tableTypes';
-import { makeTestStore, storeWrapper } from '../test/storeHarness';
 
 const row = (id: string, overrides: Partial<ContestantRow> = {}): ContestantRow => ({
   id,

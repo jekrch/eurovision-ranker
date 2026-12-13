@@ -1,16 +1,15 @@
 import {
+  faCalendar,
   faDownload,
   faLink,
   faRotateRight,
   faStopwatch,
-  faCalendar,
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import classNames from 'classnames';
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import toast from 'react-hot-toast';
 
-import { quizLabel, quizPrimaryBtn, quizSecondaryBtn, quizWell } from './quizStyles';
 import { QuizResult } from '../../../data/quiz/quizTypes';
 import { encodeQuizCode } from '../../../utilities/quiz/quizCode';
 import { downloadQuizResultImage } from '../../../utilities/quiz/quizResultImage';
@@ -20,6 +19,7 @@ import {
   scoreMessage,
   typeBreakdown,
 } from '../../../utilities/quiz/quizScoring';
+import { quizLabel, quizPrimaryBtn, quizSecondaryBtn, quizWell } from './quizStyles';
 
 interface QuizResultsProps {
   result: QuizResult;

@@ -1,7 +1,7 @@
 import { toast } from 'react-hot-toast';
 
-import { formatDuration, formatYearRanges, scoreMessage, typeBreakdown } from './quizScoring';
 import { DIFFICULTY_META, QuizResult } from '../../data/quiz/quizTypes';
+import { formatDuration, formatYearRanges, scoreMessage, typeBreakdown } from './quizScoring';
 
 const cssVar = (name: string, fallback: string): string => {
   if (typeof window === 'undefined' || !document.documentElement) return fallback;

@@ -1,10 +1,10 @@
 import { useCallback } from 'react';
 
-import { useAppDispatch, useAppSelector } from './stateHooks';
 import { useModalController } from '../components/modals/ModalControllerContext';
 import { selectActiveRankedItems } from '../redux/rankingSelectors';
 import { setShowUnranked } from '../redux/rootSlice';
 import { AppState } from '../redux/store';
+import { useAppDispatch, useAppSelector } from './stateHooks';
 
 /**
  * Switches between the select view and the details view.

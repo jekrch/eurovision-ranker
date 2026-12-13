@@ -1,7 +1,7 @@
-import { convertToCSV, convertToJSON } from './ExportUtil';
 import { Contestant } from '../../data/Contestant';
 import { Country } from '../../data/Country';
 import { CountryContestant } from '../../data/CountryContestant';
+import { convertToCSV, convertToJSON } from './ExportUtil';
 
 const mockCountryContestants = [
   {

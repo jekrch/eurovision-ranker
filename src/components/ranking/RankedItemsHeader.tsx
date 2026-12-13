@@ -1,15 +1,13 @@
-import { faCircleInfo, faSort, faShareNodes } from '@fortawesome/free-solid-svg-icons';
+import { faCircleInfo, faShareNodes, faSort } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import classNames from 'classnames';
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import Ripples from 'react-ripples';
 
-import RankedHeaderMenu from './RankedHeaderMenu';
 import {
+  contests,
   ContestYearOption,
   contestYearOptions,
-  contests,
   formatContestYear,
 } from '../../data/Contests';
 import { CountryContestant } from '../../data/CountryContestant';
@@ -19,8 +17,10 @@ import { useHasUnsavedRanking, useRankingDirty } from '../../hooks/useRankingDir
 import { selectActiveRankedItems } from '../../redux/rankingSelectors';
 import { setActiveCategory, setContest, setShowTotalRank, setYear } from '../../redux/rootSlice';
 import { AppDispatch, AppState } from '../../redux/store';
+import { playRipple } from '../Button';
 import Dropdown from '../Dropdown';
 import GlobalConfirmationModal from '../modals/GlobalConfirmationModal';
+import RankedHeaderMenu from './RankedHeaderMenu';
 
 const yearOptions = contestYearOptions();
 const yearOptionLabels = yearOptions.map((o) => o.label);
@@ -308,35 +308,37 @@ const RankedItemsHeader: React.FC<IRankedItemsHeaderProps> = ({
           key={`total-tab-container`}
           className="flex bg-gray-800/40 border-(--er-border-lightest) mt-1 mb-[-0.2em] overflow-x-auto"
         >
-          <Ripples key="total-ripple" placeholder={<></>}>
-            <button
-              key="total-tab"
-              className={classNames(
-                'px-4 py-[0.2em] text-sm font-strong shrink-0',
-                activeTab === 0
-                  ? 'text-(--r-accent-blue) border-b-0 border-(--r-accent-ring)'
-                  : 'text-(--er-text-subtle) hover:text-(--er-interactive-primary)',
-              )}
-              onClick={() => setActiveTab(0)}
-            >
-              Total
-            </button>
-          </Ripples>
+          <button
+            key="total-tab"
+            className={classNames(
+              'relative overflow-hidden px-4 py-[0.2em] text-sm font-strong shrink-0',
+              activeTab === 0
+                ? 'text-(--r-accent-blue) border-b-0 border-(--r-accent-ring)'
+                : 'text-(--er-text-subtle) hover:text-(--er-interactive-primary)',
+            )}
+            onClick={(event) => {
+              playRipple(event);
+              setActiveTab(0);
+            }}
+          >
+            Total
+          </button>
           {categories.map((category, index) => (
-            <Ripples key={`ripple-${index + 1}`} placeholder={<></>}>
-              <button
-                key={`cat-btn-${index + 1}`}
-                className={classNames(
-                  'px-4 py-[0.2em] text-sm font-medium shrink-0',
-                  activeTab === index + 1
-                    ? 'text-(--r-accent-blue) border-b-0 border-(--r-accent-ring)'
-                    : 'text-(--er-text-muted) hover:text-(--er-interactive-primary)',
-                )}
-                onClick={() => setActiveTab(index + 1)}
-              >
-                {category.name}
-              </button>
-            </Ripples>
+            <button
+              key={`cat-btn-${index + 1}`}
+              className={classNames(
+                'relative overflow-hidden px-4 py-[0.2em] text-sm font-medium shrink-0',
+                activeTab === index + 1
+                  ? 'text-(--r-accent-blue) border-b-0 border-(--r-accent-ring)'
+                  : 'text-(--er-text-muted) hover:text-(--er-interactive-primary)',
+              )}
+              onClick={(event) => {
+                playRipple(event);
+                setActiveTab(index + 1);
+              }}
+            >
+              {category.name}
+            </button>
           ))}
         </div>
       )}

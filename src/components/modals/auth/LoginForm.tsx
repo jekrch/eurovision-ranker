@@ -1,10 +1,10 @@
 import { faEnvelope, faLock } from '@fortawesome/free-solid-svg-icons';
 import React from 'react';
 
+import { Button } from '../../Button';
 import { AuthErrorBox, IconInput } from './AuthFormElements';
 import { primaryBtn } from './authStyles';
 import { AuthTab } from './authTypes';
-import { Button } from '../../Button';
 
 type LoginFormProps = {
   email: string;

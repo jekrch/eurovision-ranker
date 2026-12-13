@@ -9,6 +9,10 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 
+import { Group } from '../../../../utilities/api/types';
+import { Button } from '../../../Button';
+import GlobalConfirmationModal from '../../GlobalConfirmationModal';
+import { dangerBtn, ghostBtn, iconBtn } from '../cloud/styles';
 import EditGroupModal from './EditGroupModal';
 import GroupAvatar from './GroupAvatar';
 import GroupInvitesSection from './GroupInvitesSection';
@@ -16,10 +20,6 @@ import GroupMembersSection from './GroupMembersSection';
 import GroupSharedRankingsSection from './GroupSharedRankingsSection';
 import GroupUsernameNudge from './GroupUsernameNudge';
 import { useGroupDetail } from './useGroupDetail';
-import { Group } from '../../../../utilities/api/types';
-import { Button } from '../../../Button';
-import GlobalConfirmationModal from '../../GlobalConfirmationModal';
-import { dangerBtn, ghostBtn, iconBtn } from '../cloud/styles';
 
 const GroupDetailView: React.FC<{
   groupId: string;

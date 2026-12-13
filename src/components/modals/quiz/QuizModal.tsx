@@ -2,15 +2,15 @@ import classNames from 'classnames';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { toast } from 'react-hot-toast';
 
+import { QuizAnswer, QuizConfig, QuizQuestion, QuizResult } from '../../../data/quiz/quizTypes';
+import { decodeQuizCode, mulberry32, randomSeed } from '../../../utilities/quiz/quizCode';
+import { generateQuiz } from '../../../utilities/quiz/quizGenerator';
 import Modal from '../Modal';
 import QuizCelebration from './QuizCelebration';
 import QuizPlay from './QuizPlay';
 import QuizPreview from './QuizPreview';
 import QuizResults from './QuizResults';
 import QuizSetup from './QuizSetup';
-import { QuizAnswer, QuizConfig, QuizQuestion, QuizResult } from '../../../data/quiz/quizTypes';
-import { decodeQuizCode, mulberry32, randomSeed } from '../../../utilities/quiz/quizCode';
-import { generateQuiz } from '../../../utilities/quiz/quizGenerator';
 
 interface QuizModalProps {
   isOpen: boolean;

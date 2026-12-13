@@ -1,9 +1,9 @@
-import { clone } from './ContestantUtil';
-import { logger } from './logger';
 import { ContestId, DEFAULT_CONTEST, sanitizeYear } from '../data/Contests';
 import { countries } from '../data/Countries';
 import { CountryContestant } from '../data/CountryContestant';
 import { ContestantVotes, Vote } from '../data/Vote';
+import { clone } from './ContestantUtil';
+import { logger } from './logger';
 
 export function getSourceCountryKey(voteSource: string) {
   if (voteSource?.length && voteSource !== 'All') {

@@ -1,9 +1,20 @@
 // @vitest-environment jsdom
-import { render, act } from '@testing-library/react';
+import { act, render } from '@testing-library/react';
 import React, { useEffect } from 'react';
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { CountryContestant } from '../data/CountryContestant';
+import {
+  setActiveCategory,
+  setSelectedContestants,
+  setShowTotalRank,
+  setShowUnranked,
+} from '../redux/rootSlice';
+import { AppState } from '../redux/store';
+import { makeTestStore, storeWrapper } from '../test/storeHarness';
+import { useAppDispatch, useAppSelector } from './stateHooks';
+import { useContestantTable } from './useContestantTable';
+import { useUrlWriter } from './useUrlWriter';
 
 // Only the data I/O boundary is stubbed; every URL/ranking utility runs for real
 // so the competing writers race exactly as they do in the app.
@@ -11,18 +22,6 @@ vi.mock('../utilities/CsvCache', () => ({ fetchContestantCsv: vi.fn() }));
 vi.mock('../utilities/ContestantRepository', () => ({
   getCountryContestantsByUids: vi.fn(async (uids: string[]) => uids.map((uid) => cc(uid))),
 }));
-
-import { useContestantTable } from './useContestantTable';
-import { useUrlWriter } from './useUrlWriter';
-import {
-  setShowTotalRank,
-  setActiveCategory,
-  setShowUnranked,
-  setSelectedContestants,
-} from '../redux/rootSlice';
-import { useAppDispatch, useAppSelector } from './stateHooks';
-import { AppState } from '../redux/store';
-import { makeTestStore, storeWrapper } from '../test/storeHarness';
 
 function cc(uid: string): CountryContestant {
   return {
@@ -42,9 +41,50 @@ const rrow = (uid: string) => ({
   place_contest: 1,
 });
 
-const slot0 = ['adb', 'aae', 'bpb', 'bpx', 'bpm', 'bps', 'bqc', 'bpl', 'bpn', 'bph', 'box', 'bov', 'aag'];
-const slot1 = ['bpb', 'adb', 'bpx', 'bpm', 'bps', 'bpl', 'bqc', 'bpn', 'bph', 'bov', 'box', 'aag', 'aaf'];
-const slot2 = [...slot1, 'aae', 'boy', 'bpa', 'bpc', 'bpd', 'bpe', 'bpf', 'bpi', 'bpk', 'bpp', 'bpr'];
+const slot0 = [
+  'adb',
+  'aae',
+  'bpb',
+  'bpx',
+  'bpm',
+  'bps',
+  'bqc',
+  'bpl',
+  'bpn',
+  'bph',
+  'box',
+  'bov',
+  'aag',
+];
+const slot1 = [
+  'bpb',
+  'adb',
+  'bpx',
+  'bpm',
+  'bps',
+  'bpl',
+  'bqc',
+  'bpn',
+  'bph',
+  'bov',
+  'box',
+  'aag',
+  'aaf',
+];
+const slot2 = [
+  ...slot1,
+  'aae',
+  'boy',
+  'bpa',
+  'bpc',
+  'bpd',
+  'bpe',
+  'bpf',
+  'bpi',
+  'bpk',
+  'bpp',
+  'bpr',
+];
 const allUids = Array.from(new Set([...slot0, ...slot1, ...slot2]));
 
 // Mirror App's "leaving Total for the select view" effect and useUrlSync's
@@ -57,7 +97,7 @@ function Harness() {
   const showTotalRank = useAppSelector((s: AppState) => s.root.showTotalRank);
 
   useEffect(() => {
-    if (categories.length > 0 && activeCategory === undefined && categories.length > 1) {
+    if (activeCategory === undefined && categories.length > 1) {
       dispatch(setShowTotalRank(true));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps

@@ -2,6 +2,10 @@ import classNames from 'classnames';
 import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Tooltip as ReactTooltip, type TooltipRefProps } from 'react-tooltip';
 
+import { CountryContestant } from '../../data/CountryContestant';
+import { useAppSelector } from '../../hooks/stateHooks';
+import { selectActiveRankedItems } from '../../redux/rankingSelectors';
+import { SegmentedControl } from '../SegmentedControl';
 import {
   differenceColor,
   differenceScale,
@@ -14,10 +18,6 @@ import MapCountryCard from './MapCountryCard';
 import Modal from './Modal';
 import { useModalController } from './ModalControllerContext';
 import { hairline } from './modalStyles';
-import { CountryContestant } from '../../data/CountryContestant';
-import { useAppSelector } from '../../hooks/stateHooks';
-import { selectActiveRankedItems } from '../../redux/rankingSelectors';
-import { SegmentedControl } from '../SegmentedControl';
 
 const LazyMapContent = React.lazy(() => import('./MapContent'));
 

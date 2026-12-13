@@ -1,27 +1,24 @@
 import {
-  faEllipsisH,
-  faGlobe,
-  faTv,
+  faCircleInfo,
+  faCircleQuestion,
   faCopy,
-  faLink,
+  faEdit,
+  faEllipsisH,
   faFile,
   faFileCode,
+  faGlobe,
+  faLink,
   faList,
-  faEdit,
   faPen,
+  faPlay,
   faSlidersH,
   faSort,
-  faPlay,
-  faCircleQuestion,
-  faCircleInfo,
+  faTv,
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import classNames from 'classnames';
-import React, { useState, useRef, useEffect } from 'react';
-import { CSSTransition } from 'react-transition-group';
+import React, { useEffect, useRef, useState } from 'react';
 
-import ImageCaptureMenuItem from './ImageCaptureMenuItem';
-import ImageStyleModal from './ImageStyleModal';
 import { contests } from '../../data/Contests';
 import { useAppDispatch, useAppSelector } from '../../hooks/stateHooks';
 import { selectActiveRankedItems } from '../../redux/rankingSelectors';
@@ -33,6 +30,8 @@ import { rankedHasAnyYoutubeLinks } from '../../utilities/YoutubeUtil';
 import MenuItem from '../MenuItem';
 import SubmenuItem from '../SubmenuItem';
 import { useVideoPip } from '../video/VideoPipContext';
+import ImageCaptureMenuItem from './ImageCaptureMenuItem';
+import ImageStyleModal from './ImageStyleModal';
 
 /** matches the standard dropdown's open/close timing (see Dropdown.tsx) */
 const MENU_ENTER_MS = 150;
@@ -62,6 +61,40 @@ const RankedHeaderMenu: React.FC<RankedHeaderMenuProps> = (props: RankedHeaderMe
   const { playList, hasPlayableVideos } = useVideoPip();
   const CLOSING_DURATION = 300;
   const menuNodeRef = useRef<HTMLUListElement>(null);
+
+  // the menu stays mounted through its leave animation (`menuMounted`) and
+  // animates open a frame after it mounts (`menuShown`), the same way the
+  // Dropdown panel does. Both flip during render so the panel mounts in the
+  // same render as the click and starts closing without a frame's delay.
+  const [menuMounted, setMenuMounted] = useState(false);
+  const [menuShown, setMenuShown] = useState(false);
+
+  if (isMenuOpen && !menuMounted) {
+    setMenuMounted(true);
+  }
+
+  if (!isMenuOpen && menuShown) {
+    setMenuShown(false);
+  }
+
+  useEffect(() => {
+    if (isMenuOpen) {
+      // a freshly inserted element has no style for a transition to start
+      // from, so read one back before asking for the open state
+      menuNodeRef.current?.getBoundingClientRect();
+      const frame = requestAnimationFrame(() => setMenuShown(true));
+
+      return () => cancelAnimationFrame(frame);
+    }
+
+    if (!menuMounted) {
+      return;
+    }
+
+    const timeout = setTimeout(() => setMenuMounted(false), MENU_LEAVE_MS);
+
+    return () => clearTimeout(timeout);
+  }, [isMenuOpen, menuMounted]);
   const showTotalRank = useAppSelector((state: AppState) => state.root.showTotalRank);
   const features = useAppSelector((state: AppState) => contests[state.root.contest].features);
   const toggleMenu = () => {
@@ -99,12 +132,9 @@ const RankedHeaderMenu: React.FC<RankedHeaderMenuProps> = (props: RankedHeaderMe
   };
 
   useEffect(() => {
-    let timeoutId: ReturnType<typeof setTimeout> | undefined;
-
     document.addEventListener('mousedown', handleClickOutside);
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
-      clearTimeout(timeoutId);
       document.body.classList.remove('no-scroll');
     };
   }, []);
@@ -157,17 +187,18 @@ const RankedHeaderMenu: React.FC<RankedHeaderMenuProps> = (props: RankedHeaderMe
       >
         <FontAwesomeIcon className="text-(--er-text-secondary)" icon={faEllipsisH} />
       </button>
-      <CSSTransition
-        in={isMenuOpen}
-        timeout={{ enter: MENU_ENTER_MS, exit: MENU_LEAVE_MS }}
-        classNames="menu"
-        nodeRef={menuNodeRef}
-        unmountOnExit
-      >
+      {menuMounted && (
         <ul
           ref={menuNodeRef}
           role="menu"
-          className="absolute z-20 min-w-[190px] right-0 mt-2 origin-top-right rounded-xl border border-(--er-border-subtle) bg-(--er-surface-secondary) shadow-2xl shadow-black/50 overflow-hidden flex flex-col py-1"
+          style={{ transitionDuration: `${menuShown ? MENU_ENTER_MS : MENU_LEAVE_MS}ms` }}
+          className={classNames(
+            'absolute z-20 min-w-[190px] right-0 mt-2 origin-top-right rounded-xl border border-(--er-border-subtle) bg-(--er-surface-secondary) shadow-2xl shadow-black/50 overflow-hidden flex flex-col py-1',
+            'transition motion-reduce:transition-none',
+            menuShown
+              ? 'translate-y-0 scale-100 opacity-100 ease-out'
+              : 'pointer-events-none -translate-y-1 scale-95 opacity-0 ease-in',
+          )}
         >
           {hasPlayableVideos && (
             <MenuItem icon={faPlay} text="Play Ranking" onClick={playList} afterClick={close} />
@@ -279,7 +310,7 @@ const RankedHeaderMenu: React.FC<RankedHeaderMenuProps> = (props: RankedHeaderMe
             />
           </SubmenuItem>
         </ul>
-      </CSSTransition>
+      )}
 
       <ImageStyleModal
         isOpen={isImageStyleModalOpen}

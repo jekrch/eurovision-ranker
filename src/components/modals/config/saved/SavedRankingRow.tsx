@@ -1,11 +1,11 @@
 import {
+  faGlobe,
+  faLink,
+  faLock,
+  faPen,
+  faShareNodes,
   faTrash,
   faUpload,
-  faPen,
-  faGlobe,
-  faLock,
-  faLink,
-  faShareNodes,
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import React from 'react';

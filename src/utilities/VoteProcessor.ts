@@ -1,8 +1,8 @@
-import { fetchVotesForYear, fetchVotesForYearsAndCountries } from './VoteRepository';
-import { assignVotes } from './VoteUtil';
 import { ContestId, DEFAULT_CONTEST, sanitizeYear } from '../data/Contests';
 import { CountryContestant } from '../data/CountryContestant';
 import { ContestantVotes, Vote } from '../data/Vote';
+import { fetchVotesForYear, fetchVotesForYearsAndCountries } from './VoteRepository';
+import { assignVotes } from './VoteUtil';
 
 let cachedVoteContest: ContestId;
 let cachedVoteYear: string;
@@ -128,9 +128,7 @@ function convertToValidRound(round: string): string {
     return lowercaseRound;
   }
 
-  // Default to 'final' if an invalid round is provided
   throw new Error(`Invalid round "${round}" provided. Defaulting to "final".`);
-  return 'final';
 }
 
 /**

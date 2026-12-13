@@ -1,8 +1,8 @@
 import { createSelector } from '@reduxjs/toolkit';
 
-import { AppState } from './store';
 import { DEFAULT_CONTEST } from '../data/Contests';
 import { encodeRankingsToURL } from '../utilities/UrlUtil';
+import { AppState } from './store';
 
 /**
  * The canonical URL parameter set projected from the store — the inverse of

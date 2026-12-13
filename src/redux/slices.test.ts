@@ -1,5 +1,25 @@
 import { combineReducers, configureStore } from '@reduxjs/toolkit';
-import { describe, it, expect, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+
+import { ContestantRow } from '../components/table/tableTypes';
+import { Group, GroupInvite, UserRanking } from '../utilities/api/types';
+import authReducer, {
+  addGroupIdToRanking,
+  loginSuccess,
+  logout,
+  removeGroupIdFromRanking,
+  setSavedRankings,
+} from './authSlice';
+import groupsReducer, { removeGroup, setGroupInvites, setGroups } from './groupsSlice';
+import rootReducer, {
+  setActiveCategory,
+  setActiveRankingAndSyncCategoryMembership,
+  setCategories,
+  setCategoryRankings,
+  setGlobalSearch,
+  setName,
+} from './rootSlice';
+import tableReducer, { setEntries, toggleSelectedContestant } from './tableSlice';
 
 // The api client touches localStorage on import (token persistence). Stub it so
 // the slices can be exercised in isolation without a DOM storage backend.
@@ -8,26 +28,6 @@ vi.mock('../utilities/api/client', () => ({
   setToken: vi.fn(),
   TOKEN_STORAGE_KEY: 'er_token',
 }));
-
-import authReducer, {
-  loginSuccess,
-  logout,
-  setSavedRankings,
-  addGroupIdToRanking,
-  removeGroupIdFromRanking,
-} from './authSlice';
-import groupsReducer, { setGroups, setGroupInvites, removeGroup } from './groupsSlice';
-import rootReducer, {
-  setName,
-  setCategories,
-  setActiveCategory,
-  setGlobalSearch,
-  setCategoryRankings,
-  setActiveRankingAndSyncCategoryMembership,
-} from './rootSlice';
-import tableReducer, { toggleSelectedContestant, setEntries } from './tableSlice';
-import { ContestantRow } from '../components/table/tableTypes';
-import { Group, GroupInvite, UserRanking } from '../utilities/api/types';
 
 function makeStore() {
   return configureStore({

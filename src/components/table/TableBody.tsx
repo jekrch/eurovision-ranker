@@ -1,12 +1,12 @@
-import { faPlus, faMinus, faCheck } from '@fortawesome/free-solid-svg-icons';
+import { faCheck, faMinus, faPlus } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import classNames from 'classnames';
 import React from 'react';
-import Ripples from 'react-ripples';
 
-import { ContestantRow } from './tableTypes';
 import { useViewOpening } from '../../hooks/useViewOpening';
 import { staggerStyle } from '../../utilities/animationUtil';
+import { playRipple } from '../Button';
+import { ContestantRow } from './tableTypes';
 
 interface TableBodyProps {
   paginatedContestants: ContestantRow[];
@@ -49,35 +49,33 @@ const TableBody: React.FC<TableBodyProps> = ({
               )}
             >
               <div className="flex justify-center h-full">
-                <Ripples
-                  className="flex items-center justify-center w-full h-full"
-                  placeholder={<></>}
+                <button
+                  onClick={(event) => {
+                    playRipple(event);
+                    handleToggleSelected(contestant.id);
+                  }}
+                  aria-label={showSelected ? 'Remove' : isSelected ? 'Deselect' : 'Select'}
+                  className="relative overflow-hidden flex items-center justify-center p-2 h-full w-full focus:outline-hidden"
                 >
-                  <button
-                    onClick={() => handleToggleSelected(contestant.id)}
-                    aria-label={showSelected ? 'Remove' : isSelected ? 'Deselect' : 'Select'}
-                    className="flex items-center justify-center p-2 h-full w-full focus:outline-hidden"
+                  <span
+                    className={classNames(
+                      'flex h-7 w-7 items-center justify-center rounded-full text-xs ring-1 transition-colors',
+                      showSelected
+                        ? 'bg-(--er-accent-error)/10 ring-(--er-accent-error)/30 text-(--er-accent-error) group-hover:bg-(--er-accent-error)/20'
+                        : isSelected
+                          ? 'bg-(--er-accent-success)/15 ring-(--er-accent-success)/40 text-(--er-accent-success)'
+                          : 'bg-white/5 ring-white/10 text-(--er-text-tertiary) group-hover:bg-(--er-button-primary) group-hover:ring-transparent group-hover:text-(--er-on-button-primary)',
+                    )}
                   >
-                    <span
-                      className={classNames(
-                        'flex h-7 w-7 items-center justify-center rounded-full text-xs ring-1 transition-colors',
-                        showSelected
-                          ? 'bg-(--er-accent-error)/10 ring-(--er-accent-error)/30 text-(--er-accent-error) group-hover:bg-(--er-accent-error)/20'
-                          : isSelected
-                            ? 'bg-(--er-accent-success)/15 ring-(--er-accent-success)/40 text-(--er-accent-success)'
-                            : 'bg-white/5 ring-white/10 text-(--er-text-tertiary) group-hover:bg-(--er-button-primary) group-hover:ring-transparent group-hover:text-(--er-on-button-primary)',
-                      )}
-                    >
-                      {showSelected ? (
-                        <FontAwesomeIcon icon={faMinus} />
-                      ) : isSelected ? (
-                        <FontAwesomeIcon icon={faCheck} />
-                      ) : (
-                        <FontAwesomeIcon icon={faPlus} />
-                      )}
-                    </span>
-                  </button>
-                </Ripples>
+                    {showSelected ? (
+                      <FontAwesomeIcon icon={faMinus} />
+                    ) : isSelected ? (
+                      <FontAwesomeIcon icon={faCheck} />
+                    ) : (
+                      <FontAwesomeIcon icon={faPlus} />
+                    )}
+                  </span>
+                </button>
               </div>
             </td>
             <td className="px-6 py-4 whitespace-nowrap overflow-x-clip tabular-nums text-(--er-text-tertiary)">

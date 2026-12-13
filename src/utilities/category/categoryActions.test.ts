@@ -1,14 +1,14 @@
-import { clearCategories, deleteCategory, saveCategories } from './categoryActions';
-import { Category } from './types';
+import { configureStore } from '@reduxjs/toolkit';
+
+import { CountryContestant } from '../../data/CountryContestant';
 import rootReducer, {
   setActiveCategory,
   setCategories,
   setCategoryRankings,
   setShowTotalRank,
 } from '../../redux/rootSlice';
-import { CountryContestant } from '../../data/CountryContestant';
-
-import { configureStore } from '@reduxjs/toolkit';
+import { clearCategories, deleteCategory, saveCategories } from './categoryActions';
+import { Category } from './types';
 
 function makeStore() {
   return configureStore({ reducer: { root: rootReducer } });

@@ -1,16 +1,16 @@
 import { useCallback } from 'react';
 
-import { useAppDispatch, useAppSelector } from './stateHooks';
 import { CountryContestant } from '../data/CountryContestant';
 import {
+  clearAllCategoryRankings,
   setContestants,
   setRankedItems,
-  setUnrankedItems,
   setSelectedContestants,
-  clearAllCategoryRankings,
+  setUnrankedItems,
 } from '../redux/rootSlice';
 import { AppState } from '../redux/store';
 import { fetchCountryContestantsByYear } from '../utilities/ContestantRepository';
+import { useAppDispatch, useAppSelector } from './stateHooks';
 
 export const useResetRanking = () => {
   const dispatch = useAppDispatch();

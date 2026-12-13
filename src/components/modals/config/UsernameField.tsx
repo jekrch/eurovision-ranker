@@ -1,4 +1,4 @@
-import { faPen, faCheck, faXmark } from '@fortawesome/free-solid-svg-icons';
+import { faCheck, faPen, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import React, { useState } from 'react';
 import toast from 'react-hot-toast';

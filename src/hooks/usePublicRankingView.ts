@@ -2,14 +2,14 @@ import React from 'react';
 import toast from 'react-hot-toast';
 
 import {
-  setName,
-  setYear,
-  setShowUnranked,
+  enterPublicView,
+  exitPublicView,
   setCurrentRankingId,
   setLastSavedSignature,
   setLoadedAuthor,
-  enterPublicView,
-  exitPublicView,
+  setName,
+  setShowUnranked,
+  setYear,
 } from '../redux/rootSlice';
 import { AppDispatch } from '../redux/store';
 import { getToken } from '../utilities/api/client';

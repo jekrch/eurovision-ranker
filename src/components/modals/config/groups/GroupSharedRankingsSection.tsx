@@ -6,7 +6,7 @@ import { formatContestYear } from '../../../../data/Contests';
 import { storedRankingContest } from '../../../../utilities/api/rankingParams';
 import { AuthUser, SharedRanking } from '../../../../utilities/api/types';
 import { shortDate } from '../cloud/helpers';
-import { sectionLabel, iconBtn, actionBtn, dangerActionBtn } from '../cloud/styles';
+import { actionBtn, dangerActionBtn, iconBtn, sectionLabel } from '../cloud/styles';
 
 // Rankings shared with the group. Each member can open any shared ranking;
 // you can unshare your own.

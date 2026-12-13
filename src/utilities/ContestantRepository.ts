@@ -1,14 +1,14 @@
 import Papa from 'papaparse';
 
-import { fetchContestantCsv, fetchLyricsCsv } from './CsvCache';
-import { logger } from './logger';
-import { getUrlParam } from './UrlUtil';
-import { assignVotesByContestants } from './VoteProcessor';
 import { Contestant, ContestantData } from '../data/Contestant';
 import { ContestId, DEFAULT_CONTEST, sanitizeYear } from '../data/Contests';
 import { countries } from '../data/Countries';
 import { CountryContestant } from '../data/CountryContestant';
 import { SongDetails } from '../data/SongDetails';
+import { fetchContestantCsv, fetchLyricsCsv } from './CsvCache';
+import { logger } from './logger';
+import { getUrlParam } from './UrlUtil';
+import { assignVotesByContestants } from './VoteProcessor';
 
 /** Shape of a row parsed from the contestants CSV (all cells are strings). */
 /** Minimal structural view of a PapaParse result (only `data` is consumed). */

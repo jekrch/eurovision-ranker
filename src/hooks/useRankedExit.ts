@@ -40,11 +40,7 @@ export interface RankedExit {
    * can start taking them back while they go; `commit` has to finish the job
    * on its own, since without motion it's all that runs.
    */
-  clearRanked: (
-    items: CountryContestant[],
-    commit: () => unknown,
-    overlap?: () => unknown,
-  ) => void;
+  clearRanked: (items: CountryContestant[], commit: () => unknown, overlap?: () => unknown) => void;
 }
 
 /**

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 
-import { findTourTarget, waitForTourTarget } from './tourTarget';
 import { logger } from '../utilities/logger';
+import { findTourTarget, waitForTourTarget } from './tourTarget';
 
 /** how often the watchdog re-checks the target of the step being shown */
 const WATCHDOG_POLL_MS = 100;

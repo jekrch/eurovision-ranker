@@ -1,14 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
 
-import GroupUsernameNudge from './GroupUsernameNudge';
 import { useAppDispatch } from '../../../../hooks/stateHooks';
 import { upsertGroup } from '../../../../redux/rootSlice';
 import { createGroup } from '../../../../utilities/api/groups';
 import { Group } from '../../../../utilities/api/types';
 import { apiErrToast } from '../cloud/helpers';
 import NestedSheet from '../cloud/NestedSheet';
-import { sectionLabel, inputClass, primaryBtn, ghostBtn } from '../cloud/styles';
+import { ghostBtn, inputClass, primaryBtn, sectionLabel } from '../cloud/styles';
+import GroupUsernameNudge from './GroupUsernameNudge';
 
 const CreateGroupModal: React.FC<{
   isOpen: boolean;

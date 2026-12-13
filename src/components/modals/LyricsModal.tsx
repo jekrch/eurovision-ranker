@@ -8,6 +8,11 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import classNames from 'classnames';
 import React from 'react';
 
+import { CountryContestant } from '../../data/CountryContestant';
+import { useAppSelector } from '../../hooks/stateHooks';
+import { AppState } from '../../redux/store';
+import TabBar from '../TabBar';
+import TabButton from '../TabButton';
 import Modal from './Modal';
 import { hairline } from './modalStyles';
 import SongLyricsTab from './song/SongLyricsTab';
@@ -16,11 +21,6 @@ import SongThumbnailBackdrop from './song/SongThumbnailBackdrop';
 import SongVideoTab from './song/SongVideoTab';
 import SongVotesTab from './song/SongVotesTab';
 import { useSongModal } from './song/useSongModal';
-import { CountryContestant } from '../../data/CountryContestant';
-import { useAppSelector } from '../../hooks/stateHooks';
-import { AppState } from '../../redux/store';
-import TabBar from '../TabBar';
-import TabButton from '../TabButton';
 
 type SongModalProps = {
   isOpen: boolean;

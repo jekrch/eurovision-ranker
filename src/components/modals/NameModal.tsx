@@ -1,12 +1,12 @@
 import classNames from 'classnames';
 import React, { useEffect, useRef, useState } from 'react';
 
-import Modal from './Modal';
-import { modalActionBtn, modalFooter } from './modalStyles';
 import { useAppDispatch, useAppSelector } from '../../hooks/stateHooks';
 import { setName } from '../../redux/rootSlice';
 import { AppDispatch, AppState } from '../../redux/store';
 import IconButton from '../IconButton';
+import Modal from './Modal';
+import { modalActionBtn, modalFooter } from './modalStyles';
 
 type NameModalProps = {
   isOpen: boolean;

@@ -1,5 +1,5 @@
-import { clone, getDistinctRankedYears, getUids } from './ContestantUtil';
 import { CountryContestant } from '../data/CountryContestant';
+import { clone, getDistinctRankedYears, getUids } from './ContestantUtil';
 
 function countryContestant(
   key: string,

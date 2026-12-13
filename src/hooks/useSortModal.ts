@@ -1,8 +1,8 @@
-import { useState, useCallback } from 'react';
+import { useCallback, useState } from 'react';
 
-import { useAppSelector } from './stateHooks';
 import { CountryContestant } from '../data/CountryContestant';
 import { selectActiveRankedItems } from '../redux/rankingSelectors';
+import { useAppSelector } from './stateHooks';
 
 /**
  * Custom hook for managing the sorter modal

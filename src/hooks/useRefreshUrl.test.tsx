@@ -1,13 +1,13 @@
 // @vitest-environment jsdom
-import { renderHook, act } from '@testing-library/react';
-import { describe, it, expect, beforeEach } from 'vitest';
+import { act, renderHook } from '@testing-library/react';
+import { beforeEach, describe, expect, it } from 'vitest';
 
-import { useRefreshUrl } from './useRefreshUrl';
-import { Category } from '../utilities/CategoryUtil';
 import { CountryContestant } from '../data/CountryContestant';
 import { selectActiveRankedItems } from '../redux/rankingSelectors';
 import { setUnrankedItems } from '../redux/rootSlice';
 import { makeTestStore, storeWrapper } from '../test/storeHarness';
+import { Category } from '../utilities/CategoryUtil';
+import { useRefreshUrl } from './useRefreshUrl';
 
 const cc = (id: string): CountryContestant =>
   ({ id, uid: id, country: { id, key: id, name: id }, contestant: null }) as CountryContestant;

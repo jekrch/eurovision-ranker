@@ -32,7 +32,7 @@ jobs:
       run: bun run typecheck
 
     - name: Lint
-      # warnings are allowed for now (import/order + exhaustive-deps); fail only on errors.
+      # warnings are allowed for now (exhaustive-deps); fail only on errors.
       run: bun run lint
 
     - name: Run tests with coverage

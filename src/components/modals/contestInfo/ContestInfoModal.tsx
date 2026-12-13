@@ -8,8 +8,6 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import classNames from 'classnames';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 
-import ContestTimeline from './ContestTimeline';
-import { ContestSheet, useContestSheet } from './useContestSheet';
 import { ContestInfo } from '../../../data/ContestInfo';
 import { contests } from '../../../data/Contests';
 import { countries } from '../../../data/Countries';
@@ -32,6 +30,8 @@ import { SlideSwap, SwapDirection } from '../../SlideSwap';
 import Modal from '../Modal';
 import { useModalController } from '../ModalControllerContext';
 import { eyebrow, hairline } from '../modalStyles';
+import ContestTimeline from './ContestTimeline';
+import { ContestSheet, useContestSheet } from './useContestSheet';
 
 interface ContestInfoModalProps {
   isOpen: boolean;

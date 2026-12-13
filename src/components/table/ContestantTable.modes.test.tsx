@@ -2,6 +2,11 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import React from 'react';
 
+import { Contestant } from '../../data/Contestant';
+import { CountryContestant } from '../../data/CountryContestant';
+import { makeTestStore, storeWrapper } from '../../test/storeHarness';
+import ContestantTable from './ContestantTable';
+
 const repository = vi.hoisted(() => ({
   fetchCountryContestantsByYear: vi.fn(),
   getCountryContestantsByUids: vi.fn(),
@@ -21,11 +26,6 @@ vi.mock('../../utilities/UrlUtil', () => ({
 }));
 // react-tooltip's mount effect probes CSS APIs jsdom doesn't implement.
 vi.mock('../TooltipHelp', () => ({ default: () => null }));
-
-import ContestantTable from './ContestantTable';
-import { Contestant } from '../../data/Contestant';
-import { CountryContestant } from '../../data/CountryContestant';
-import { makeTestStore, storeWrapper } from '../../test/storeHarness';
 
 const countryContestant = (id: string, year: string): CountryContestant =>
   ({

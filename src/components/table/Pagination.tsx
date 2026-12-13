@@ -8,9 +8,9 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import classNames from 'classnames';
 import React from 'react';
 
+import { Button } from '../Button';
 import Dropdown from '../Dropdown';
 import { ContestantRow } from './tableTypes';
-import { Button } from '../Button';
 
 interface PaginationProps {
   pageSize: number;

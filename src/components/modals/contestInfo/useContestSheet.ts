@@ -8,8 +8,8 @@ import {
 } from '../../../utilities/ContestantRepository';
 import { getContestInfo, getParticipationByYear } from '../../../utilities/ContestInfoRepository';
 import {
-  ContestResults,
   computeResults,
+  ContestResults,
   countryCount,
   ParticipationChanges,
   participationChanges,

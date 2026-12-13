@@ -1,12 +1,12 @@
 // @vitest-environment jsdom
 import { renderHook } from '@testing-library/react';
-import { describe, it, expect } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
-import { useRankingDirty } from './useRankingDirty';
 import { CountryContestant } from '../data/CountryContestant';
+import { makeTestStore, storeWrapper } from '../test/storeHarness';
 import { buildRankingParamsFromUrl } from '../utilities/api/rankingParams';
 import { buildSignature } from '../utilities/api/rankingSignature';
-import { makeTestStore, storeWrapper } from '../test/storeHarness';
+import { useRankingDirty } from './useRankingDirty';
 
 const cc = (id: string): CountryContestant =>
   ({ id, uid: id, country: { id, key: id, name: id }, contestant: null }) as CountryContestant;
@@ -27,7 +27,9 @@ const render = (preloaded: Parameters<typeof makeTestStore>[0]) =>
 
 describe('useRankingDirty', () => {
   it('treats state as dirty when no ranking id is associated', () => {
-    const { result } = render({ root: { name: 'Mine', year: '2024', categoryRankings: [[cc('a')]] } });
+    const { result } = render({
+      root: { name: 'Mine', year: '2024', categoryRankings: [[cc('a')]] },
+    });
 
     expect(result.current.currentRankingId).toBeNull();
     expect(result.current.isDirty).toBe(true);

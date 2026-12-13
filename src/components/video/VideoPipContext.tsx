@@ -1,11 +1,12 @@
+import { faPlay } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import React, { createContext, useContext, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { FaPlay } from 'react-icons/fa';
 
+import { CountryContestant } from '../../data/CountryContestant';
 import PipControlBar from './PipControlBar';
 import { usePipPlayer } from './usePipPlayer';
-import { VideoInfo, buildSrc, computePipGeom, PLAYER_FRAME_ID } from './videoPipShared';
-import { CountryContestant } from '../../data/CountryContestant';
+import { buildSrc, computePipGeom, PLAYER_FRAME_ID, VideoInfo } from './videoPipShared';
 
 /**
  * Picture-in-Picture video support.
@@ -243,7 +244,7 @@ export const VideoDock: React.FC<{ info: VideoInfo }> = ({ info }) => {
             className="absolute inset-0 h-full w-full object-cover"
           />
           <span className="absolute inset-0 m-auto flex h-12 w-[4.25rem] items-center justify-center rounded-xl bg-black/70 transition-colors group-hover:bg-[#FF0000]">
-            <FaPlay className="ml-1 text-xl text-white" />
+            <FontAwesomeIcon icon={faPlay} className="ml-1 text-xl text-white" />
           </span>
         </button>
       )}

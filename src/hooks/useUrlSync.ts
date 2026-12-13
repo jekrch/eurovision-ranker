@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 
 import { reloadRankingsForYear } from '../redux/rankingActions';
-import { setActiveCategory, setShowTotalRank, setCategories } from '../redux/rootSlice';
+import { setActiveCategory, setCategories, setShowTotalRank } from '../redux/rootSlice';
 import { AppDispatch, AppState } from '../redux/store';
 import { parseCategoriesUrlParam } from '../utilities/CategoryUtil';
 import { loadAllCategoryRankingsFromURL } from '../utilities/UrlUtil';

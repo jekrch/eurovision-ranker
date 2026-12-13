@@ -2,11 +2,6 @@ import { DragDropContext, OnDragEndResponder } from '@hello-pangea/dnd';
 import classNames from 'classnames';
 import React, { Suspense, useCallback, useState } from 'react';
 
-import { useModalController } from './modals/ModalControllerContext';
-import EditNav from './nav/EditNav';
-import ContentPlaceholder from './ranking/ContentPlaceholder';
-import { Switch } from './Switch';
-import TooltipHelp from './TooltipHelp';
 import { contests } from '../data/Contests';
 import { useAppSelector } from '../hooks/stateHooks';
 import { useBulkMove } from '../hooks/useBulkMove';
@@ -15,6 +10,11 @@ import { useRankedExit } from '../hooks/useRankedExit';
 import { useRankingDragDrop } from '../hooks/useRankingDragDrop';
 import { RankingAddition } from '../hooks/useRecentlyAdded';
 import { useViewSwitch } from '../hooks/useViewSwitch';
+import { useModalController } from './modals/ModalControllerContext';
+import EditNav from './nav/EditNav';
+import ContentPlaceholder from './ranking/ContentPlaceholder';
+import { Switch } from './Switch';
+import TooltipHelp from './TooltipHelp';
 
 // lazy load the list views to reduce initial bundle size
 const LazyRankedCountriesList = React.lazy(() => import('./ranking/RankedCountriesList'));

@@ -2,6 +2,15 @@
 @import './tokens.css';
 
 /*
+  FontAwesome 7 makes every icon fixed width (1.25em) by default. Keep the
+  natural glyph width the app was designed around; opt back into fixed width
+  per icon with the `fa-width-fixed` class.
+*/
+:root {
+  --fa-width: auto;
+}
+
+/*
   The default border color has changed to `currentcolor` in Tailwind CSS v4,
   so we've added these compatibility styles to make sure everything still
   looks the same as it did with Tailwind CSS v3.
@@ -1037,61 +1046,6 @@ code {
   padding-bottom: calc(env(safe-area-inset-bottom) + 1rem);
 }
 
-
-/* the header menu opens and closes on the same curve as the standard dropdown
-   (see Dropdown.tsx): the enter is the showier half, the close gets out of the
-   way quickly */
-.menu-enter {
-  opacity: 0;
-  transform: translateY(-4px) scale(0.95);
-}
-
-.menu-enter-active {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-  transition: opacity 150ms ease-out, transform 150ms ease-out;
-}
-
-.menu-exit {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-}
-
-.menu-exit-active {
-  opacity: 0;
-  transform: translateY(-4px) scale(0.95);
-  pointer-events: none;
-  transition: opacity 100ms ease-in, transform 100ms ease-in;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .menu-enter-active,
-  .menu-exit-active {
-    transition: none;
-  }
-}
-
-.submenu-enter {
-  opacity: 0;
-  transform: translateY(-20px);
-  transition: opacity 200ms, transform 200ms;
-}
-
-.submenu-enter-active {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.submenu-exit {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.submenu-exit-active {
-  opacity: 0;
-  transform: translateY(-20px);
-  transition: opacity 200ms, transform 200ms;
-}
 
 .rotate-90 {
   transform: rotate(90deg);

@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 
-import { useAppSelector } from './stateHooks';
 import { selectUrlParams } from '../redux/urlSelectors';
+import { useAppSelector } from './stateHooks';
 
 /**
  * Static params this writer authors, projected from the store — the entire

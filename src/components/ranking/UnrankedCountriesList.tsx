@@ -1,12 +1,9 @@
+import { faMagnifyingGlass, faXmark } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { Draggable } from '@hello-pangea/dnd';
 import classNames from 'classnames';
 import React, { CSSProperties, useLayoutEffect, useRef, useState } from 'react';
-import { FaSearch, FaTimes } from 'react-icons/fa';
 
-import { Card } from './Card';
-import PhantomArrow from './PhantomArrow';
-import { StrictModeDroppable } from './StrictModeDroppable';
-import UnrankedEmptyState from './UnrankedEmptyState';
 import { CountryContestant } from '../../data/CountryContestant';
 import { useAppSelector } from '../../hooks/stateHooks';
 import { useArrivals } from '../../hooks/useArrivals';
@@ -17,6 +14,10 @@ import { useWidthMorph } from '../../hooks/useWidthMorph';
 import { selectActiveRankedItems } from '../../redux/rankingSelectors';
 import { AppState } from '../../redux/store';
 import { staggerStyle } from '../../utilities/animationUtil';
+import { Card } from './Card';
+import PhantomArrow from './PhantomArrow';
+import { StrictModeDroppable } from './StrictModeDroppable';
+import UnrankedEmptyState from './UnrankedEmptyState';
 
 interface UnrankedCountriesListProps {
   onAddToRanked?: (item: CountryContestant) => void;
@@ -134,7 +135,11 @@ const UnrankedCountriesList: React.FC<UnrankedCountriesListProps> = ({
         // the rows slide under it cleanly.
         <div className="sticky top-0 z-20 shrink-0 px-2 pt-2.5 pb-2 bg-[linear-gradient(to_bottom,var(--er-nav-gradient-start)_70%,transparent)]">
           <label className="h-8 px-2.5 flex items-center gap-2 shrink-0 rounded-md border border-[color-mix(in_srgb,var(--er-border-primary)_40%,transparent)] bg-(--er-surface-primary) shadow-[0_4px_10px_-4px_rgba(0,0,0,0.5)] text-(--er-text-muted) focus-within:border-(--er-border-secondary)">
-            <FaSearch className="shrink-0 text-xs" aria-hidden="true" />
+            <FontAwesomeIcon
+              icon={faMagnifyingGlass}
+              className="shrink-0 text-xs"
+              aria-hidden="true"
+            />
             <input
               type="search"
               value={query}
@@ -151,7 +156,7 @@ const UnrankedCountriesList: React.FC<UnrankedCountriesListProps> = ({
                 onClick={() => setQuery('')}
                 className="pop-in-animation shrink-0 grid place-items-center w-5 h-5 rounded-full hover:text-(--er-text-secondary)"
               >
-                <FaTimes className="text-xs" aria-hidden="true" />
+                <FontAwesomeIcon icon={faXmark} className="text-xs" aria-hidden="true" />
               </button>
             )}
           </label>

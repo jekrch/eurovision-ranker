@@ -1,24 +1,25 @@
 // @vitest-environment jsdom
-import { render, act, waitFor } from '@testing-library/react';
+import { act, render, waitFor } from '@testing-library/react';
 import React, { useEffect, useRef, useState } from 'react';
 import { Provider } from 'react-redux';
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { useAppDispatch, useAppSelector } from './stateHooks';
-import { usePublicRankingView } from './usePublicRankingView';
-import { useUrlSync } from './useUrlSync';
-import { useUrlWriter } from './useUrlWriter';
 import { CountryContestant } from '../data/CountryContestant';
 import { selectActiveRankedItems } from '../redux/rankingSelectors';
 import {
   setActiveCategory,
   setContest,
-  setShowTotalRank,
   setRankedItems,
+  setShowTotalRank,
 } from '../redux/rootSlice';
 import { makeTestStore, TestStore } from '../test/storeHarness';
+import { getPublicRanking } from '../utilities/api/rankings';
 import { fetchCountryContestantsByYear } from '../utilities/ContestantRepository';
 import { handlePopState } from '../utilities/EventListenerUtil';
+import { useAppDispatch, useAppSelector } from './stateHooks';
+import { usePublicRankingView } from './usePublicRankingView';
+import { useUrlSync } from './useUrlSync';
+import { useUrlWriter } from './useUrlWriter';
 
 /**
  * End-to-end tests for the URL <-> Redux sync contract. The URL is the
@@ -64,8 +65,6 @@ vi.mock('../utilities/api/client', () => ({
   getToken: vi.fn(() => null),
 }));
 vi.mock('react-hot-toast', () => ({ default: { error: vi.fn(), success: vi.fn() } }));
-
-import { getPublicRanking } from '../utilities/api/rankings';
 
 interface HarnessApi {
   // Simulate a drag edit: replace the ranked items and trigger a URL refresh.

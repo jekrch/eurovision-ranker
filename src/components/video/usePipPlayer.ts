@@ -1,23 +1,23 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
-import {
-  VideoInfo,
-  Mode,
-  Geom,
-  PLAYER_FRAME_ID,
-  YT_PLAYING,
-  YT_ENDED,
-  YT_BUFFERING,
-  TRANSITION,
-  AUTO_CONTINUE_KEY,
-  videoInfoFor,
-  itemKey,
-  computePipGeom,
-} from './videoPipShared';
 import { CountryContestant } from '../../data/CountryContestant';
 import { useAppSelector } from '../../hooks/stateHooks';
 import { selectActiveRankedItems } from '../../redux/rankingSelectors';
 import { getYouTubeVideoId } from '../../utilities/YoutubeUtil';
+import {
+  AUTO_CONTINUE_KEY,
+  computePipGeom,
+  Geom,
+  itemKey,
+  Mode,
+  PLAYER_FRAME_ID,
+  TRANSITION,
+  VideoInfo,
+  videoInfoFor,
+  YT_BUFFERING,
+  YT_ENDED,
+  YT_PLAYING,
+} from './videoPipShared';
 
 /**
  * The stateful Picture-in-Picture player engine: it owns the single iframe's

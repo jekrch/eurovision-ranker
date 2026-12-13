@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
-import { render, screen, act, fireEvent } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import React from 'react';
 import { ACTIONS, EVENTS, STATUS } from 'react-joyride';
-import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import JoyrideTour from './JoyrideTour';
 import { makeTestStore, storeWrapper } from '../test/storeHarness';
+import JoyrideTour from './JoyrideTour';
 
 // Stands in for the tour overlay so the tests can play the events joyride would
 // hand the tour, which is the whole of the contract under test here.
@@ -39,7 +39,7 @@ vi.mock('../utilities/UrlUtil', async () => {
 
 function emit(event: Record<string, unknown>): void {
   act(() => {
-    (joyride.props.current?.onEvent as (data: unknown) => void)({
+    (joyride.props.current!.onEvent as (data: unknown) => void)({
       status: STATUS.RUNNING,
       ...event,
     });

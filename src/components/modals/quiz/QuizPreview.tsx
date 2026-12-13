@@ -1,4 +1,4 @@
-import { faPlay, faCalendar, faGaugeHigh, faListOl } from '@fortawesome/free-solid-svg-icons';
+import { faCalendar, faGaugeHigh, faListOl, faPlay } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import classNames from 'classnames';
 import React, { useMemo } from 'react';

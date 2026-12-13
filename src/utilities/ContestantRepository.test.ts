@@ -1,4 +1,6 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { fetchCountryContestantsByYear, getContestantsForYear } from './ContestantRepository';
 
 // Contestant data is parsed from CSVs fetched over the network and then has
 // votes attached. Mock the CSV source so we control the rows, and stub vote
@@ -12,8 +14,6 @@ vi.mock('./CsvCache', () => ({
 vi.mock('./VoteProcessor', () => ({
   assignVotesByContestants: (ccs: unknown) => Promise.resolve(ccs),
 }));
-
-import { getContestantsForYear, fetchCountryContestantsByYear } from './ContestantRepository';
 
 const HEADER =
   'id,year,to_country_id,performer,song,youtube_url,place_contest,place_final,place_sf,points_final,points_tele_final,points_jury_final';

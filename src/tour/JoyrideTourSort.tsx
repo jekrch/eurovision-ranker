@@ -1,25 +1,23 @@
 import React, { useEffect, useState } from 'react';
-import { EventData, EVENTS, ACTIONS, STATUS } from 'react-joyride';
+import { ACTIONS, EventData, EVENTS, STATUS } from 'react-joyride';
+import type { Joyride } from 'react-joyride';
 
-import TourExitPrompt from './TourExitPrompt';
-import { tourDelay } from './tourTarget';
-import { useTourSteps } from './useTourSteps';
 import { CountryContestant } from '../data/CountryContestant';
 import { useAppDispatch, useAppSelector } from '../hooks/stateHooks';
 import { useResetRanking } from '../hooks/useResetRanking';
 import { selectActiveRankedItems } from '../redux/rankingSelectors';
 import {
+  clearAllCategoryRankings,
   setContest,
-  setYear,
-  setName,
-  setShowUnranked,
-  setRankedItems,
-  setUnrankedItems,
-  setShowTotalRank,
   setContestants,
   setGlobalSearch,
+  setName,
+  setRankedItems,
+  setShowTotalRank,
+  setShowUnranked,
   setTheme,
-  clearAllCategoryRankings,
+  setUnrankedItems,
+  setYear,
 } from '../redux/rootSlice';
 import { AppDispatch, AppState } from '../redux/store';
 import { clearCategories } from '../utilities/CategoryUtil';
@@ -32,8 +30,9 @@ import {
 } from '../utilities/JoyrideUtil';
 import { logger } from '../utilities/logger';
 import { goToUrl } from '../utilities/UrlUtil';
-
-import type { Joyride } from 'react-joyride';
+import TourExitPrompt from './TourExitPrompt';
+import { tourDelay } from './tourTarget';
+import { useTourSteps } from './useTourSteps';
 
 /** the contest year the sorter tour walks the user through */
 const TOUR_YEAR = '2025';

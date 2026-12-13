@@ -1,11 +1,4 @@
-const client = vi.hoisted(() => ({
-  getToken: vi.fn(() => null as string | null),
-  setToken: vi.fn(),
-  TOKEN_STORAGE_KEY: 'er_token',
-}));
-
-vi.mock('../utilities/api/client', () => client);
-
+import { AuthUser, UserRanking } from '../utilities/api/types';
 import authReducer, {
   clearCurrentRanking,
   isTokenExpired,
@@ -23,7 +16,14 @@ import authReducer, {
   upsertSavedRanking,
   userFromToken,
 } from './authSlice';
-import { AuthUser, UserRanking } from '../utilities/api/types';
+
+const client = vi.hoisted(() => ({
+  getToken: vi.fn(() => null as string | null),
+  setToken: vi.fn(),
+  TOKEN_STORAGE_KEY: 'er_token',
+}));
+
+vi.mock('../utilities/api/client', () => client);
 
 function token(payload: Record<string, unknown>): string {
   const body = btoa(JSON.stringify(payload)).replace(/\+/g, '-').replace(/\//g, '_');

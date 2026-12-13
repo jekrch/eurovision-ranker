@@ -3,12 +3,12 @@ import { act, render } from '@testing-library/react';
 import React from 'react';
 import { ACTIONS, EVENTS, STATUS } from 'react-joyride';
 
-import JoyrideTour from './JoyrideTour';
 import { Contestant } from '../data/Contestant';
 import { CountryContestant } from '../data/CountryContestant';
 import { setName, setRankedItems } from '../redux/rootSlice';
-import { SKIP_WELCOME_AFTER_TOUR_KEY } from '../utilities/JoyrideUtil';
 import { makeTestStore, storeWrapper } from '../test/storeHarness';
+import { SKIP_WELCOME_AFTER_TOUR_KEY } from '../utilities/JoyrideUtil';
+import JoyrideTour from './JoyrideTour';
 
 /** Stands in for the tour overlay so the tests can play joyride's events. */
 const joyride = vi.hoisted(() => ({
@@ -55,7 +55,7 @@ const CONTEST = ['fi', 'hr', 'es', 'cz', 'no', 'is', 'se', 'gb'].map(countryCont
 /** Plays a "Next" from `index`, which prepares and moves to the step after it. */
 const next = (index: number) =>
   act(() => {
-    (joyride.props.current?.onEvent as (data: unknown) => void)({
+    (joyride.props.current!.onEvent as (data: unknown) => void)({
       status: STATUS.RUNNING,
       type: EVENTS.STEP_AFTER,
       action: ACTIONS.NEXT,

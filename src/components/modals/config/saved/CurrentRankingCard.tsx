@@ -1,4 +1,4 @@
-import { faPlus, faSave, faCheck } from '@fortawesome/free-solid-svg-icons';
+import { faCheck, faPlus, faSave } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import React from 'react';
 

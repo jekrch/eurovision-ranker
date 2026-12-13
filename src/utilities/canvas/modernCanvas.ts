@@ -1,14 +1,14 @@
+import { CountryContestant } from '../../data/CountryContestant';
 import { loadFlagImage, loadFont } from './canvasAssets';
 import {
+  drawFallbackFlag,
+  drawFlagWithCover,
+  drawModernGloss,
+  drawTracked,
   roundRect,
   truncateText,
-  drawTracked,
-  drawModernGloss,
-  drawFlagWithCover,
-  drawFallbackFlag,
 } from './canvasPrimitives';
 import { DEFAULT_CONFIG } from './classicCanvas';
-import { CountryContestant } from '../../data/CountryContestant';
 
 /*
   Modern Canvas Style

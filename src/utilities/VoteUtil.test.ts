@@ -1,18 +1,18 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import {
-  getSourceCountryKey,
-  hasAnyJuryVotes,
-  hasAnyTeleVotes,
-  getVoteTypeOptionsByYear,
-  getVoteTypeOption,
-  getVoteTypeCodeFromOption,
-  getVoteCode,
-  assignVotes,
-} from './VoteUtil';
-import { logger } from './logger';
 import { CountryContestant } from '../data/CountryContestant';
 import { Vote } from '../data/Vote';
+import { logger } from './logger';
+import {
+  assignVotes,
+  getSourceCountryKey,
+  getVoteCode,
+  getVoteTypeCodeFromOption,
+  getVoteTypeOption,
+  getVoteTypeOptionsByYear,
+  hasAnyJuryVotes,
+  hasAnyTeleVotes,
+} from './VoteUtil';
 
 vi.mock('./logger', () => ({
   logger: { error: vi.fn(), warn: vi.fn(), log: vi.fn(), info: vi.fn(), debug: vi.fn() },
@@ -139,10 +139,7 @@ describe('assignVotes', () => {
   });
 
   it('sums points per recipient and attaches them to the matching contestant', () => {
-    const result = assignVotes(
-      [cc()],
-      [vote({ totalPoints: 5 }), vote({ totalPoints: 7 })],
-    );
+    const result = assignVotes([cc()], [vote({ totalPoints: 5 }), vote({ totalPoints: 7 })]);
     expect(result[0].contestant?.votes?.totalPoints).toBe(12);
   });
 

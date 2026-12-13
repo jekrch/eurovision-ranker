@@ -8,16 +8,16 @@ import {
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import React, { useCallback, useEffect, useState } from 'react';
 
-import SignInPrompt from './cloud/SignInPrompt';
-import { sectionLabel, primaryBtn, iconBtn } from './cloud/styles';
-import CreateGroupModal from './groups/CreateGroupModal';
-import GroupAvatar from './groups/GroupAvatar';
-import GroupDetailView from './groups/GroupDetailView';
 import { useAppDispatch, useAppSelector } from '../../../hooks/stateHooks';
 import { setGroups } from '../../../redux/rootSlice';
 import { AppState } from '../../../redux/store';
 import { listGroups } from '../../../utilities/api/groups';
 import { ApiError } from '../../../utilities/api/types';
+import SignInPrompt from './cloud/SignInPrompt';
+import { iconBtn, primaryBtn, sectionLabel } from './cloud/styles';
+import CreateGroupModal from './groups/CreateGroupModal';
+import GroupAvatar from './groups/GroupAvatar';
+import GroupDetailView from './groups/GroupDetailView';
 
 interface GroupsTabProps {
   openAuthModal: () => void;

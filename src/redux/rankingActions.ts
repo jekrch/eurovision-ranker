@@ -1,16 +1,16 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
-import {
-  setRankedItems,
-  setUnrankedItems,
-  removeCountryFromCategories,
-  setContestants,
-  setCategoryRankings,
-} from './rootSlice';
-import { AppState } from './store';
 import { CountryContestant } from '../data/CountryContestant';
 import { fetchCountryContestantsByYear } from '../utilities/ContestantRepository';
 import { encodeRankingsToURL, orderContestantsByRankingStr } from '../utilities/UrlUtil';
+import {
+  removeCountryFromCategories,
+  setCategoryRankings,
+  setContestants,
+  setRankedItems,
+  setUnrankedItems,
+} from './rootSlice';
+import { AppState } from './store';
 
 export const deleteRankedCountry = createAsyncThunk(
   'rankings/deleteRankedCountry',

@@ -1,9 +1,9 @@
-import { loadFlagImage, loadFont } from './canvasAssets';
-import { roundRect, wrapText, drawFallbackFlag, drawFlagWithCover } from './canvasPrimitives';
-import { getCSSVariable, getThemeColors } from './canvasTheme';
-import { RankingCanvasConfig, RankingColors } from './canvasTypes';
 import { CountryContestant } from '../../data/CountryContestant';
 import { logger } from '../logger';
+import { loadFlagImage, loadFont } from './canvasAssets';
+import { drawFallbackFlag, drawFlagWithCover, roundRect, wrapText } from './canvasPrimitives';
+import { getCSSVariable, getThemeColors } from './canvasTheme';
+import { RankingCanvasConfig, RankingColors } from './canvasTypes';
 
 /*
   Classic canvas style: a centered title, gradient background, and two columns of

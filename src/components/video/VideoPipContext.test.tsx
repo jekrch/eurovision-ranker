@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
-import { render, screen, act } from '@testing-library/react';
-import { describe, it, expect, vi } from 'vitest';
+import { act, render, screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
 
-import { VideoPipProvider, VideoDock, useVideoPip } from './VideoPipContext';
 import { CountryContestant } from '../../data/CountryContestant';
+import { useVideoPip, VideoDock, VideoPipProvider } from './VideoPipContext';
 
 // the provider reads rankedItems from the store; we don't need it here
 vi.mock('../../hooks/stateHooks', () => ({

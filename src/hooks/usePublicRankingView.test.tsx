@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { renderHook } from '@testing-library/react';
 
-import { usePublicRankingView } from './usePublicRankingView';
 import { makeTestStore } from '../test/storeHarness';
 import { ApiError } from '../utilities/api/types';
+import { usePublicRankingView } from './usePublicRankingView';
 
 const api = vi.hoisted(() => ({
   getRanking: vi.fn(),

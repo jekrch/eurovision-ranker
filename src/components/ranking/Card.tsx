@@ -1,10 +1,9 @@
 import classNames from 'classnames';
+import type { FC } from 'react';
 
 import { CountryContestant } from '../../data/CountryContestant';
 import { getYouTubeVideoId } from '../../utilities/YoutubeUtil';
 import { useVideoPip } from '../video/VideoPipContext';
-
-import type { FC } from 'react';
 
 export interface CardProps {
   rank?: number;

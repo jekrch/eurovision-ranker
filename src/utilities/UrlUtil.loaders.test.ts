@@ -1,6 +1,10 @@
 // @vitest-environment jsdom
 import { combineReducers, configureStore } from '@reduxjs/toolkit';
 
+import { Contestant } from '../data/Contestant';
+import { countries } from '../data/Countries';
+import { CountryContestant } from '../data/CountryContestant';
+import rootReducer from '../redux/rootSlice';
 import {
   getOrderedContestantsByCategory,
   getUrlParam,
@@ -10,10 +14,6 @@ import {
   processAndUpdateRankings,
   urlHasRankings,
 } from './UrlUtil';
-import { Contestant } from '../data/Contestant';
-import { countries } from '../data/Countries';
-import { CountryContestant } from '../data/CountryContestant';
-import rootReducer from '../redux/rootSlice';
 
 const repository = vi.hoisted(() => ({
   fetchCountryContestantsByYear: vi.fn(),

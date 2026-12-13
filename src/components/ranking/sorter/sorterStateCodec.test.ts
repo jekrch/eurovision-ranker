@@ -1,9 +1,9 @@
 import { deflate } from 'pako';
-import { describe, it, expect } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
-import { compressFullState, decompressFullState } from './sorterStateCodec';
 import type { CountryContestant } from '../../../data/CountryContestant';
-import { initSortState, processChoice, getCurrentComparison } from '../../../utilities/SorterUtils';
+import { getCurrentComparison, initSortState, processChoice } from '../../../utilities/SorterUtils';
+import { compressFullState, decompressFullState } from './sorterStateCodec';
 
 const make = (id: string): CountryContestant => ({
   uid: id,

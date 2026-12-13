@@ -1,3 +1,9 @@
+import { configureStore } from '@reduxjs/toolkit';
+
+import { Contestant } from '../data/Contestant';
+import { contests } from '../data/Contests';
+import { CountryContestant } from '../data/CountryContestant';
+import { Vote } from '../data/Vote';
 import rootReducer, {
   addCountryToOtherCategories,
   assignVotesToContestants,
@@ -19,12 +25,6 @@ import rootReducer, {
   setVote,
   setYear,
 } from './rootSlice';
-import { Contestant } from '../data/Contestant';
-import { contests } from '../data/Contests';
-import { CountryContestant } from '../data/CountryContestant';
-import { Vote } from '../data/Vote';
-
-import { configureStore } from '@reduxjs/toolkit';
 
 function makeStore() {
   return configureStore({ reducer: { root: rootReducer } });

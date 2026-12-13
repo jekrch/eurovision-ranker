@@ -1,9 +1,9 @@
 import {
   faArrowRight,
-  faTrashAlt,
-  faSquare,
   faCheckSquare,
   faPenAlt,
+  faSquare,
+  faTrashAlt,
 } from '@fortawesome/free-solid-svg-icons';
 import classNames from 'classnames';
 import React, { SetStateAction } from 'react';

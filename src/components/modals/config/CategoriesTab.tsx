@@ -3,8 +3,6 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import classNames from 'classnames';
 import React, { useState } from 'react';
 
-import { dangerBtn } from './cloud/styles';
-import SettingsSection, { settingsFieldLabel, settingsIntro } from './SettingsSection';
 import { useAppDispatch, useAppSelector } from '../../../hooks/stateHooks';
 import { setShowComparison } from '../../../redux/rootSlice';
 import { AppDispatch, AppState } from '../../../redux/store';
@@ -16,6 +14,8 @@ import {
 import { Button } from '../../Button';
 import Checkbox from '../../Checkbox';
 import TooltipHelp from '../../TooltipHelp';
+import { dangerBtn } from './cloud/styles';
+import SettingsSection, { settingsFieldLabel, settingsIntro } from './SettingsSection';
 
 const CategoriesTab: React.FC = () => {
   const dispatch: AppDispatch = useAppDispatch();

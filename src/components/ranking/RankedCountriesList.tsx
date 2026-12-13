@@ -1,3 +1,5 @@
+import { faChevronRight } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   Draggable,
   DraggableProvided,
@@ -7,13 +9,7 @@ import {
 } from '@hello-pangea/dnd';
 import classNames from 'classnames';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { FaChevronRight } from 'react-icons/fa';
 
-import { Card } from './Card';
-import { DetailsCard } from './DetailsCard';
-import { IntroColumnWrapper, preloadIntroColumn } from './IntroColumnWrapper';
-import RankedItemsHeader from './RankedItemsHeader';
-import { StrictModeDroppable } from './StrictModeDroppable';
 import { CountryContestant } from '../../data/CountryContestant';
 import { useAppDispatch, useAppSelector } from '../../hooks/stateHooks';
 import { useArrivals } from '../../hooks/useArrivals';
@@ -32,6 +28,11 @@ import { staggerStyle } from '../../utilities/animationUtil';
 import { generateYoutubePlaylistUrl } from '../../utilities/YoutubeUtil';
 import { HeartIcon } from '../HeartIcon';
 import IconButton from '../IconButton';
+import { Card } from './Card';
+import { DetailsCard } from './DetailsCard';
+import { IntroColumnWrapper, preloadIntroColumn } from './IntroColumnWrapper';
+import RankedItemsHeader from './RankedItemsHeader';
+import { StrictModeDroppable } from './StrictModeDroppable';
 
 interface RankedCountriesListProps {
   openSongModal: (countryContestant: CountryContestant) => void;
@@ -361,7 +362,8 @@ const RankedCountriesList: React.FC<RankedCountriesListProps> = ({
                   onClick={() => dispatch(setShowUnranked(!showUnranked))}
                   title={'View List'}
                 />
-                <FaChevronRight
+                <FontAwesomeIcon
+                  icon={faChevronRight}
                   className={classNames(
                     'ml-2 mr-auto text-lg justify-center align-center bounce-right text-(--r-accent-blue)',
                     { 'tada-animation': showUnranked && rankedItems?.length },

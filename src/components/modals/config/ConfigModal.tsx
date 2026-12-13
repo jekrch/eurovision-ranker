@@ -8,6 +8,11 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import React, { useEffect, useRef, useState } from 'react';
 
+import { contests } from '../../../data/Contests';
+import { useAppSelector } from '../../../hooks/stateHooks';
+import { AppState } from '../../../redux/store';
+import TabBar from '../../TabBar';
+import TabButton from '../../TabButton';
 import Modal from '../Modal';
 import { hairline } from '../modalStyles';
 import AnalyzeTab from './AnalyzeTab';
@@ -16,11 +21,6 @@ import DisplayTab from './DisplayTab';
 import GroupsTab from './GroupsTab';
 import RankingsTab from './RankingsTab';
 import SavedRankingsTab from './SavedRankingsTab';
-import { contests } from '../../../data/Contests';
-import { useAppSelector } from '../../../hooks/stateHooks';
-import { AppState } from '../../../redux/store';
-import TabBar from '../../TabBar';
-import TabButton from '../../TabButton';
 
 type ConfigModalProps = {
   isOpen: boolean;

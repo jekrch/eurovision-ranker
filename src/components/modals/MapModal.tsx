@@ -62,8 +62,14 @@ const MapModal: React.FC<MapModalProps> = ({ isOpen, onClose }) => {
         </div>
         <div className={`${hairline} mt-3`}></div>
       </div>
+      {/* the ramp's ends carry the ranks they stand for */}
       <div className="mb-3 flex items-center justify-center gap-2 text-2xs uppercase tracking-wider text-(--er-text-muted)">
-        <span>Lower</span>
+        <span>
+          Lower
+          {countryCodes.length > 1 && (
+            <span className="ml-1 tabular-nums">#{countryCodes.length}</span>
+          )}
+        </span>
         <span
           className="h-2 w-28 rounded-full"
           style={{
@@ -71,7 +77,9 @@ const MapModal: React.FC<MapModalProps> = ({ isOpen, onClose }) => {
               'linear-gradient(to right, var(--er-interactive-dark), var(--er-accent-blue))',
           }}
         />
-        <span>Higher</span>
+        <span>
+          {countryCodes.length > 1 && <span className="mr-1 tabular-nums">#1</span>}Higher
+        </span>
       </div>
       <div>
         <Suspense fallback={<div>Loading map...</div>}>

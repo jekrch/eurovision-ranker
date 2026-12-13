@@ -197,19 +197,34 @@ code {
 /* MAP (react-simple-maps)
    A ranked country is filled with its rank colour, which MapContent passes in
    as --map-geography-fill. Countries only respond to hover; the map is for
-   reading, so clicking one doesn't mark it. */
+   reading, so clicking one doesn't mark it. Unranked land sits back toward the
+   map's background, so even the lowest rank stands clear of it. */
+.map-heat {
+  --map-unranked-fill: color-mix(in srgb, var(--er-surface-tertiary) 55%, var(--er-surface-primary));
+}
+
 .map-geography {
-  fill: var(--er-surface-tertiary);
+  fill: var(--map-unranked-fill);
   stroke: var(--er-border-subtle);
   stroke-width: 0.5;
   outline: none;
   transition:
-    fill 0.2s ease,
+    fill 0.15s ease,
     stroke 0.15s ease;
 }
 
+/* on open the ranked countries take their colour in rank order (the delay is
+   the shared stagger, see transitions.css) */
 .map-geography--ranked {
   fill: var(--map-geography-fill);
+  animation: mapFillIn var(--er-view-item-duration) var(--er-view-ease) backwards;
+  animation-delay: calc(var(--er-stagger-index, 0) * var(--er-stagger-step));
+}
+
+@keyframes mapFillIn {
+  from {
+    fill: var(--map-unranked-fill);
+  }
 }
 
 .map-geography:hover {
@@ -221,6 +236,80 @@ code {
 .map-geography--ranked:hover {
   fill: var(--map-geography-fill);
   stroke: var(--er-focus-ring);
+}
+
+/* rank badges: the plain card treatment (card surface, card outline, solid
+   text). MapContent sets --map-zoom and --map-scale, and the badge divides
+   them back out, so it stays the same size on screen however the map is
+   drawn or zoomed. A microstate has no outline on the map, so its badge is
+   ringed in its heat colour instead. */
+.map-badge {
+  outline: none;
+  cursor: default;
+}
+
+.map-badge__scale {
+  transform: scale(calc(1 / (var(--map-zoom, 1) * var(--map-scale, 1))));
+}
+
+/* a phone fits the same ranking into a third of the width, so its badges
+   are a size smaller to keep neighbours (Belgium and Luxembourg, the
+   Caucasus) from stacking */
+@media (max-width: 640px) {
+  .map-badge__scale {
+    transform: scale(calc(0.82 / (var(--map-zoom, 1) * var(--map-scale, 1))));
+  }
+}
+
+/* the Australia inset draws its 300-wide frame into 100px */
+.map-badge-inset .map-badge__scale {
+  transform: scale(2.4);
+}
+
+.map-badge__enter {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mapBadgeIn var(--er-view-item-duration) var(--er-view-ease) backwards;
+  animation-delay: calc(120ms + var(--er-stagger-index, 0) * var(--er-stagger-step));
+}
+
+@keyframes mapBadgeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+.map-badge__disc {
+  fill: var(--er-card-surface-base);
+  stroke: var(--er-border-default);
+  stroke-width: 1;
+  transition: stroke 0.15s ease;
+}
+
+.map-badge__disc--microstate {
+  stroke: var(--map-geography-fill);
+  stroke-width: 2.5;
+}
+
+.map-badge:hover .map-badge__disc {
+  stroke: var(--er-focus-ring);
+}
+
+.map-badge__label {
+  fill: var(--er-text-primary);
+  font-size: 9px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-geography--ranked,
+  .map-badge__enter {
+    animation: none;
+  }
 }
 
 .normal-bg {

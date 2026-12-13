@@ -62,8 +62,8 @@ const SongLyricsTab: React.FC<SongLyricsTabProps> = ({
                 }}
                 className="sr-only peer"
               />
-              <div className="relative w-7 h-4 bg-(--er-surface-tertiary-70) peer-focus:outline-hidden peer-focus:ring-2 peer-focus:ring-(--er-interactive-secondary) dark:peer-focus:ring-(--er-interactive-dark) rounded-full peer peer-checked:after:translate-x-full peer-checked:rtl:after:-translate-x-full peer-checked:after:border-(--er-border-default) after:content-[''] after:absolute after:top-[2px] after:inset-s-[2px] after:bg-white after:border-(--er-border-lighter) after:border after:rounded-full after:h-3 after:w-3 after:transition peer-checked:bg-(--er-interactive-secondary)"></div>
-              <span className="ms-3 text-sm font-medium text-gray-900 dark:text-gray-300">
+              <div className="relative w-7 h-4 bg-white/15 ring-1 ring-inset ring-white/10 peer-focus-visible:outline-hidden peer-focus-visible:ring-2 peer-focus-visible:ring-(--er-focus-ring) rounded-full peer peer-checked:after:translate-x-full peer-checked:rtl:after:-translate-x-full peer-checked:after:border-(--er-border-default) after:content-[''] after:absolute after:top-[2px] after:inset-s-[2px] after:bg-white after:border-(--er-border-lighter) after:border after:rounded-full after:h-3 after:w-3 after:transition peer-checked:bg-(--er-interactive-secondary)"></div>
+              <span className="ms-3 text-sm font-medium text-(--er-text-secondary)">
                 <LazyLoadedFlag code={'gb'} className="w-6 opacity-60 text-md flag-icon" />{' '}
               </span>
             </label>

@@ -1,0 +1,1 @@
+function t(t){return{"--er-stagger-index":Math.min(t,12)}}export{t};

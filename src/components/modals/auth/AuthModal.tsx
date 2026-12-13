@@ -11,12 +11,13 @@ import React from 'react';
 import Modal from '../Modal';
 import ModalHeader from '../ModalHeader';
 import { InviteAlert } from './AuthFormElements';
-import { tabBtn } from './authStyles';
+import { tabBtn, tabThumb } from './authStyles';
 import { AuthView } from './authTypes';
 import LoginForm from './LoginForm';
 import { RegisterInitiateForm, RegisterCompleteForm } from './RegisterForm';
 import { ResetInitiateForm, ResetCompleteForm } from './ResetForm';
 import { useAuthForms } from './useAuthForms';
+import { SegmentedControl } from '../../SegmentedControl';
 
 // re-exported for existing importers (e.g. App.tsx)
 export type { AuthTab, AuthView } from './authTypes';
@@ -60,34 +61,47 @@ const AuthModal: React.FC<AuthModalProps> = ({
         {(view.tab === 'login' ||
           (view.tab === 'reset' && view.step !== 2) ||
           (view.tab === 'register' && view.step !== 2)) && (
-          <div className="flex items-center gap-1 p-1 rounded-lg bg-(--er-surface-primary) ring-1 ring-inset ring-white/5">
-            <button
-              type="button"
-              className={tabBtn(view.tab === 'login')}
-              onClick={() => form.switchTab('login')}
-            >
-              <FontAwesomeIcon icon={faRightToBracket} className="text-[10px]" />
-              Sign In
-            </button>
-            <button
-              type="button"
-              className={tabBtn(view.tab === 'reset')}
-              onClick={() => form.switchTab('reset')}
-            >
-              <FontAwesomeIcon icon={faKey} className="text-[10px]" />
-              Reset
-            </button>
-            {allowRegister && (
-              <button
-                type="button"
-                className={tabBtn(view.tab === 'register')}
-                onClick={() => form.switchTab('register')}
-              >
-                <FontAwesomeIcon icon={faUserPlus} className="text-[10px]" />
-                Register
-              </button>
-            )}
-          </div>
+          <SegmentedControl
+            ariaLabel="Account"
+            value={view.tab}
+            onChange={form.switchTab}
+            className="flex items-center gap-1 p-1 rounded-lg bg-(--er-surface-primary) ring-1 ring-inset ring-white/5"
+            thumbClassName={tabThumb}
+            optionClassName={tabBtn}
+            options={[
+              {
+                value: 'login',
+                label: (
+                  <>
+                    <FontAwesomeIcon icon={faRightToBracket} className="text-2xs" />
+                    Sign In
+                  </>
+                ),
+              },
+              {
+                value: 'reset',
+                label: (
+                  <>
+                    <FontAwesomeIcon icon={faKey} className="text-2xs" />
+                    Reset
+                  </>
+                ),
+              },
+              ...(allowRegister
+                ? [
+                    {
+                      value: 'register' as const,
+                      label: (
+                        <>
+                          <FontAwesomeIcon icon={faUserPlus} className="text-2xs" />
+                          Register
+                        </>
+                      ),
+                    },
+                  ]
+                : []),
+            ]}
+          />
         )}
 
         {/* Step 2 back button */}
@@ -98,7 +112,7 @@ const AuthModal: React.FC<AuthModalProps> = ({
             onClick={() => form.switchTab('login')}
             className="inline-flex items-center gap-1.5 text-xs text-(--er-text-subtle) hover:text-(--er-text-primary) transition-colors"
           >
-            <FontAwesomeIcon icon={faArrowLeft} className="text-[10px]" />
+            <FontAwesomeIcon icon={faArrowLeft} className="text-2xs" />
             Back to sign in
           </button>
         )}

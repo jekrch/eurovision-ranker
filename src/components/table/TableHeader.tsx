@@ -33,14 +33,14 @@ const TableHeader: React.FC<TableHeaderProps> = ({
   return (
     <thead className="bg-(--er-surface-tertiary) text-(--er-text-tertiary) sticky top-0 z-40">
       <tr className="shadow-[inset_0_-1px_0_rgba(255,255,255,0.06)]">
-        <th className="py-3 text-center text-[0.7rem] font-semibold uppercase tracking-widest sticky left-0 z-50 bg-(--er-surface-tertiary)">
+        <th className="py-3 text-center text-2xs font-semibold uppercase tracking-widest sticky left-0 z-50 bg-(--er-surface-tertiary)">
           {showSelected ? 'Del' : 'Add'}
         </th>
         {columns.map((header) => (
           <th
             key={header}
             className={classNames(
-              'px-6 py-3 text-left text-[0.7rem] font-semibold uppercase tracking-widest cursor-pointer select-none transition-colors hover:bg-white/5 hover:text-(--er-text-primary)',
+              'px-6 py-3 text-left text-2xs font-semibold uppercase tracking-widest cursor-pointer select-none transition-colors hover:bg-white/5 hover:text-(--er-text-primary)',
               {
                 'text-(--er-text-primary)':
                   sortColumn === (header === 'Country' ? 'to_country' : header.toLowerCase()),

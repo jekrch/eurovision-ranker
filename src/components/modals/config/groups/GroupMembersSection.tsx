@@ -23,20 +23,16 @@ const GroupMembersSection: React.FC<{ detail: Group; user: AuthUser | null }> = 
               key={m.user_id}
               className="flex items-center gap-2 px-2 py-1.5 rounded-md hover:bg-(--er-button-neutral)/15"
             >
-              <div className="w-7 h-7 rounded-full bg-(--er-button-neutral)/40 flex items-center justify-center text-[10px] text-(--er-text-primary) font-semibold shrink-0">
+              <div className="w-7 h-7 rounded-full bg-(--er-button-neutral)/40 flex items-center justify-center text-2xs text-(--er-text-primary) font-semibold shrink-0">
                 {(label || '?').charAt(0).toUpperCase()}
               </div>
               <span className="truncate flex-1 text-(--er-text-primary)">
                 {label || <span className="italic text-(--er-text-subtle)">No username</span>}
               </span>
               {m.role === 'owner' && (
-                <FontAwesomeIcon
-                  icon={faCrown}
-                  className="text-[10px] text-amber-400"
-                  title="Owner"
-                />
+                <FontAwesomeIcon icon={faCrown} className="text-2xs text-amber-400" title="Owner" />
               )}
-              {isMe && <span className="text-[10px] text-(--er-text-subtle) uppercase">You</span>}
+              {isMe && <span className="text-2xs text-(--er-text-subtle) uppercase">You</span>}
             </li>
           );
         })}

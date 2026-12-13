@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useLayoutEffect } from 'react';
 
 import { useAppSelector } from './stateHooks';
 import { THEME_OPTIONS } from '../components/modals/config/DisplayTab';
@@ -18,7 +18,10 @@ function resolveThemeCode(theme: string): string {
 export function useThemeEffect() {
   const theme = useAppSelector((state) => state.root.theme);
 
-  useEffect(() => {
+  // a layout effect, so the new palette is in place before the browser paints:
+  // no frame of old colors, and a theme crossfade (changeThemeSmoothly)
+  // snapshots the page with the new theme already applied
+  useLayoutEffect(() => {
     document.documentElement.setAttribute('data-theme', resolveThemeCode(theme));
 
     // The page background is painted from --er-surface-secondary in CSS, so it

@@ -13,8 +13,7 @@ export const modalBackdrop = 'bg-black/60 backdrop-blur-xs';
 export const hairline = 'h-px bg-linear-to-r from-transparent via-white/15 to-transparent';
 
 /** Small tracked label above a title. */
-export const eyebrow =
-  'text-[0.6rem] font-medium uppercase tracking-[0.2em] text-(--er-text-subtle)';
+export const eyebrow = 'text-2xs font-medium uppercase tracking-[0.2em] text-(--er-text-subtle)';
 
 /** Square tile an icon sits in, so icons of differing widths line up down a list. */
 export const iconChip =
@@ -26,14 +25,14 @@ export const iconChip =
  * emitted after these in Tailwind's output, so unflagged they quietly win.
  */
 export const modalActionBtn =
-  'rounded-lg! px-4! py-2.5! text-[0.8rem]! font-medium! transition-colors duration-150';
+  'rounded-lg! px-4! py-2.5! text-xs! font-medium! transition-colors duration-150';
 
 /**
  * The same button, sized down for prompts whose actions shouldn't outweigh the
  * text above them. Same reason every utility is marked important.
  */
 export const modalActionBtnSm =
-  'rounded-lg! px-3! py-1.5! text-[0.75rem]! font-medium! transition-colors duration-150';
+  'rounded-lg! px-3! py-1.5! text-xs! font-medium! transition-colors duration-150';
 
 /** Right-aligned footer row. */
 export const modalFooter = 'flex justify-end gap-2.5';

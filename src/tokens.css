@@ -1,0 +1,102 @@
+/*
+  Design tokens, layered on the themed --er-* variables in themes.css.
+
+  @theme inline maps every --er-* color onto Tailwind's color namespace, so
+  `bg-surface-primary` and `bg-(--er-surface-primary)` produce the same rule.
+  `inline` keeps the var() reference in the generated CSS, so the value still
+  follows the active data-theme at runtime.
+
+  The non-color scales below are the only sizes new code should reach for;
+  `bun run lint:ui` rejects new arbitrary px/rem text sizes.
+*/
+
+@theme inline {
+  --color-surface-primary: var(--er-surface-primary);
+  --color-surface-secondary: var(--er-surface-secondary);
+  --color-surface-tertiary: var(--er-surface-tertiary);
+  --color-surface-tertiary-70: var(--er-surface-tertiary-70);
+  --color-surface-accent: var(--er-surface-accent);
+  --color-surface-accent-70: var(--er-surface-accent-70);
+  --color-surface-bar: var(--er-surface-bar);
+  --color-nav-gradient-start: var(--er-nav-gradient-start);
+  --color-nav-gradient-end: var(--er-nav-gradient-end);
+  --color-ranked-bg-start: var(--er-ranked-bg-start);
+  --color-ranked-bg-end: var(--er-ranked-bg-end);
+  --color-interactive-secondary: var(--er-interactive-secondary);
+  --color-interactive-primary: var(--er-interactive-primary);
+  --color-interactive-dark: var(--er-interactive-dark);
+  --color-interactive-text-light: var(--er-interactive-text-light);
+  --color-surface-dark: var(--er-surface-dark);
+  --color-surface-medium: var(--er-surface-medium);
+  --color-surface-light: var(--er-surface-light);
+  --color-surface-muted-accent: var(--er-surface-muted-accent);
+  --color-button-primary: var(--er-button-primary);
+  --color-button-primary-hover: var(--er-button-primary-hover);
+  --color-button-secondary: var(--er-button-secondary);
+  --color-button-secondary-hover: var(--er-button-secondary-hover);
+  --color-button-neutral: var(--er-button-neutral);
+  --color-button-neutral-40: var(--er-button-neutral-40);
+  --color-button-neutral-hover: var(--er-button-neutral-hover);
+  --color-tooltip-bg: var(--er-tooltip-bg);
+  --color-text-primary: var(--er-text-primary);
+  --color-text-secondary: var(--er-text-secondary);
+  --color-text-tertiary: var(--er-text-tertiary);
+  --color-text-muted: var(--er-text-muted);
+  --color-text-subtle: var(--er-text-subtle);
+  --color-scrollbar-thumb: var(--er-scrollbar-thumb);
+  --color-scrollbar-thumb-hover: var(--er-scrollbar-thumb-hover);
+  --color-scrollbar-track: var(--er-scrollbar-track);
+  --color-icon-muted: var(--er-icon-muted);
+  --color-link-primary: var(--er-link-primary);
+  --color-link-hover: var(--er-link-hover);
+  --color-gradient-text-1: var(--er-gradient-text-1);
+  --color-gradient-text-2: var(--er-gradient-text-2);
+  --color-gradient-text-3: var(--er-gradient-text-3);
+  --color-glow-shadow-1: var(--er-glow-shadow-1);
+  --color-glow-shadow-2: var(--er-glow-shadow-2);
+  --color-glow-shadow-3: var(--er-glow-shadow-3);
+  --color-glow-bg-center: var(--er-glow-bg-center);
+  --color-glow-bg-outer-1: var(--er-glow-bg-outer-1);
+  --color-glow-bg-outer-2: var(--er-glow-bg-outer-2);
+  --color-glow-bg-outer-3: var(--er-glow-bg-outer-3);
+  --color-choice-bg-1: var(--er-choice-bg-1);
+  --color-choice-bg-2: var(--er-choice-bg-2);
+  --color-choice-bg-3: var(--er-choice-bg-3);
+  --color-modal-bg-3: var(--er-modal-bg-3);
+  --color-gradient-bg-1: var(--er-gradient-bg-1);
+  --color-gradient-bg-2: var(--er-gradient-bg-2);
+  --color-gradient-bg-3: var(--er-gradient-bg-3);
+  --color-gradient-bg2-1: var(--er-gradient-bg2-1);
+  --color-gradient-bg2-2: var(--er-gradient-bg2-2);
+  --color-gradient-bg2-3: var(--er-gradient-bg2-3);
+  --color-welcome-gradient-1: var(--er-welcome-gradient-1);
+  --color-welcome-gradient-2: var(--er-welcome-gradient-2);
+  --color-body-bg: var(--er-body-bg);
+  --color-border-primary: var(--er-border-primary);
+  --color-border-secondary: var(--er-border-secondary);
+  --color-border-tertiary: var(--er-border-tertiary);
+  --color-border-subtle: var(--er-border-subtle);
+  --color-overlay-light: var(--er-overlay-light);
+  --color-overlay-medium: var(--er-overlay-medium);
+  --color-overlay-heavy: var(--er-overlay-heavy);
+  --color-accent-blue: var(--er-accent-blue);
+  --color-accent-success: var(--er-accent-success);
+  --color-accent-error: var(--er-accent-error);
+  --color-focus-ring: var(--er-focus-ring);
+  --color-card-surface-base: var(--er-card-surface-base);
+  --color-card-surface: var(--er-card-surface);
+  --color-card-surface-lifted: var(--er-card-surface-lifted);
+  --color-drag-shadow: var(--er-drag-shadow);
+  --color-drag-shadow-soft: var(--er-drag-shadow-soft);
+  --color-drag-ring: var(--er-drag-ring);
+}
+
+@theme {
+  /* micro type: 3xs for glyphs inside tiny boxes, 2xs for metadata and labels;
+     no line-height of their own, so they keep the line-height they inherit */
+  --text-3xs: 0.5rem;
+  --text-2xs: 0.6875rem;
+
+  /* the ranked card's asymmetric corner: rounder on the rank-cell side */
+  --radius-card: 0.5rem 0.375rem 0.375rem 0.5rem;
+}

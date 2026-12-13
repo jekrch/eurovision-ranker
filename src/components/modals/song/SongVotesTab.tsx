@@ -1,9 +1,12 @@
+import classNames from 'classnames';
 import React from 'react';
 
 import { RoundVotes, SortKey, isPresent, toNumber } from './songModalUtils';
 import { countries } from '../../../data/Countries';
 import { Vote } from '../../../data/Vote';
+import { staggerStyle } from '../../../utilities/animationUtil';
 import { LazyLoadedFlag } from '../../LazyFlag';
+import { SegmentedControl } from '../../SegmentedControl';
 
 type SortableHeaderProps = {
   sortKeyName: SortKey;
@@ -25,7 +28,13 @@ const SortableHeader: React.FC<SortableHeaderProps> = ({
   const active = sortKey === sortKeyName;
   return (
     <th
-      className={`font-semibold pb-2 ${align === 'right' ? 'text-right pl-3' : 'text-left'}`}
+      // the same inset as the rows' first and last cells, so labels sit over
+      // their values
+      className={classNames(
+        'font-semibold pb-2',
+        align === 'right' ? 'text-right pl-3' : 'text-left pl-1.5',
+        sortKeyName === 'total' && 'pr-1.5',
+      )}
     >
       <button
         type="button"
@@ -46,6 +55,32 @@ const SortableHeader: React.FC<SortableHeaderProps> = ({
         </span>
       </button>
     </th>
+  );
+};
+
+/**
+ * One jury or televote score. Twelve points, the top mark a country can give,
+ * gets a copper chip; zero recedes, since it says nothing about the song.
+ */
+const PointsCell: React.FC<{ points: unknown }> = ({ points }) => {
+  if (!isPresent(points)) {
+    return <td className="text-right pl-3 text-(--er-text-muted) tabular-nums">–</td>;
+  }
+  const value = toNumber(points);
+  return (
+    <td className="text-right pl-3 tabular-nums">
+      {value === 12 ? (
+        <span className="inline-grid place-items-center min-w-[1.9em] -my-0.5 py-0.5 rounded-full font-semibold text-(--er-text-primary) bg-[color-mix(in_srgb,var(--er-button-primary)_30%,transparent)] ring-1 ring-inset ring-[color-mix(in_srgb,var(--er-button-primary)_60%,transparent)]">
+          12
+        </span>
+      ) : (
+        <span
+          className={value === 0 ? 'text-(--er-text-muted) opacity-60' : 'text-(--er-text-muted)'}
+        >
+          {value}
+        </span>
+      )}
+    </td>
   );
 };
 
@@ -75,43 +110,50 @@ const SongVotesTab: React.FC<SongVotesTabProps> = ({
   // Header and rows are separate tables so only the rows scroll. Both use a
   // fixed layout with the same colgroup, and both wrappers reserve the same
   // scrollbar gutter, so the columns line up.
+  // each row's bar measures its total against the round's highest
+  const maxTotal = Math.max(0, ...sortedVotes.map((vote) => toNumber(vote.totalPoints)));
+
   const colgroup = (
     <colgroup>
       <col />
       {hasJuryTeleSplit && (
         <>
-          <col className="w-[4.5em]" />
-          <col className="w-[4.5em]" />
+          <col className="w-[3.25em] sm:w-[4.5em]" />
+          <col className="w-[3.25em] sm:w-[4.5em]" />
         </>
       )}
-      <col className="w-[5em]" />
+      <col className="w-[3.75em] sm:w-[5em]" />
     </colgroup>
   );
 
   return (
     <div className="flex-1 min-h-0 flex flex-col mt-[1em]">
       {roundVotes.length > 1 && (
-        <div className="flex flex-wrap gap-2 mb-3">
-          {roundVotes.map(({ round }) => (
-            <button
-              key={round}
-              onClick={() => setSelectedRound(round)}
-              className={`rounded-md px-3 py-[0.3em] text-xs font-medium border-[0.1em] transition-colors ${
-                selectedRound === round
-                  ? 'bg-(--er-interactive-secondary) border-(--er-border-tertiary) text-(--er-text-secondary)'
-                  : 'bg-(--er-surface-tertiary-70) border-(--er-border-tertiary) text-(--er-text-muted) hover:text-(--er-text-secondary)'
-              }`}
-            >
-              {round.replaceAll('-', ' ')}
-            </button>
-          ))}
-        </div>
+        <SegmentedControl
+          ariaLabel="Round"
+          value={selectedRound}
+          onChange={setSelectedRound}
+          options={roundVotes.map(({ round }) => ({
+            value: round,
+            label: round.replaceAll('-', ' '),
+          }))}
+          className="self-start flex flex-wrap gap-0.5 p-0.5 mb-3 rounded-full bg-black/25 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)]"
+          thumbClassName="rounded-full bg-(--er-button-primary) shadow-xs shadow-black/30"
+          optionClassName={(selected) =>
+            classNames(
+              'px-3 h-7 rounded-full text-xs font-semibold',
+              selected
+                ? 'text-(--er-on-button-primary)'
+                : 'text-(--er-text-tertiary) hover:text-(--er-text-secondary)',
+            )
+          }
+        />
       )}
 
       {activeRoundVotes.length ? (
         <>
           <div className="overflow-hidden pr-4 -mr-4 scrollbar-gutter-stable">
-            <table className="w-full table-fixed text-sm">
+            <table className="w-full table-fixed text-sm border-b border-white/8">
               {colgroup}
               <thead>
                 <tr className="text-(--er-text-muted) uppercase tracking-wide text-xs">
@@ -156,17 +198,42 @@ const SongVotesTab: React.FC<SongVotesTabProps> = ({
             </table>
           </div>
 
-          <div className="flex-1 min-h-0 overflow-auto pr-4 -mr-4 scrollbar-gutter-stable">
+          <div
+            className="flex-1 min-h-0 overflow-auto pr-4 -mr-4 scrollbar-gutter-stable"
+            // rows fade out under the header and at the bottom edge rather than
+            // being cut off hard
+            style={{
+              WebkitMaskImage:
+                'linear-gradient(to bottom, transparent 0, black 8px, black calc(100% - 20px), transparent 100%)',
+              maskImage:
+                'linear-gradient(to bottom, transparent 0, black 8px, black calc(100% - 20px), transparent 100%)',
+            }}
+          >
             <table className="w-full table-fixed text-sm">
               {colgroup}
-              <tbody>
-                {sortedVotes.map((vote) => {
+              {/* keyed by round and order, so a new round or sort replays the
+                  cascade instead of rows jumping into place */}
+              <tbody key={`${selectedRound}-${sortKey}-${sortDir}`}>
+                {sortedVotes.map((vote, index) => {
                   const fromCountry = countries.find((c) => c.key === vote.fromCountryKey);
+                  const share = maxTotal > 0 ? (toNumber(vote.totalPoints) / maxTotal) * 100 : 0;
                   return (
-                    <tr key={vote.fromCountryKey} className="border-t border-(--er-border-secondary)">
-                      <td className="py-[0.45em]">
+                    <tr
+                      key={vote.fromCountryKey}
+                      className="vote-row-enter-animation border-t border-white/6 first:border-t-0 bg-no-repeat transition-colors duration-150 hover:bg-white/4"
+                      style={{
+                        ...staggerStyle(index),
+                        backgroundImage:
+                          'linear-gradient(90deg, color-mix(in srgb, var(--er-gradient-bg-1) 18%, transparent), color-mix(in srgb, var(--er-gradient-bg-3) 12%, transparent))',
+                        backgroundSize: `${share}% 100%`,
+                      }}
+                    >
+                      <td className="py-[0.45em] pl-1.5">
                         <span className="inline-flex items-center gap-2 min-w-0 max-w-full">
-                          <LazyLoadedFlag code={vote.fromCountryKey} className="w-5 flag-icon shrink-0" />
+                          <LazyLoadedFlag
+                            code={vote.fromCountryKey}
+                            className="w-6 h-4 object-cover rounded-xs ring-1 ring-white/10 shrink-0"
+                          />
                           <span className="text-(--er-text-secondary) truncate">
                             {fromCountry?.name ?? vote.fromCountryKey.toUpperCase()}
                           </span>
@@ -174,15 +241,11 @@ const SongVotesTab: React.FC<SongVotesTabProps> = ({
                       </td>
                       {hasJuryTeleSplit && (
                         <>
-                          <td className="text-right pl-3 text-(--er-text-muted) tabular-nums">
-                            {isPresent(vote.juryPoints) ? toNumber(vote.juryPoints) : '–'}
-                          </td>
-                          <td className="text-right pl-3 text-(--er-text-muted) tabular-nums">
-                            {isPresent(vote.telePoints) ? toNumber(vote.telePoints) : '–'}
-                          </td>
+                          <PointsCell points={vote.juryPoints} />
+                          <PointsCell points={vote.telePoints} />
                         </>
                       )}
-                      <td className="text-right pl-3 font-semibold text-(--er-text-secondary) tabular-nums">
+                      <td className="text-right pl-3 pr-1.5 font-semibold text-(--er-text-secondary) tabular-nums">
                         {toNumber(vote.totalPoints)}
                       </td>
                     </tr>

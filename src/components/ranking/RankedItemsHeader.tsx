@@ -22,7 +22,7 @@ interface IRankedItemsHeaderProps {
   openNameModal: () => void;
   openConfig: (tab: string) => void;
   generateYoutubePlaylistUrl: (rankedItems: CountryContestant[]) => string;
-  className: string;
+  className?: string;
   openSorterModal: () => void;
   openQuizModal: () => void;
 }
@@ -150,21 +150,21 @@ const RankedItemsHeader: React.FC<IRankedItemsHeaderProps> = ({
               {!globalSearch ? titleYear : null}
               {name && (
                 <span className="font-bold text-(--er-text-tertiary) text-md">
-                  {!globalSearch ? ` - ` : ``}
+                  {!globalSearch ? ` · ` : ``}
                   {name}
                 </span>
               )}
             </div>
             {isPristineLoaded && (isOwnLoaded || authorLabel) && (
               <div
-                className="mt-0.5 flex items-center justify-center gap-1 text-[0.65rem] font-medium tracking-normal text-(--er-text-subtle) opacity-80"
+                className="mt-0.5 flex items-center justify-center gap-1 text-2xs font-medium tracking-normal text-(--er-text-subtle) opacity-80"
                 title={
                   isOwnLoaded
                     ? 'You opened your own shared ranking'
                     : `Shared ranking by ${authorLabel}`
                 }
               >
-                <FontAwesomeIcon icon={faShareNodes} className="text-[0.6rem]" />
+                <FontAwesomeIcon icon={faShareNodes} className="text-2xs" />
                 <span className="truncate max-w-[14em]">
                   {isOwnLoaded ? 'shared ranking · by you' : <>shared ranking · by {authorLabel}</>}
                 </span>

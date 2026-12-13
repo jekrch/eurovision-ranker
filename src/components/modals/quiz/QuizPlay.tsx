@@ -11,6 +11,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 
 import { quizCorrect, quizIncorrect, quizPrimaryBtn, quizWell } from './quizStyles';
 import { QuizAnswer, QuizOption, QuizQuestion } from '../../../data/quiz/quizTypes';
+import { prefersReducedMotion } from '../../../hooks/useRankedExit';
 import { staggerStyle } from '../../../utilities/animationUtil';
 import { formatDuration } from '../../../utilities/quiz/quizScoring';
 import { getYoutubeThumbnail } from '../../../utilities/YoutubeUtil';
@@ -95,6 +96,16 @@ const QuizPlay: React.FC<QuizPlayProps> = ({ questions, onFinish }) => {
   const answered = selectedId !== null;
   const isLast = index === questions.length - 1;
   const score = answers.filter((a) => a.correct).length;
+
+  // Once an answer is in, the feedback below takes some of the options' room,
+  // so the right answer can end up below the fold: bring it into view.
+  const optionsRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!answered) return;
+    optionsRef.current
+      ?.querySelector<HTMLElement>('[data-correct="true"]')
+      ?.scrollIntoView({ block: 'nearest', behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+  }, [answered, question.id]);
   const correctOption = question.options.find((o) => o.id === question.correctOptionId);
 
   // The question + option set is fixed by the quiz code, but the on-screen order
@@ -148,7 +159,7 @@ const QuizPlay: React.FC<QuizPlayProps> = ({ questions, onFinish }) => {
   return (
     // Fixed height so the modal never resizes as the answer is revealed; the
     // options list gives up space (and scrolls if needed) to the feedback area.
-    <div className="flex flex-col h-[min(31rem,78vh)]">
+    <div className="flex flex-col h-[min(35rem,80vh)]">
       {/* progress + timer */}
       <div className="flex items-center justify-between text-xs text-(--er-text-subtle) font-medium tabular-nums shrink-0 mr-8">
         <span>
@@ -157,10 +168,19 @@ const QuizPlay: React.FC<QuizPlayProps> = ({ questions, onFinish }) => {
         </span>
         <span className="flex items-center gap-1.5">
           <span className="rounded-full bg-white/5 ring-1 ring-inset ring-white/10 px-2 py-0.5">
-            Score <span className="font-semibold text-(--er-text-primary)">{score}</span>
+            Score {/* keyed by the score, so each point scored replays a small bump */}
+            <span
+              key={score}
+              className={classNames(
+                'inline-block font-semibold text-(--er-text-primary)',
+                score > 0 && 'score-bump-animation',
+              )}
+            >
+              {score}
+            </span>
           </span>
           <span className="flex items-center gap-1 rounded-full bg-white/5 ring-1 ring-inset ring-white/10 px-2 py-0.5">
-            <FontAwesomeIcon icon={faStopwatch} className="text-[0.65rem]" />
+            <FontAwesomeIcon icon={faStopwatch} className="text-2xs" />
             {formatDuration(elapsed)}
           </span>
         </span>
@@ -188,7 +208,16 @@ const QuizPlay: React.FC<QuizPlayProps> = ({ questions, onFinish }) => {
       </div>
 
       {/* options (scrolls within the fixed-height column) */}
-      <div className="flex flex-col gap-2 grow overflow-y-auto overflow-x-hidden min-h-0 px-1 -mx-1 py-1">
+      <div
+        ref={optionsRef}
+        className="flex flex-col gap-2 grow overflow-y-auto overflow-x-hidden min-h-0 px-1 -mx-1 py-1"
+        // fades out at the bottom, so an option cut off by the feedback reads as
+        // more to scroll rather than a clipped row
+        style={{
+          WebkitMaskImage: 'linear-gradient(to bottom, black calc(100% - 18px), transparent 100%)',
+          maskImage: 'linear-gradient(to bottom, black calc(100% - 18px), transparent 100%)',
+        }}
+      >
         {displayOptions.map((opt, optionIndex) => {
           const isCorrect = opt.id === question.correctOptionId;
           const isSelected = opt.id === selectedId;
@@ -207,11 +236,12 @@ const QuizPlay: React.FC<QuizPlayProps> = ({ questions, onFinish }) => {
             <button
               key={`${question.id}-${opt.id}`}
               type="button"
+              data-correct={isCorrect}
               disabled={answered}
               onClick={() => handleSelect(opt.id)}
               style={staggerStyle(optionIndex)}
               className={classNames(
-                'flex items-center gap-3 px-3 py-2.5 rounded-xl ring-1 ring-inset text-left transition-all duration-150 shrink-0 quiz-option-enter-animation',
+                'flex items-center gap-3 px-3 py-2.5 rounded-xl ring-1 ring-inset text-left transition duration-150 shrink-0 quiz-option-enter-animation',
                 stateClass,
                 !answered && 'active:scale-[0.99] cursor-pointer motion-reduce:transform-none',
               )}

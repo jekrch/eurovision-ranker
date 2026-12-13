@@ -135,7 +135,7 @@ const MapContent: React.FC<MapContentProps> = ({
             filterFn={(geo) => geo.properties?.iso_a2_eh === 'AU'}
           />
         </ComposableMap>
-        <span className="absolute bottom-0 left-0 right-0 text-[8px] text-center leading-tight text-(--er-text-muted)">
+        <span className="absolute bottom-0 left-0 right-0 text-3xs text-center leading-tight text-(--er-text-muted)">
           Australia
         </span>
       </div>

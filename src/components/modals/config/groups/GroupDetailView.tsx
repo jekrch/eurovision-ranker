@@ -17,8 +17,9 @@ import GroupSharedRankingsSection from './GroupSharedRankingsSection';
 import GroupUsernameNudge from './GroupUsernameNudge';
 import { useGroupDetail } from './useGroupDetail';
 import { Group } from '../../../../utilities/api/types';
+import { Button } from '../../../Button';
 import GlobalConfirmationModal from '../../GlobalConfirmationModal';
-import { ghostBtn, iconBtn } from '../cloud/styles';
+import { dangerBtn, ghostBtn, iconBtn } from '../cloud/styles';
 
 const GroupDetailView: React.FC<{
   groupId: string;
@@ -52,9 +53,9 @@ const GroupDetailView: React.FC<{
   if (!detail) {
     return (
       <div className="text-sm">
-        <button type="button" onClick={onBack} className={`${ghostBtn} mb-3`}>
+        <Button variant="none" ripple={false} onClick={onBack} className={`${ghostBtn} mb-3`}>
           <FontAwesomeIcon icon={faArrowLeft} /> Back
-        </button>
+        </Button>
         <div className="text-xs text-(--er-text-subtle)">
           {loading ? 'Loading…' : 'Group not available.'}
         </div>
@@ -86,12 +87,13 @@ const GroupDetailView: React.FC<{
 
       {/* Header */}
       <div className="flex items-center gap-2">
-        <button type="button" onClick={onBack} className={ghostBtn}>
+        <Button variant="none" ripple={false} onClick={onBack} className={ghostBtn}>
           <FontAwesomeIcon icon={faArrowLeft} />
           Back
-        </button>
-        <button
-          type="button"
+        </Button>
+        <Button
+          variant="none"
+          ripple={false}
           onClick={() => {
             d.fetchDetail();
             d.fetchShared();
@@ -102,7 +104,7 @@ const GroupDetailView: React.FC<{
           title="Refresh"
         >
           <FontAwesomeIcon icon={faRotate} className={`text-xs ${loading ? 'animate-spin' : ''}`} />
-        </button>
+        </Button>
       </div>
 
       <div className="flex items-start gap-3">
@@ -113,14 +115,15 @@ const GroupDetailView: React.FC<{
               {detail.name}
             </h3>
             {isOwner && (
-              <button
-                type="button"
+              <Button
+                variant="none"
+                ripple={false}
                 onClick={() => d.setEditing(true)}
                 className={iconBtn}
                 title="Edit group"
               >
                 <FontAwesomeIcon icon={faPen} className="text-xs" />
-              </button>
+              </Button>
             )}
           </div>
           {detail.description && (
@@ -128,7 +131,7 @@ const GroupDetailView: React.FC<{
               {detail.description}
             </p>
           )}
-          <div className="text-[11px] text-(--er-text-subtle) mt-1">
+          <div className="text-2xs text-(--er-text-subtle) mt-1">
             {detail.member_count} / 20 {detail.member_count === 1 ? 'member' : 'members'}
           </div>
         </div>
@@ -164,23 +167,25 @@ const GroupDetailView: React.FC<{
       {/* Danger zone */}
       <section className="pt-2 border-t border-white/5">
         {isOwner ? (
-          <button
-            type="button"
+          <Button
+            variant="none"
+            ripple={false}
             onClick={() => d.setConfirmDelete(true)}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-md text-red-300 hover:text-red-200 hover:bg-red-500/10 transition-colors"
+            className={dangerBtn}
           >
             <FontAwesomeIcon icon={faTrash} />
             Delete group
-          </button>
+          </Button>
         ) : (
-          <button
-            type="button"
+          <Button
+            variant="none"
+            ripple={false}
             onClick={() => d.setConfirmLeave(true)}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-md text-red-300 hover:text-red-200 hover:bg-red-500/10 transition-colors"
+            className={dangerBtn}
           >
             <FontAwesomeIcon icon={faRightFromBracket} />
             Leave group
-          </button>
+          </Button>
         )}
       </section>
 

@@ -18,23 +18,30 @@ const TooltipHelp: React.FC<TooltipHelpProps> = ({
   place = 'bottom-end',
   className,
 }) => {
-  const tooltipId = React.useMemo(() => `tooltip-${Math.random().toString(36).substr(2, 9)}`, []);
+  const tooltipId = React.useMemo(() => `tooltip-${Math.random().toString(36).slice(2, 11)}`, []);
   return (
     <>
       <a data-tooltip-id={tooltipId} data-tooltip-content={tooltipContent}>
         <FontAwesomeIcon
           icon={icon}
           className={classNames(
-            'ml-2 text-(--er-text-tertiary) cursor-pointer text-base!',
+            'ml-2 text-(--er-text-tertiary) cursor-help text-base! transition-colors duration-150 hover:text-(--er-text-secondary)',
             className,
           )}
         />
       </a>
+      {/* portaled to the body with fixed positioning: rendered inline, the
+          tooltip was trapped in whatever stacking context its icon sat in
+          (modals, sticky headers), so the body-level dropdown menus at z-1000
+          painted over it. look and motion live in `.er-tooltip` (index.css). */}
       <Tooltip
-        className="z-50 max-w-[15em] bg-(--er-tooltip-bg)! text-(--er-text-secondary)! font-normal! shadow-xl shadow-black"
         id={tooltipId}
+        className="er-tooltip"
         place={place}
-        variant="info"
+        offset={8}
+        positionStrategy="fixed"
+        portalRoot={document.body}
+        border="1px solid var(--er-border-tertiary)"
         opacity={1}
       />
     </>

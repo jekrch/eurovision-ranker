@@ -14,6 +14,7 @@ import React from 'react';
 import { useAppDispatch, useAppSelector } from '../../hooks/stateHooks';
 import { setTheme } from '../../redux/rootSlice';
 import { AppState } from '../../redux/store';
+import { changeThemeSmoothly } from '../../utilities/themeTransition';
 import ThemeSwitcher from '../ThemeSwitcher';
 
 export type IntroColumnProps = {
@@ -69,12 +70,12 @@ const IntroColumn: React.FC<IntroColumnProps> = ({
   const user = useAppSelector((state: AppState) => state.auth.user);
 
   const handleThemeChange = (themeCode: string) => {
-    dispatch(setTheme(themeCode));
+    changeThemeSmoothly(() => dispatch(setTheme(themeCode)));
   };
 
   return (
     <div className="flex justify-left items-center">
-      <div className="text-(--er-text-subtle) font-normal tracking-tight font-sans text-italic text-left ml-7 m-4 text-xs whitespace-normal max-w-[10em] mt-3">
+      <div className="text-(--er-text-subtle) font-normal tracking-tight text-italic text-left ml-7 m-4 text-xs whitespace-normal max-w-[10em] mt-3">
         <ol className="list-disc mb-7">
           <li className="mb-3">Drag countries into this column to rank</li>
           <li className="mb-3">Click 'Details' above to see more info on your ranked countries</li>

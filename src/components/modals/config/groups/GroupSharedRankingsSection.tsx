@@ -52,13 +52,13 @@ const GroupSharedRankingsSection: React.FC<{
               <div className="flex items-start gap-2 min-w-0">
                 <FontAwesomeIcon
                   icon={faShareNodes}
-                  className="text-[10px] text-(--er-text-subtle) shrink-0 mt-1"
+                  className="text-2xs text-(--er-text-subtle) shrink-0 mt-1"
                 />
                 <div className="min-w-0">
                   <div className="truncate text-(--er-text-primary)">
                     {r.name || <span className="italic text-(--er-text-subtle)">Untitled</span>}
                   </div>
-                  <div className="text-[10px] text-(--er-text-subtle)">
+                  <div className="text-2xs text-(--er-text-subtle)">
                     {mine ? 'You' : r.owner_username || 'Member'}
                     {r.year
                       ? ` · ${formatContestYear(storedRankingContest(r.ranking ?? ''), r.year)}`

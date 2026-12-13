@@ -46,7 +46,7 @@ const CurrentRankingCard: React.FC<{
             <>
               <span className="opacity-40">·</span>
               <span className="inline-flex items-center gap-1 text-(--er-text-tertiary)">
-                <FontAwesomeIcon icon={faCheck} className="text-[10px]" />
+                <FontAwesomeIcon icon={faCheck} className="text-2xs" />
                 Saved
               </span>
             </>
@@ -61,7 +61,7 @@ const CurrentRankingCard: React.FC<{
               onClick={onSaveUpdate}
               disabled={saving || !isDirty || isEmpty}
               title={isDirty ? 'Save changes' : 'No unsaved changes'}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md text-white bg-(--er-button-primary) hover:bg-(--er-button-primary-hover) disabled:bg-(--er-button-neutral)/40 disabled:text-(--er-text-subtle) disabled:cursor-not-allowed transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md text-(--er-on-button-primary) bg-(--er-button-primary) hover:bg-(--er-button-primary-hover) disabled:bg-(--er-button-neutral)/40 disabled:text-(--er-text-subtle) disabled:cursor-not-allowed transition-colors"
             >
               <FontAwesomeIcon icon={faSave} />
               Save
@@ -83,7 +83,7 @@ const CurrentRankingCard: React.FC<{
             onClick={onSaveNew}
             disabled={saving || isEmpty}
             title="Save"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md text-white bg-(--er-button-primary) hover:bg-(--er-button-primary-hover) disabled:bg-(--er-button-neutral)/40 disabled:text-(--er-text-subtle) disabled:cursor-not-allowed transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md text-(--er-on-button-primary) bg-(--er-button-primary) hover:bg-(--er-button-primary-hover) disabled:bg-(--er-button-neutral)/40 disabled:text-(--er-text-subtle) disabled:cursor-not-allowed transition-colors"
           >
             <FontAwesomeIcon icon={faPlus} />
             Save

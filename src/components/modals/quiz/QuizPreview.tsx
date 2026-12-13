@@ -82,7 +82,7 @@ const QuizPreview: React.FC<QuizPreviewProps> = ({ config, onBegin }) => {
             style={staggerStyle(index + 1)}
           >
             <span className={classNames(iconChip, 'text-(--er-text-subtle)')}>
-              <FontAwesomeIcon icon={row.icon} className="text-[0.7rem]" />
+              <FontAwesomeIcon icon={row.icon} className="text-2xs" />
             </span>
             <span className={classNames(quizLabel, 'w-20 shrink-0')}>{row.label}</span>
             <span className="text-(--er-text-primary) text-sm font-medium tabular-nums">

@@ -11,6 +11,7 @@ import { FaInfoCircle } from 'react-icons/fa';
 
 import { CountryContestant } from '../../data/CountryContestant';
 import { useAppSelector } from '../../hooks/stateHooks';
+import { useImageFadeIn } from '../../hooks/useImageFadeIn';
 import { AppState } from '../../redux/store';
 import { getContestantCategoryRankingsFromUrl } from '../../utilities/CategoryUtil';
 import { voteCodeHasType } from '../../utilities/VoteProcessor';
@@ -50,6 +51,7 @@ export const DetailsCard: FC<DetailsCardProps> = (props) => {
   const categoryRankingsRef = useRef<HTMLDivElement>(null);
 
   const youtubeThumb = getYoutubeThumbnail(contestant?.youtube);
+  const thumbFade = useImageFadeIn(youtubeThumb);
 
   // when this card's video is the one loaded in the floating pip, flag it
   const { pipVideoId } = useVideoPip();
@@ -76,6 +78,11 @@ export const DetailsCard: FC<DetailsCardProps> = (props) => {
   }
 
   const categoryRankings = getCategoryRankings();
+
+  const showTotalPoints =
+    contestant?.votes?.totalPoints !== undefined && voteCodeHasType(vote, 't');
+  const showTelePoints = contestant?.votes?.telePoints !== undefined && voteCodeHasType(vote, 'tv');
+  const showJuryPoints = contestant?.votes?.juryPoints !== undefined && voteCodeHasType(vote, 'j');
 
   /**
    * Returns the difference between the provided category rank and the actualRank along
@@ -104,33 +111,52 @@ export const DetailsCard: FC<DetailsCardProps> = (props) => {
           key={props.rank ? 'ranked-' : `unranked-card-${contestant?.id ?? country.id}`}
           className={classNames(
             props.className,
-            'm-auto text-(--er-text-tertiary) bg-[var(--er-surface-primary)]x no-select',
-            'relative min-h-[2.5em] py-[0.4em] flex flex-row', // Main card padding is py-[0.4em]
+            'm-auto text-(--er-text-tertiary) no-select',
+            // the flag box below has a fixed size, so every card starts from the
+            // same height whatever flag it carries; vote and place lines can
+            // still add to it
+            'relative min-h-[3.75rem] sm:min-h-16 py-[0.4em] flex flex-row',
             'items-stretch !cursor-grabber whitespace-normal text-sm overflow-hidden',
-            'border border-0.5 border-solid border-[color-mix(in_srgb,var(--er-border-primary)_55%,transparent)] rounded-l-lg rounded-r-md',
+            'border border-0.5 border-solid border-[color-mix(in_srgb,var(--er-border-primary)_55%,transparent)] rounded-card',
+            'transition-[border-color] duration-150 hover:border-(--er-border-secondary)',
             'card-drag shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_1px_2px_rgba(0,0,0,0.3),0_2px_6px_-2px_rgba(0,0,0,0.25)]',
             isLifted && 'card-drag-active',
             showGlow ? 'first-card-glow' : '',
           )}
         >
           {youtubeThumb && showThumbnail && (
-            <div className="absolute top-0 right-0 h-full w-[30%] pointer-events-none overflow-hidden">
+            <div
+              className="absolute top-0 right-0 h-full w-[32%] pointer-events-none overflow-hidden"
+              style={{
+                WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 45%)',
+                maskImage: 'linear-gradient(to right, transparent 0%, black 45%)',
+              }}
+            >
               <div className="relative w-full h-full">
+                {/* Official videos carry the country name and the contest logo
+                    burned into their left side. The crop is anchored to the
+                    right of the frame and zoomed toward it, so that text lands
+                    outside the card instead of behind the song name. */}
                 <img
+                  ref={thumbFade.ref}
                   src={youtubeThumb}
-                  className="w-full h-full object-cover opacity-40"
+                  className={classNames(
+                    'w-full h-full object-cover opacity-[0.42]',
+                    thumbFade.className,
+                  )}
                   style={{
+                    ...thumbFade.style,
                     display: 'block',
-                    WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 30%)',
-                    maskImage: 'linear-gradient(to right, transparent 0%, black 30%)',
-                    objectPosition: '50% 50%',
-                    transform: 'scale(1.1)',
+                    objectPosition: '82% 30%',
+                    transform: 'scale(1.45)',
+                    transformOrigin: '82% 30%',
                   }}
                   onError={(e) => {
                     const target = e.target as HTMLImageElement;
                     target.parentElement!.parentElement!.style.display = 'none';
                   }}
                   onLoad={(e) => {
+                    thumbFade.onLoad();
                     const target = e.target as HTMLImageElement;
                     if (target.naturalWidth === 120 || target.naturalWidth === 320) {
                       target.parentElement!.parentElement!.style.display = 'none';
@@ -158,17 +184,17 @@ export const DetailsCard: FC<DetailsCardProps> = (props) => {
               )}
             </div>
 
-            <div className="relative w-[5em] min-w-16 -my-[0.2em]x my-1 ml-[0.2em]x ml-2 -mr-3 self-stretch overflow-hidden">
+            {/* A fixed box rather than one that stretches with the card, so a
+                tall flag can't make its card taller than its neighbours. */}
+            <div className="relative w-[4.25em] sm:w-[4.5em] h-[2.875rem] sm:h-12 shrink-0 self-center ml-2 -mr-3 overflow-hidden">
               {country.key !== 'yu' ? (
                 <LazyLoadedFlag
                   code={country.key}
                   className={classNames(
-                    'block h-full object-cover opacity-80',
-                    // Nepal's flag is taller than it is wide, so at full width
-                    // its natural height stretches the card. Narrow just the
-                    // image so its height lines up with a typical 3:2 flag while
-                    // the box keeps the text in line with the other cards.
-                    country.key === 'np' ? 'w-[2.75em]' : 'w-full',
+                    'block w-full h-full opacity-80',
+                    // Nepal's flag is taller than it is wide; fit it whole at the
+                    // left of the box instead of cropping its pennants away.
+                    country.key === 'np' ? 'object-contain object-left' : 'object-cover',
                   )}
                   style={{
                     WebkitMaskImage:
@@ -196,34 +222,18 @@ export const DetailsCard: FC<DetailsCardProps> = (props) => {
             {/* END OF UPDATED FLAG SECTION */}
 
             {/* Text content section. Starts immediately after the flag container */}
-            <div className={classNames('grow text-(--er-text-secondary) font-bold pl-3')}>
-              {' '}
-              {/* Added pl-3 for spacing if flag edge is too abrupt */}
-              <div className={`overflow-hidden text-ellipsis`}>
-                <span className="float-right flex flex-row items-center">
-                  {contestant?.youtube && (
-                    <div
-                      onClick={() => {
-                        props.openSongModal();
-                      }}
-                      className="cursor-pointer rounded-sm text-(--er-text-muted) hover:text-(--er-text-secondary) transition-colors duration-150 mr-[0.4em]"
-                    >
-                      <FaInfoCircle className="text-base" title="song info" />
-                    </div>
-                  )}
-                </span>
-                <span className="overflow-hidden text-ellipsis">{country?.name}</span>
-              </div>
-              <div className="pr-[1.5em] flex grow items-center justify-between font-normal">
-                <div className="">
+            <div className="grow min-w-0 flex flex-col justify-center text-(--er-text-secondary) font-bold pl-3">
+              <div className="overflow-hidden text-ellipsis whitespace-nowrap">{country?.name}</div>
+              <div className="flex items-center justify-between font-normal">
+                <div className="min-w-0">
                   {contestant ? (
                     <>
-                      <span className="font-xs text-sm text-(--er-text-tertiary)">
+                      <span className="text-sm text-(--er-text-tertiary)">
                         {contestant?.artist}
                       </span>
                       <span
                         className={classNames(
-                          'ml-1 px-1 font-xs text-xs text-(--er-text-tertiary) rounded-sm bg-(--er-surface-tertiary-70) ring-1 ring-inset ring-white/4',
+                          'ml-1 px-1 text-xs text-(--er-text-tertiary) rounded-sm bg-(--er-surface-tertiary-70) ring-1 ring-inset ring-white/4',
                         )}
                       >
                         {contestant.song?.length && !contestant.song?.includes('TBD')
@@ -231,38 +241,37 @@ export const DetailsCard: FC<DetailsCardProps> = (props) => {
                           : `${contestant.song}`}
                       </span>
 
-                      <div className="mt-1 font-xs text-xs text-(--er-text-subtle) mb-1 flex flex-wrap">
-                        {contestant?.votes?.totalPoints !== undefined &&
-                          voteCodeHasType(vote, 't') && (
+                      {(showTotalPoints || showTelePoints || showJuryPoints) && (
+                        <div className="mt-1 text-xs text-(--er-text-subtle) mb-1 flex flex-wrap">
+                          {showTotalPoints && (
                             <div className="flex items-center mr-2">
                               <span className="text-(--er-text-muted)">total:&nbsp;</span>
                               <span className="tabular-nums font-medium">{`${contestant?.votes?.totalPoints}`}</span>
                             </div>
                           )}
-                        {contestant?.votes?.telePoints !== undefined &&
-                          voteCodeHasType(vote, 'tv') && (
+                          {showTelePoints && (
                             <div className="flex items-center mr-2">
                               <span className="text-(--er-text-muted)">tele:&nbsp;</span>
                               <span className="tabular-nums font-medium">{`${contestant?.votes?.telePoints}`}</span>
                             </div>
                           )}
-                        {contestant?.votes?.juryPoints !== undefined &&
-                          voteCodeHasType(vote, 'j') && (
+                          {showJuryPoints && (
                             <div className="flex items-center mr-2">
                               <span className="text-(--er-text-muted)">jury:&nbsp;</span>
                               <span className="tabular-nums font-medium">{`${contestant?.votes?.juryPoints}`}</span>
                             </div>
                           )}
-                      </div>
+                        </div>
+                      )}
                       {(contestant?.finalsRank ?? contestant?.contestRank) && showPlace && (
-                        <div className="mt-1 font-xs text-xs text-(--er-text-subtle) mb-0 flex flex-wrap items-center mr-2">
+                        <div className="mt-1 text-xs text-(--er-text-subtle) mb-0 flex flex-wrap items-center mr-2">
                           <span className="text-(--er-text-muted)">place:&nbsp;</span>
                           <span className="tabular-nums font-medium">{`${contestant?.finalsRank ?? contestant?.contestRank}`}</span>
                         </div>
                       )}
                     </>
                   ) : (
-                    <span className="font-xs text-xs text-(--er-text-muted) font-bold">
+                    <span className="text-xs text-(--er-text-muted) font-bold">
                       Did not participate
                     </span>
                   )}
@@ -270,21 +279,34 @@ export const DetailsCard: FC<DetailsCardProps> = (props) => {
               </div>
             </div>
 
-            {/* 
-            if we are not in the immutable, categorized total rank mode,
-            show a gripper indicating that the cards can be dragged
-          */}
-
-            {!showTotalRank && (
-              <div
-                id="right-edge"
-                className="mb-0 absolute bottom-0 right-0 shrink-0 flex flex-row justify-between text-xl font-bold text-(--er-text-muted) z-10"
-              >
-                <div id="gripper" className="text-right pl-[0.3em] mr-[0.3em] opacity-70">
+            {/* The trailing column: song info on top, and the gripper below it
+                unless this is the fixed, categorized total rank. The info
+                control is a real button, which the drag library also leaves
+                alone, so pressing it never starts a drag. */}
+            <div className="relative shrink-0 w-[1.875rem] -my-[0.2em] flex flex-col items-center justify-between">
+              {contestant?.youtube ? (
+                <button
+                  type="button"
+                  aria-label="Song info"
+                  title="Song info"
+                  onClick={props.openSongModal}
+                  className="w-6 h-6 grid place-items-center rounded-full text-(--er-text-muted) hover:text-(--er-text-secondary) transition-colors duration-150"
+                >
+                  <FaInfoCircle className="text-base" aria-hidden="true" />
+                </button>
+              ) : (
+                <span />
+              )}
+              {!showTotalRank && (
+                <div
+                  id="gripper"
+                  aria-hidden="true"
+                  className="text-xl leading-none font-bold text-(--er-text-muted) opacity-70 tracking-[-0.2em] pr-[0.2em]"
+                >
                   &#8942;&#8942;
                 </div>
-              </div>
-            )}
+              )}
+            </div>
           </div>
         </div>
       </div>

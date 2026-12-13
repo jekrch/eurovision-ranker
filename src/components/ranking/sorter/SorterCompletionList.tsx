@@ -30,13 +30,17 @@ const SorterCompletionList: React.FC<SorterCompletionListProps> = ({
           <ol className="list-none p-0 m-0 space-y-2.5">
             {finalRanking.map((item, index) => {
               const rank = index + 1;
-              // Medal colors for top 3
-              let rankBoxColor = 'bg-(--er-surface-accent)'; // default
-              if (rank === 1)
-                rankBoxColor = 'bg-(--er-interactive-primary)'; // gold
-              else if (rank === 2)
-                rankBoxColor = 'bg-(--er-gradient-text-2)'; // silver
-              else if (rank === 3) rankBoxColor = 'bg-(--er-gradient-text-3)'; // bronze
+              // gold, silver and bronze for the top three (see --er-rank-* in
+              // themes.css), each with a dark number; the rest sit on the accent
+              const medal =
+                rank === 1
+                  ? 'bg-(--er-rank-gold)'
+                  : rank === 2
+                    ? 'bg-(--er-rank-silver)'
+                    : rank === 3
+                      ? 'bg-(--er-rank-bronze)'
+                      : null;
+              const rankBoxColor = medal ?? 'bg-(--er-surface-accent)';
 
               return (
                 <li
@@ -51,7 +55,14 @@ const SorterCompletionList: React.FC<SorterCompletionListProps> = ({
                       rankBoxColor,
                     )}
                   >
-                    <span className="text-xl font-bold tabular-nums tracking-tight text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.35)]">
+                    <span
+                      className={classNames(
+                        'text-xl font-bold tabular-nums tracking-tight',
+                        medal
+                          ? 'text-(--er-on-rank-medal)'
+                          : 'text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.35)]',
+                      )}
+                    >
                       {rank}
                     </span>
                   </div>
@@ -69,13 +80,14 @@ const SorterCompletionList: React.FC<SorterCompletionListProps> = ({
                   {/* Text content */}
                   <div className="flex flex-col justify-center flex-1 px-4 py-2 min-w-0">
                     <span className="text-(--er-text-primary) font-semibold truncate">
-                      {item.contestant?.artist || 'Unknown Artist'}
+                      {item.country?.name}
                     </span>
-                    {item.contestant?.song && (
-                      <span className="text-sm text-(--er-text-tertiary) truncate">
-                        "{item.contestant.song}"
-                      </span>
-                    )}
+                    <span className="text-sm text-(--er-text-tertiary) truncate">
+                      {item.contestant?.artist || 'Unknown Artist'}
+                      {item.contestant?.song && (
+                        <span className="text-(--er-text-subtle)"> · "{item.contestant.song}"</span>
+                      )}
+                    </span>
                   </div>
                 </li>
               );

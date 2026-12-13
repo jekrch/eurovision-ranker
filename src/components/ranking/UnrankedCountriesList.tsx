@@ -1,6 +1,7 @@
 import { Draggable } from '@hello-pangea/dnd';
 import classNames from 'classnames';
-import React, { CSSProperties, useLayoutEffect, useRef } from 'react';
+import React, { CSSProperties, useLayoutEffect, useRef, useState } from 'react';
+import { FaSearch, FaTimes } from 'react-icons/fa';
 
 import { Card } from './Card';
 import PhantomArrow from './PhantomArrow';
@@ -45,6 +46,13 @@ const HANDOFF_WINDOW_MS = 1000;
 
 const HANDOFF_STYLE = { '--er-arrival-lead': 'var(--er-empty-handoff)' } as CSSProperties;
 
+/** lowercase and without accents, so "turkiye" finds Türkiye */
+const foldForSearch = (text: string) =>
+  text
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .toLowerCase();
+
 /**
  * displays all ranked countries in the left column list on the select view
  */
@@ -64,7 +72,10 @@ const UnrankedCountriesList: React.FC<UnrankedCountriesListProps> = ({
   const isMoving = isBulkMoving();
   // Clear's countries come back from the ranking in turn, the rows that were
   // never ranked staying where they are.
-  const arrivalOrder = useArrivals(unrankedItems.map((item) => item.id.toString()), isMoving);
+  const arrivalOrder = useArrivals(
+    unrankedItems.map((item) => item.id.toString()),
+    isMoving,
+  );
   // an empty column with nothing ranked is still loading its year, not finished
   const isAllRanked = unrankedItems.length === 0 && rankedItems.length > 0;
   // The all-ranked state steps aside for the first country back, the way the
@@ -99,12 +110,58 @@ const UnrankedCountriesList: React.FC<UnrankedCountriesListProps> = ({
     isMoving || emptyStatePhase !== 'idle',
   );
 
+  // The search narrows what the column shows, not the list itself. Drag and
+  // drop works on positions in the full list (see useRankingDragDrop), so
+  // while a search is narrowing it dragging in or out of this column is off,
+  // and countries are added with their "+" instead.
+  const [query, setQuery] = useState('');
+  const foldedQuery = foldForSearch(query.trim());
+  const isSearching = foldedQuery.length > 0;
+  const visibleItems = isSearching
+    ? unrankedItems.filter((item) => foldForSearch(item.country.name).includes(foldedQuery))
+    : unrankedItems;
+
   return (
     <div
       ref={columnRef}
       className="min-w-[10em] max-w-[40vw] overflow-y-auto overflow-x-hidden grow mr-0 relative flex flex-col"
     >
-      <StrictModeDroppable droppableId="unrankedItems" key={`strict-md`}>
+      {unrankedItems.length > 0 && (
+        // The input has no width of its own (w-0, then flex-1), so the field
+        // fills the column without its default ~20 character width deciding
+        // how wide the column is. It sticks to the top of the column on a strip of
+        // the page's top color that fades out below, so it stays in reach and
+        // the rows slide under it cleanly.
+        <div className="sticky top-0 z-20 shrink-0 px-2 pt-2.5 pb-2 bg-[linear-gradient(to_bottom,var(--er-nav-gradient-start)_70%,transparent)]">
+          <label className="h-8 px-2.5 flex items-center gap-2 shrink-0 rounded-md border border-[color-mix(in_srgb,var(--er-border-primary)_40%,transparent)] bg-(--er-surface-primary) shadow-[0_4px_10px_-4px_rgba(0,0,0,0.5)] text-(--er-text-muted) focus-within:border-(--er-border-secondary)">
+            <FaSearch className="shrink-0 text-xs" aria-hidden="true" />
+            <input
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              onKeyDown={(event) => event.key === 'Escape' && setQuery('')}
+              placeholder="Search"
+              aria-label="Search countries"
+              className="flex-1 w-0 min-w-0 bg-transparent outline-hidden text-sm text-(--er-text-secondary) placeholder:text-(--er-text-muted) [&::-webkit-search-cancel-button]:hidden"
+            />
+            {query && (
+              <button
+                type="button"
+                aria-label="Clear search"
+                onClick={() => setQuery('')}
+                className="pop-in-animation shrink-0 grid place-items-center w-5 h-5 rounded-full hover:text-(--er-text-secondary)"
+              >
+                <FaTimes className="text-xs" aria-hidden="true" />
+              </button>
+            )}
+          </label>
+        </div>
+      )}
+      <StrictModeDroppable
+        droppableId="unrankedItems"
+        key={`strict-md`}
+        isDropDisabled={isSearching}
+      >
         {(provided, droppableSnapshot) => (
           <ul
             key={`ranked-list-${unrankedItems.length}`}
@@ -143,7 +200,12 @@ const UnrankedCountriesList: React.FC<UnrankedCountriesListProps> = ({
                 />
               </div>
             )}
-            {unrankedItems.map((item, index) => {
+            {isSearching && visibleItems.length === 0 && (
+              <li className="fade-in-animation m-2 px-1 text-sm text-(--er-text-muted)">
+                No countries match
+              </li>
+            )}
+            {visibleItems.map((item, index) => {
               const arrival = arrivalOrder(item.id.toString());
               const hasArrived = !isAddingAll && arrival !== undefined;
               const wasReturned =
@@ -156,7 +218,7 @@ const UnrankedCountriesList: React.FC<UnrankedCountriesListProps> = ({
                   key={item.id.toString()}
                   draggableId={item.id.toString()}
                   index={index}
-                  isDragDisabled={isAddingAll}
+                  isDragDisabled={isAddingAll || isSearching}
                 >
                   {(provided, snapshot) => (
                     <li

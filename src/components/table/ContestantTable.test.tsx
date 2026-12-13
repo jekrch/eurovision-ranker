@@ -39,10 +39,10 @@ describe('ContestantTable (smoke)', () => {
 
     const { container } = render(<ContestantTable />, { wrapper: storeWrapper(store) });
 
-    // the table scaffold and the two mode toggles ("adv"/"selected") are present
+    // the table scaffold and the two mode toggles ("All years"/"selected") are present
     // (getByText throws if the node is absent, so these assert presence)
     expect(container.querySelector('table')).toBeTruthy();
-    expect(screen.getByText('adv')).toBeTruthy();
+    expect(screen.getByText('All years')).toBeTruthy();
     expect(screen.getByText('selected')).toBeTruthy();
   });
 });

@@ -25,7 +25,7 @@ interface JoinGroupModalProps {
 }
 
 const primaryBtn =
-  'w-full text-white font-medium py-2.5 px-4 rounded-lg text-sm bg-(--er-button-primary) hover:bg-(--er-button-primary-hover) shadow-xs shadow-black/20 disabled:opacity-50 disabled:cursor-not-allowed transition-colors';
+  'w-full text-(--er-on-button-primary) font-medium py-2.5 px-4 rounded-lg text-sm bg-(--er-button-primary) hover:bg-(--er-button-primary-hover) shadow-xs shadow-black/20 disabled:opacity-50 disabled:cursor-not-allowed transition-colors';
 const secondaryBtn =
   'w-full font-medium py-2.5 px-4 rounded-lg text-sm text-(--er-text-tertiary) hover:text-(--er-text-primary) hover:bg-white/4 transition-colors';
 
@@ -166,7 +166,7 @@ const JoinGroupModal: React.FC<JoinGroupModalProps> = ({
                     {preview.description}
                   </p>
                 )}
-                <div className="text-[11px] text-(--er-text-subtle) mt-1">
+                <div className="text-2xs text-(--er-text-subtle) mt-1">
                   {preview.member_count} {preview.member_count === 1 ? 'member' : 'members'}
                 </div>
               </div>

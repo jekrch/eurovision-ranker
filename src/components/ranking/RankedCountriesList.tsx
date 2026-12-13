@@ -180,7 +180,18 @@ const RankedCountriesList: React.FC<RankedCountriesListProps> = ({
     <div ref={columnRef} className={classNames('tour-step-5 z-20', containerEntrance)}>
       <StrictModeDroppable droppableId="rankedItems">
         {(provided: DroppableProvided, droppableSnapshot: DroppableStateSnapshot) => (
-          <div className={classNames('grid h-full max-h-full min-h-full grid-rows-[auto_1fr]')}>
+          // The column's width is set here, once. The header, the list's
+          // background and the select view's footer all fill it, so their edges
+          // line up; each used to carry its own width and they came out a few
+          // pixels apart.
+          <div
+            className={classNames(
+              'grid h-full max-h-full min-h-full grid-rows-[auto_1fr]',
+              showUnranked
+                ? 'select-ranked-column-width min-w-[9.5em]'
+                : 'min-w-[20.5em] sm:min-w-[28em] max-w-[30.5em]',
+            )}
+          >
             <RankedItemsHeader
               setMapModalShow={() => openMapModal()}
               generateYoutubePlaylistUrl={() => generateYoutubePlaylistUrl(rankedItems)}
@@ -188,22 +199,16 @@ const RankedCountriesList: React.FC<RankedCountriesListProps> = ({
               openConfig={openConfigModal}
               openSorterModal={openSorterModal}
               openQuizModal={openQuizModal}
-              className={
-                showUnranked
-                  ? 'min-w-[9em] max-w-50vw-6em'
-                  : 'w-[80vw] max-w-[30.5em] min-w-[20.5em]'
-              }
             />
 
-            <div className="px-1 overflow-y-auto h-full">
+            <div className="overflow-y-auto h-full">
               <ul
                 {...provided.droppableProps}
                 ref={provided.innerRef}
                 className={classNames(
-                  'relative overflow-y-auto overflow-x-hidden pt-3 ranked-items-background w-full h-full',
-                  showUnranked
-                    ? 'min-w-[9em] max-w-50vw-6em'
-                    : 'w-[85vw] max-w-[30em] min-w-[20em]',
+                  // the inset that used to sit outside the list's background is
+                  // inside it now, so the cards keep their spacing
+                  'relative overflow-y-auto overflow-x-hidden pt-3 px-1 ranked-items-background w-full h-full',
                   { 'auroral-background': theme.includes('ab') },
                 )}
               >

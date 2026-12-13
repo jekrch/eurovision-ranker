@@ -1,7 +1,9 @@
-import { faCircleCheck } from '@fortawesome/free-solid-svg-icons';
+import { faArrowRight, faCircleCheck, faGlobe } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import classNames from 'classnames';
 import React from 'react';
+
+import { Button } from '../Button';
 
 interface UnrankedEmptyStateProps {
   /** true while a card is being dragged over the column */
@@ -10,15 +12,14 @@ interface UnrankedEmptyStateProps {
   onOpenGlobalSearch?: () => void;
 }
 
-const buttonClassName =
-  'w-full rounded-md border-[0.1em] border-(--er-border-tertiary) px-2 py-2 text-xs ' +
-  'font-bold text-(--er-text-secondary) hover:bg-(--er-interactive-dark) ' +
-  'hover:text-(--er-text-primary) transition-colors';
-
 /**
  * What the selection column shows once every country has been ranked. It sits
  * inside the column's droppable, so it doubles as the target for dragging a
  * country back out of the ranking, and it points on to the next steps.
+ *
+ * It sits on the ranked cards' surface and copper outline, kept plain: no glow,
+ * no gradient badge. While a card is dragged over it, the outline brightens to
+ * show it will take the drop.
  */
 const UnrankedEmptyState: React.FC<UnrankedEmptyStateProps> = ({
   isDraggingOver,
@@ -28,31 +29,47 @@ const UnrankedEmptyState: React.FC<UnrankedEmptyStateProps> = ({
   <div className="m-2">
     <div
       className={classNames(
-        'flex flex-col items-center gap-2 rounded-md border-2 border-dashed px-2 py-4 text-center',
-        'max-w-[10em] mx-auto transition-colors',
+        'flex flex-col items-center gap-2 rounded-card border px-3 pt-4 pb-3 text-center',
+        'bg-(--er-card-surface) transition-[border-color,background-color] duration-200 ease-(--er-view-ease)',
         isDraggingOver
-          ? 'border-(--er-border-primary) bg-(--er-surface-bar)'
-          : 'border-(--er-border-tertiary)',
+          ? 'border-(--er-border-secondary) bg-(--er-surface-tertiary)'
+          : 'border-[color-mix(in_srgb,var(--er-border-primary)_45%,transparent)]',
       )}
     >
-      <FontAwesomeIcon className="text-2xl text-(--er-text-tertiary)" icon={faCircleCheck} />
-      <div className="text-sm font-bold text-(--er-text-secondary)">
-        All countries ranked
+      <FontAwesomeIcon icon={faCircleCheck} className="text-2xl text-(--er-text-tertiary)" />
+
+      <div>
+        <div className="text-sm font-bold text-(--er-text-secondary) leading-tight">
+          All countries ranked
+        </div>
+        <div className="mt-1 text-xs text-(--er-text-subtle) whitespace-normal">
+          {isDraggingOver ? 'Drop to unrank it' : 'Drag one back here to unrank it'}
+        </div>
       </div>
-      <div className="text-xs text-(--er-text-subtle) whitespace-normal">
-        Drag a country here to unrank it
-      </div>
+
       {(onShowRanking || onOpenGlobalSearch) && (
-        <div className="mt-1 flex w-full flex-col gap-2">
+        <div className="mt-1 flex w-full flex-col gap-1.5">
           {onShowRanking && (
-            <button type="button" className={buttonClassName} onClick={onShowRanking}>
+            <Button
+              variant="primary"
+              size="sm"
+              className="w-full h-auto! min-h-[1.875rem] py-1.5 leading-tight"
+              icon={faArrowRight}
+              onClick={onShowRanking}
+            >
               View ranking
-            </button>
+            </Button>
           )}
           {onOpenGlobalSearch && (
-            <button type="button" className={buttonClassName} onClick={onOpenGlobalSearch}>
+            <Button
+              variant="neutral"
+              size="sm"
+              className="w-full h-auto! min-h-[1.875rem] py-1.5 leading-tight"
+              icon={faGlobe}
+              onClick={onOpenGlobalSearch}
+            >
               Add from other years
-            </button>
+            </Button>
           )}
         </div>
       )}

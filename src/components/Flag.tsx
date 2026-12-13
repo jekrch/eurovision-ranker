@@ -1,4 +1,7 @@
+import classNames from 'classnames';
 import { CSSProperties } from 'react';
+
+import { useImageFadeIn } from '../hooks/useImageFadeIn';
 
 // Eagerly resolve only the flag SVGs we ship (as asset URLs), keyed by their
 // lowercase alpha-2 code. This module is loaded lazily via LazyFlag, so the
@@ -23,8 +26,18 @@ interface FlagProps {
 
 const Flag: React.FC<FlagProps> = ({ code, className, style }) => {
   const src = flags[String(code).toLowerCase()];
+  const fade = useImageFadeIn(src);
   if (!src) return null;
-  return <img src={src} alt={code} className={className} style={style} />;
+  return (
+    <img
+      ref={fade.ref}
+      src={src}
+      alt={code}
+      onLoad={fade.onLoad}
+      className={classNames(className, fade.className)}
+      style={{ ...style, ...fade.style }}
+    />
+  );
 };
 
 export default Flag;

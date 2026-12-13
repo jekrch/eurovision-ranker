@@ -187,7 +187,7 @@ const QuizResults: React.FC<QuizResultsProps> = ({ result, onPlayAgain, onNewQui
         <div className={classNames(quizWell, 'w-full p-3')}>
           <div className="flex items-baseline justify-between gap-2 mb-2">
             <span className={quizLabel}>Challenge a Friend</span>
-            <span className="text-(--er-text-subtle) text-[0.7rem] truncate">
+            <span className="text-(--er-text-subtle) text-2xs truncate">
               Same questions, same order
             </span>
           </div>

@@ -62,7 +62,7 @@ const MapModal: React.FC<MapModalProps> = ({ isOpen, onClose }) => {
         </div>
         <div className={`${hairline} mt-3`}></div>
       </div>
-      <div className="mb-3 flex items-center justify-center gap-2 text-[10px] uppercase tracking-wider text-(--er-text-muted)">
+      <div className="mb-3 flex items-center justify-center gap-2 text-2xs uppercase tracking-wider text-(--er-text-muted)">
         <span>Lower</span>
         <span
           className="h-2 w-28 rounded-full"
@@ -86,12 +86,9 @@ const MapModal: React.FC<MapModalProps> = ({ isOpen, onClose }) => {
         <ReactTooltip
           id="country-tooltip"
           place="bottom-end"
-          className="z-50! rounded-md! px-2.5! py-1.5! text-xs! font-medium! shadow-lg! opacity-100!"
-          style={{
-            backgroundColor: 'var(--er-tooltip-bg)',
-            color: 'var(--er-text-primary)',
-            border: '1px solid var(--er-border-subtle)',
-          }}
+          className="er-tooltip er-tooltip--compact"
+          border="1px solid var(--er-border-tertiary)"
+          opacity={1}
           content={getToolTipContent(tooltipData)}
         />
       </div>

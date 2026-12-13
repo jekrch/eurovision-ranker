@@ -1,7 +1,8 @@
 import { IconDefinition } from '@fortawesome/fontawesome-svg-core';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import classNames from 'classnames';
 import React from 'react';
+
+import { Button } from './Button';
 
 type IconButtonProps = {
   icon?: IconDefinition;
@@ -13,30 +14,12 @@ type IconButtonProps = {
   isGrayTheme?: boolean;
 };
 
-function rippleEffect(event: React.MouseEvent<HTMLElement>) {
-  const button = event.currentTarget;
-
-  const circle = document.createElement('span');
-  const diameter = Math.max(button.clientWidth, button.clientHeight);
-  const radius = diameter / 2;
-
-  circle.style.width = circle.style.height = `${diameter}px`;
-  circle.style.left = `${event.clientX - button.getBoundingClientRect().left - radius}px`;
-  circle.style.top = `${event.clientY - button.getBoundingClientRect().top - radius}px`;
-  circle.style.position = 'absolute';
-  circle.style.borderRadius = '50%';
-  circle.style.background = 'rgba(171, 186, 209, 0.7)';
-  circle.style.transform = 'scale(0)';
-  circle.style.animation = 'ripple 600ms linear';
-  circle.style.pointerEvents = 'none';
-
-  button.appendChild(circle);
-
-  setTimeout(() => {
-    circle.remove();
-  }, 600);
-}
-
+/**
+ * The original small copper (or gray) button, kept with its exact classes so
+ * its ~30 call sites, many of which pass their own padding and colors, look
+ * as they did. It renders through Button for the shared ripple, focus and
+ * disabled handling. New code should use Button with a variant instead.
+ */
 export const IconButton: React.FC<IconButtonProps> = ({
   icon,
   onClick,
@@ -45,36 +28,30 @@ export const IconButton: React.FC<IconButtonProps> = ({
   title,
   iconClassName,
   isGrayTheme,
-}) => {
-  const handleClick = (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
-    if (!disabled) {
-      rippleEffect(event);
-      onClick();
-    }
-  };
-
-  return (
-    <button
-      className={classNames(
-        'relative overflow-hidden text-white font-normal py-1 pl-2 pr-3 rounded-md text-xs',
-        disabled
-          ? 'bg-(--er-surface-medium)'
-          : 'bg-(--er-button-primary) hover:bg-(--er-button-primary-hover)',
-        className,
-        {
-          'text-white bg-(--er-button-neutral-hover) hover:bg-(--er-surface-dark) dark:bg-(--er-button-neutral) dark:hover:bg-(--er-button-neutral-hover) dark:focus:ring-(--er-interactive-dark)':
-            isGrayTheme,
-        },
-      )}
-      onClick={handleClick}
-      disabled={disabled}
-    >
-      {icon && (
-        <FontAwesomeIcon icon={icon} className={classNames('mr-2 text-xs', iconClassName)} />
-      )}{' '}
-      {title}
-    </button>
-  );
-};
+}) => (
+  <Button
+    variant="none"
+    disabled={disabled}
+    onClick={() => onClick()}
+    icon={icon}
+    iconClassName={classNames('mr-2 text-xs', iconClassName)}
+    className={classNames(
+      'font-normal py-1 pl-2 pr-3 rounded-md text-xs',
+      // exactly one fill: classes that set the same property fight over CSS
+      // order, which is how the gray buttons used to come out copper
+      disabled
+        ? 'text-white bg-(--er-surface-medium)'
+        : isGrayTheme
+          ? 'text-white bg-(--er-button-neutral-hover) hover:bg-(--er-surface-dark) dark:bg-(--er-button-neutral) dark:hover:bg-(--er-button-neutral-hover) dark:focus:ring-(--er-interactive-dark)'
+          : // dark text on the primary color in the themes where white can't
+            // reach 4.5:1 (see --er-on-button-primary)
+            'text-(--er-on-button-primary) bg-(--er-button-primary) hover:bg-(--er-button-primary-hover)',
+      className,
+    )}
+  >
+    {' '}
+    {title}
+  </Button>
+);
 
 export default IconButton;

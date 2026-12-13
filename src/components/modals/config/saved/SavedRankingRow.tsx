@@ -13,6 +13,7 @@ import React from 'react';
 import { formatContestYear } from '../../../../data/Contests';
 import { storedRankingContest } from '../../../../utilities/api/rankingParams';
 import { UserRanking } from '../../../../utilities/api/types';
+import { Button } from '../../../Button';
 import { actionBtn, dangerActionBtn, inputClass } from '../cloud/styles';
 
 // A single saved-ranking list row: either the inline rename field or the
@@ -76,8 +77,8 @@ const SavedRankingRow: React.FC<{
               {r.name || <i className="text-(--er-text-subtle)">Untitled</i>}
             </span>
             {r.public && (
-              <span className="inline-flex items-center gap-1 text-[10px] uppercase tracking-wide font-semibold text-(--er-text-tertiary) bg-(--er-button-neutral)/40 px-1.5 py-0.5 rounded-sm shrink-0">
-                <FontAwesomeIcon icon={faGlobe} className="text-[9px]" />
+              <span className="inline-flex items-center gap-1 text-2xs uppercase tracking-wide font-semibold text-(--er-text-tertiary) bg-(--er-button-neutral)/40 px-1.5 py-0.5 rounded-sm shrink-0">
+                <FontAwesomeIcon icon={faGlobe} className="text-2xs" />
                 Public
               </span>
             )}
@@ -89,40 +90,42 @@ const SavedRankingRow: React.FC<{
         </div>
         {/* Labeled actions wrap onto as many lines as needed. */}
         <div className="flex flex-wrap items-center gap-1 -ml-1.5">
-          <button type="button" className={actionBtn} onClick={onLoad}>
+          <Button variant="none" ripple={false} className={actionBtn} onClick={onLoad}>
             <FontAwesomeIcon icon={faUpload} className="text-xs" />
             Load
-          </button>
-          <button
-            type="button"
+          </Button>
+          <Button
+            variant="none"
+            ripple={false}
             className={`${actionBtn} ${r.public ? 'text-(--er-text-primary)!' : ''}`}
             onClick={onTogglePublic}
           >
             <FontAwesomeIcon icon={r.public ? faLock : faGlobe} className="text-xs" />
             {r.public ? 'Make private' : 'Make public'}
-          </button>
+          </Button>
           {r.public && (
-            <button type="button" className={actionBtn} onClick={onCopyShareLink}>
+            <Button variant="none" ripple={false} className={actionBtn} onClick={onCopyShareLink}>
               <FontAwesomeIcon icon={faLink} className="text-xs" />
               Copy link
-            </button>
+            </Button>
           )}
-          <button
-            type="button"
+          <Button
+            variant="none"
+            ripple={false}
             className={`${actionBtn} ${r.group_ids && r.group_ids.length > 0 ? 'text-(--er-text-primary)!' : ''}`}
             onClick={onShare}
           >
             <FontAwesomeIcon icon={faShareNodes} className="text-xs" />
             {r.group_ids && r.group_ids.length > 0 ? `Shared · ${r.group_ids.length}` : 'Share'}
-          </button>
-          <button type="button" className={actionBtn} onClick={onRenameStart}>
+          </Button>
+          <Button variant="none" ripple={false} className={actionBtn} onClick={onRenameStart}>
             <FontAwesomeIcon icon={faPen} className="text-xs" />
             Rename
-          </button>
-          <button type="button" className={dangerActionBtn} onClick={onDelete}>
+          </Button>
+          <Button variant="none" ripple={false} className={dangerActionBtn} onClick={onDelete}>
             <FontAwesomeIcon icon={faTrash} className="text-xs" />
             Delete
-          </button>
+          </Button>
         </div>
       </>
     )}

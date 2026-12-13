@@ -19,7 +19,7 @@ export const quizIncorrect =
 
 /** Small tracked label heading a section or stat. */
 export const quizLabel =
-  'text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-(--er-text-subtle)';
+  'text-2xs font-semibold uppercase tracking-[0.16em] text-(--er-text-subtle)';
 
 /** Recessed well that groups a list or panel of controls. */
 export const quizWell = 'rounded-xl bg-black/20 ring-1 ring-inset ring-white/6';
@@ -30,7 +30,7 @@ export const quizTile =
 
 /** The screen's main call to action. */
 export const quizPrimaryBtn = classNames(
-  'w-full py-3 rounded-xl font-semibold text-white flex items-center justify-center gap-2',
+  'w-full py-3 rounded-xl font-semibold text-(--er-on-button-primary) flex items-center justify-center gap-2',
   'bg-(--er-interactive-primary) bg-linear-to-b from-white/12 to-black/6',
   'ring-1 ring-inset ring-white/15 shadow-lg shadow-black/30',
   'hover:brightness-110 active:scale-[0.99] transition-[filter,transform] duration-150 motion-reduce:transform-none',

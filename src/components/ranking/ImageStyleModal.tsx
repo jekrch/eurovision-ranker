@@ -109,7 +109,7 @@ const ImageStyleModal: React.FC<ImageStyleModalProps> = ({ isOpen, onClose }) =>
       type="button"
       onClick={() => setStyle(value)}
       className={classNames(
-        'flex-1 text-center rounded-xl border px-4 py-3 font-semibold transition-all duration-150',
+        'flex-1 text-center rounded-xl border px-4 py-3 font-semibold transition duration-150',
         style === value
           ? 'border-(--er-interactive-primary) bg-(--er-surface-tertiary) text-white ring-2 ring-(--er-interactive-primary)/40'
           : 'border-(--er-border-subtle) bg-(--er-surface-dark) text-(--er-text-secondary) hover:border-(--er-border-tertiary)',
@@ -178,7 +178,7 @@ const ImageStyleModal: React.FC<ImageStyleModalProps> = ({ isOpen, onClose }) =>
           <button
             onClick={handleDownload}
             disabled={isDownloading || rankedItems.length === 0}
-            className="px-4 py-2 rounded-lg text-sm font-semibold text-white bg-(--er-interactive-primary) hover:opacity-90 transition-opacity flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-4 py-2 rounded-lg text-sm font-semibold text-(--er-on-button-primary) bg-(--er-interactive-primary) hover:opacity-90 transition-opacity flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <FontAwesomeIcon icon={isDownloading ? faSpinner : faDownload} spin={isDownloading} />
             Download

@@ -545,7 +545,7 @@
     width: 3px;
     height: 3px;
     background: transparent;
-    animation: animStar 200s linear infinte;
+    animation: animStar 200s linear infinite;
     box-shadow: 387px 1878px #fff, 760px 1564px #fff, 1487px 999px #fff,
     948px 1828px #fff, 1977px 1001px #fff, 1284px 1963px #fff, 656px 284px #fff,
     1268px 1635px #fff, 1820px 598px #fff, 642px 1900px #fff, 296px 57px #fff,
@@ -616,4 +616,14 @@
     to {
         transform: translateY(-2000px);
     }
+}
+/* the drifting gradient and starfield are the Auroral theme's character, but
+   they stop on their first frame when reduced motion is asked for */
+@media (prefers-reduced-motion: reduce) {
+  .auroral-background,
+  #stars,
+  #stars2,
+  #stars3 {
+    animation: none;
+  }
 }

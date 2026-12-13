@@ -21,6 +21,8 @@ import {
   QuizQuestionType,
 } from '../../../data/quiz/quizTypes';
 import { QUIZ_YEARS } from '../../../utilities/quiz/quizGenerator';
+import { Button } from '../../Button';
+import { SegmentedControl } from '../../SegmentedControl';
 
 interface QuizSetupProps {
   onStart: (config: QuizConfig) => void;
@@ -32,28 +34,29 @@ const Segmented = <T extends string>({
   options,
   value,
   onChange,
+  label,
 }: {
-  options: { value: T; label: string }[];
+  options: { value: T; label: React.ReactNode }[];
   value: T;
   onChange: (v: T) => void;
+  label: string;
 }) => (
-  <div className={classNames(quizWell, 'flex w-full gap-0.5 p-0.5 rounded-lg!')}>
-    {options.map((o) => (
-      <button
-        key={o.value}
-        type="button"
-        onClick={() => onChange(o.value)}
-        className={classNames(
-          'flex-1 py-1.5 rounded-md text-xs font-semibold transition-colors duration-150',
-          value === o.value
-            ? 'bg-(--er-interactive-primary) bg-linear-to-b from-white/12 to-transparent text-white shadow-xs shadow-black/30 ring-1 ring-inset ring-white/15'
-            : 'text-(--er-text-subtle) hover:bg-white/6 hover:text-(--er-text-secondary)',
-        )}
-      >
-        {o.label}
-      </button>
-    ))}
-  </div>
+  <SegmentedControl
+    ariaLabel={label}
+    value={value}
+    onChange={onChange}
+    options={options}
+    className={classNames(quizWell, 'flex w-full gap-0.5 p-0.5 rounded-lg!')}
+    thumbClassName="rounded-md bg-(--er-interactive-primary) bg-linear-to-b from-white/12 to-transparent shadow-xs shadow-black/30 ring-1 ring-inset ring-white/15"
+    optionClassName={(selected) =>
+      classNames(
+        'flex-1 py-1.5 px-1 rounded-md text-xs font-semibold whitespace-nowrap',
+        selected
+          ? 'text-(--er-on-button-primary)'
+          : 'text-(--er-text-subtle) hover:bg-white/6 hover:text-(--er-text-secondary)',
+      )
+    }
+  />
 );
 
 const QuizSetup: React.FC<QuizSetupProps> = ({ onStart }) => {
@@ -122,7 +125,7 @@ const QuizSetup: React.FC<QuizSetupProps> = ({ onStart }) => {
                 onClick={p.fn}
                 className={classNames(
                   quizChip,
-                  'text-[0.7rem] px-2.5 py-0.5 hover:bg-white/10 hover:text-(--er-text-secondary) transition-colors duration-150',
+                  'text-2xs px-2.5 py-0.5 hover:bg-white/10 hover:text-(--er-text-secondary) transition-colors duration-150',
                 )}
               >
                 {p.label}
@@ -142,7 +145,7 @@ const QuizSetup: React.FC<QuizSetupProps> = ({ onStart }) => {
                   className={classNames(
                     'text-xs px-2 py-1 rounded-md font-medium tabular-nums text-center ring-1 ring-inset transition-colors duration-100',
                     active
-                      ? 'bg-(--er-interactive-primary) bg-linear-to-b from-white/12 to-transparent text-white ring-white/15 shadow-xs shadow-black/30'
+                      ? 'bg-(--er-interactive-primary) bg-linear-to-b from-white/12 to-transparent text-(--er-on-button-primary) ring-white/15 shadow-xs shadow-black/30'
                       : 'bg-white/4 ring-white/6 text-(--er-text-subtle) hover:bg-white/8 hover:text-(--er-text-secondary)',
                   )}
                 >
@@ -153,7 +156,7 @@ const QuizSetup: React.FC<QuizSetupProps> = ({ onStart }) => {
           </div>
         </div>
         {sortedSelected.length === 0 && (
-          <p className="text-(--er-accent-error) text-[0.7rem] mt-1.5 shrink-0">
+          <p className="text-(--er-accent-error) text-2xs mt-1.5 shrink-0">
             Select at least one year
           </p>
         )}
@@ -164,6 +167,7 @@ const QuizSetup: React.FC<QuizSetupProps> = ({ onStart }) => {
         <div>
           <label className={classNames(quizLabel, 'block mb-2')}>Difficulty</label>
           <Segmented
+            label="Difficulty"
             value={difficulty}
             onChange={setDifficulty}
             options={(Object.keys(DIFFICULTY_META) as QuizDifficulty[]).map((d) => ({
@@ -175,11 +179,21 @@ const QuizSetup: React.FC<QuizSetupProps> = ({ onStart }) => {
         <div>
           <label className={classNames(quizLabel, 'block mb-2')}>Length</label>
           <Segmented
+            label="Length"
             value={length}
             onChange={setLength}
             options={(Object.keys(LENGTH_META) as QuizLength[]).map((l) => ({
               value: l,
-              label: `${LENGTH_META[l].label} (${LENGTH_META[l].count})`,
+              // the question count is quieter than the name, so three of them
+              // fit a half-width track without crowding
+              label: (
+                <>
+                  {LENGTH_META[l].label}{' '}
+                  <span className="font-medium opacity-70 tabular-nums">
+                    {LENGTH_META[l].count}
+                  </span>
+                </>
+              ),
             }))}
           />
         </div>
@@ -205,7 +219,7 @@ const QuizSetup: React.FC<QuizSetupProps> = ({ onStart }) => {
                   <div className="flex items-center gap-2">
                     <span
                       className={classNames(
-                        'w-4 h-4 rounded-sm flex items-center justify-center shrink-0 text-[0.55rem] text-white ring-1 ring-inset transition-colors duration-100',
+                        'w-4 h-4 rounded-sm flex items-center justify-center shrink-0 text-3xs text-(--er-on-button-primary) ring-1 ring-inset transition-colors duration-100',
                         active
                           ? 'bg-(--er-interactive-primary) ring-white/15'
                           : 'bg-black/30 ring-white/10',
@@ -222,23 +236,21 @@ const QuizSetup: React.FC<QuizSetupProps> = ({ onStart }) => {
                       {meta.label}
                     </span>
                   </div>
-                  <p className="text-(--er-text-subtle) text-[0.7rem] mt-0.5 ml-6">
-                    {meta.description}
-                  </p>
+                  <p className="text-(--er-text-subtle) text-2xs mt-0.5 ml-6">{meta.description}</p>
                 </button>
               );
             })}
           </div>
         </div>
         {types.length === 0 && (
-          <p className="text-(--er-accent-error) text-[0.7rem] mt-1.5 shrink-0">
+          <p className="text-(--er-accent-error) text-2xs mt-1.5 shrink-0">
             Select at least one question type
           </p>
         )}
       </div>
 
-      <button
-        type="button"
+      <Button
+        variant="none"
         onClick={handleStart}
         disabled={!canStart}
         className={classNames(
@@ -250,7 +262,7 @@ const QuizSetup: React.FC<QuizSetupProps> = ({ onStart }) => {
       >
         <FontAwesomeIcon icon={faPlay} />
         Start Quiz
-      </button>
+      </Button>
     </div>
   );
 };

@@ -65,7 +65,7 @@ describe('turning on searching across every contest', () => {
   it('switches the table to every contest', async () => {
     const store = table({ globalSearch: false });
 
-    await act(async () => toggle('adv'));
+    await act(async () => toggle('All years'));
 
     expect(store.getState().root.globalSearch).toBe(true);
   });
@@ -74,7 +74,7 @@ describe('turning on searching across every contest', () => {
     const ranked = [countryContestant('a', '2023')];
     const store = table({ ranked, globalSearch: false });
 
-    await act(async () => toggle('adv'));
+    await act(async () => toggle('All years'));
 
     expect(store.getState().root.categoryRankings[0]).toHaveLength(1);
   });
@@ -85,7 +85,7 @@ describe('turning it off with a ranking from one contest', () => {
     const ranked = [countryContestant('a', '2018'), countryContestant('b', '2018')];
     const store = table({ ranked });
 
-    await act(async () => toggle('adv'));
+    await act(async () => toggle('All years'));
 
     expect(store.getState().root.globalSearch).toBe(false);
     expect(store.getState().root.year).toBe('2018');
@@ -96,7 +96,7 @@ describe('turning it off with a ranking from one contest', () => {
     const ranked = [countryContestant('a', '2018')];
     table({ ranked });
 
-    await act(async () => toggle('adv'));
+    await act(async () => toggle('All years'));
 
     await waitFor(() =>
       expect(repository.fetchCountryContestantsByYear).toHaveBeenCalledWith('2018', '', 'esc'),
@@ -110,7 +110,7 @@ describe('turning it off with a ranking spanning several contests', () => {
   it('warns that the ranking cannot be kept', async () => {
     table({ ranked: spread() });
 
-    await act(async () => toggle('adv'));
+    await act(async () => toggle('All years'));
 
     expect(screen.getByText(/Your current selections will be cleared/)).toBeTruthy();
   });
@@ -118,14 +118,14 @@ describe('turning it off with a ranking spanning several contests', () => {
   it('stays on every contest until the warning is answered', async () => {
     const store = table({ ranked: spread() });
 
-    await act(async () => toggle('adv'));
+    await act(async () => toggle('All years'));
 
     expect(store.getState().root.globalSearch).toBe(true);
   });
 
   it('clears the ranking once the warning is accepted', async () => {
     const store = table({ ranked: spread() });
-    await act(async () => toggle('adv'));
+    await act(async () => toggle('All years'));
 
     await act(async () => fireEvent.click(screen.getByText('Confirm')));
 
@@ -135,7 +135,7 @@ describe('turning it off with a ranking spanning several contests', () => {
 
   it('keeps the ranking when the warning is dismissed', async () => {
     const store = table({ ranked: spread() });
-    await act(async () => toggle('adv'));
+    await act(async () => toggle('All years'));
 
     await act(async () => fireEvent.click(screen.getByText('Cancel')));
 
@@ -148,7 +148,7 @@ describe('turning it off with nothing ranked', () => {
   it('returns the table to a single contest without asking', async () => {
     const store = table({ ranked: [] });
 
-    await act(async () => toggle('adv'));
+    await act(async () => toggle('All years'));
 
     expect(store.getState().root.globalSearch).toBe(false);
     expect(screen.queryByText(/Are you sure/)).toBeNull();
@@ -157,7 +157,7 @@ describe('turning it off with nothing ranked', () => {
   it('starts the contest list over', async () => {
     table({ ranked: [] });
 
-    await act(async () => toggle('adv'));
+    await act(async () => toggle('All years'));
 
     await waitFor(() =>
       expect(repository.fetchCountryContestantsByYear).toHaveBeenCalledWith('2023', '', 'esc'),

@@ -1,5 +1,7 @@
+import { faChartLine, faListOl, faPlus } from '@fortawesome/free-solid-svg-icons';
 import React, { useState } from 'react';
 
+import SettingsSection, { settingsIntro } from './SettingsSection';
 import { escCountries } from '../../../data/Countries';
 import { Country } from '../../../data/Country';
 import { CountryContestant } from '../../../data/CountryContestant';
@@ -22,9 +24,9 @@ import {
   getVoteTypeOptionsByYear,
 } from '../../../utilities/VoteUtil';
 import BetaBadge from '../../BetaBadge';
+import { Button } from '../../Button';
 import Checkbox from '../../Checkbox';
 import Dropdown from '../../Dropdown';
-import IconButton from '../../IconButton';
 import TooltipHelp from '../../TooltipHelp';
 
 const AnalyzeTab: React.FC = () => {
@@ -221,59 +223,67 @@ const AnalyzeTab: React.FC = () => {
   };
 
   const renderComparisonList = (comparisons: RankingComparison[], title: string) => (
-    <div className="mt-4">
-      <p className="text-sm mb-2">
-        {title} {voteType} rankings:
-      </p>
-      <div className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
+    <SettingsSection
+      icon={faListOl}
+      title={`${title} ${voteType} rankings`}
+      bodyClassName="px-4 py-1"
+      className="view-enter-animation"
+    >
+      <ul className="divide-y divide-white/5">
         {comparisons.flatMap((comparison) =>
           getCountryNamesFromComparisons([comparison], codeCountryNameMap).map((country, index) => (
-            <React.Fragment key={`${comparison.list2Code}-${index}`}>
-              <div className="whitespace-nowrap flex items-center">
-                <a
-                  href={getRankingUrl(comparison, country)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className=" text-(--er-interactive-primary) hover:underline"
-                  title={getRankingTitle(voteType, country)}
-                >
-                  <span className="mt-auto">
-                    {country} ({formatPercentSimilarity(comparison.percentSimilarity)}%)
-                  </span>
-                </a>
-              </div>
-              <div>
-                <IconButton
-                  className="pl-[0.7em] py-[0.5em] pr-[1em]"
-                  onClick={() =>
-                    addRankingAsCategory(comparison.list2Code, getRankingTitle(voteType, country))
-                  }
-                  icon={undefined}
-                  title="Add as Category"
-                />
-              </div>
-            </React.Fragment>
+            <li
+              key={`${comparison.list2Code}-${index}`}
+              className="flex items-center justify-between gap-3 py-2"
+            >
+              <a
+                href={getRankingUrl(comparison, country)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-w-0 truncate text-(--er-interactive-primary) hover:underline"
+                title={getRankingTitle(voteType, country)}
+              >
+                {country}{' '}
+                <span className="tabular-nums text-(--er-text-subtle)">
+                  {formatPercentSimilarity(comparison.percentSimilarity)}%
+                </span>
+              </a>
+              <Button
+                variant="neutral"
+                size="sm"
+                icon={faPlus}
+                className="shrink-0"
+                onClick={() =>
+                  addRankingAsCategory(comparison.list2Code, getRankingTitle(voteType, country))
+                }
+              >
+                Add as category
+              </Button>
+            </li>
           )),
         )}
-      </div>
-    </div>
+      </ul>
+    </SettingsSection>
   );
 
   return (
-    <div className="mb-0">
-      <div className="relative mb-[1em] mt-2 flex items-center">
-        <div className="flex justify-center items-center mr-3 ml-3">
-          <BetaBadge className="shrink-0" />
-        </div>
-        <p className="text-sm mr-1">
-          Compare your current ranking with the Jury or Tele vote from each participating country
+    <div className="text-sm space-y-4">
+      <div className="flex items-start gap-2.5">
+        <BetaBadge className="shrink-0" />
+        <p className={settingsIntro}>
+          Compare your current ranking with the jury or televote from each participating country.
         </p>
       </div>
-      <div className="mt-5 mb-[1.5em]">
-        <div>
+
+      <SettingsSection
+        icon={faChartLine}
+        title="Compare with the votes"
+        help="Find the countries whose jury or televote ranking was closest to, or furthest from, your ranking"
+      >
+        <div className="flex flex-wrap items-center gap-2.5">
           <Dropdown
             key="vote-type-selector"
-            className="z-50 ml-3 mx-auto mb-2"
+            className="z-50"
             menuClassName="w-auto"
             value={voteType}
             onChange={(v) => {
@@ -284,32 +294,31 @@ const AnalyzeTab: React.FC = () => {
             options={getVoteTypeOptionsByYear(year)}
             showSearch={false}
           />
+          <Button
+            variant="primary"
+            size="sm"
+            onClick={async () => await findMostSimilarVoteByCountry()}
+          >
+            Most similar
+          </Button>
+          <Button
+            variant="neutral"
+            size="sm"
+            onClick={async () => await findMostDissimilarVoteByCountry()}
+          >
+            Most dissimilar
+          </Button>
         </div>
-        <div className="mb-1">
-          <TooltipHelp
-            content="When viewing a category ranking, also display the contestant's rank in each other category"
-            className="ml-2 pb-1"
-          />
+        <div className="mt-2 flex items-center -ml-3 -mb-1.5">
           <Checkbox
             id="total-checkbox"
             checked={showComparison}
             onChange={(c) => onShowComparisonChange(c)}
-            label="Show Category Comparisons"
+            label="Show category comparisons"
           />
+          <TooltipHelp content="When viewing a category ranking, also display the contestant's rank in each other category" />
         </div>
-        <IconButton
-          className="ml-3 pl-[0.7em] py-[0.5em] pr-[1em]"
-          onClick={async () => await findMostSimilarVoteByCountry()}
-          icon={undefined}
-          title="Most similar"
-        />
-        <IconButton
-          className="ml-3 font-normal pl-[0.7em] rounded-md text-xs py-[0.5em] pr-[1em]"
-          onClick={async () => await findMostDissimilarVoteByCountry()}
-          icon={undefined}
-          title="Most dissimilar"
-        />
-      </div>
+      </SettingsSection>
 
       {mostSimilarComparisons.length > 0 &&
         renderComparisonList(mostSimilarComparisons, 'Most similar')}

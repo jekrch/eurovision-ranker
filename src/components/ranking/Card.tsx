@@ -48,6 +48,9 @@ export const Card: FC<CardProps> = (props) => {
         className={classNames(
           props.className,
           'card-drag min-h-[2.5em] py-[0.4em] flex flex-row items-stretch whitespace-normal text-sm overflow-hidden shadow-sm rounded-sm border border-0.5 border-(--er-border-default)',
+          // the outline brightens under the pointer, as the ranked cards' does
+          // (card-drag already transitions border-color)
+          'hover:border-(--er-border-secondary)',
           isLifted ? 'card-drag-active cursor-grabbing' : 'cursor-grab active:cursor-grabbing',
           showGlow ? 'first-card-glow' : '',
           props.rank ? 'border-solid border-gray' : 'border-dashed',
@@ -55,7 +58,8 @@ export const Card: FC<CardProps> = (props) => {
         )}
       >
         {props.rank ? (
-          <div className="relative shrink-0 ml-2 mr-2 tracking-tighter items-center justify-center flex text-md rounded-sm text-(--er-text-tertiary)">
+          // fixed width and tabular figures, so "10." sits under "9."
+          <div className="relative shrink-0 min-w-[1.75em] ml-1 mr-2 tracking-tighter tabular-nums items-center justify-end flex text-md rounded-sm text-(--er-text-tertiary)">
             {props.rank}.
             {isNowPlaying && (
               <span
@@ -89,7 +93,7 @@ export const Card: FC<CardProps> = (props) => {
         {props.isDeleteMode && (
           <button
             className={classNames(
-              'rounded-xs ml-2 mt-[-2px] mb-[-2px] mr-[3px] text-white font-normal py-1 px-2 text-xs',
+              'pop-in-animation rounded-xs ml-2 mt-[-2px] mb-[-2px] mr-[3px] text-white font-normal py-1 px-2 text-xs',
               'bg-red-800 opacity-70 hover:bg-red-600 active:bg-red-700',
             )}
             onClick={() => {

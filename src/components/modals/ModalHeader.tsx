@@ -49,7 +49,7 @@ const ModalHeader: React.FC<ModalHeaderProps> = ({
       {icon &&
         (iconVariant === 'chip' ? (
           <div className={classNames(iconChip, 'text-(--er-text-subtle)')}>
-            <FontAwesomeIcon icon={icon} className="text-[0.7rem]" />
+            <FontAwesomeIcon icon={icon} className="text-2xs" />
           </div>
         ) : (
           <div className="w-10 h-10 rounded-xl bg-linear-to-br from-(--er-button-primary) to-(--er-button-primary-hover) flex items-center justify-center text-white shadow-xs shadow-black/20 shrink-0">

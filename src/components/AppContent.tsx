@@ -149,9 +149,9 @@ const AppContent: React.FC<AppContentProps> = ({
                           className="text-(--er-text-secondary) align-middle mb-1 mr-1 -ml-1"
                         />
                         <Switch
-                          label="adv"
+                          label="All years"
                           className="items-center align-middle font-normal"
-                          labelClassName="text-sm text-(--er-text-tertiary)"
+                          labelClassName="text-sm tracking-normal text-(--er-text-tertiary)"
                           checked={globalSearch}
                           setChecked={updateGlobalSearch}
                         />

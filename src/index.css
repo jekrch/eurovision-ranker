@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './tokens.css';
 
 /*
   The default border color has changed to `currentcolor` in Tailwind CSS v4,
@@ -22,6 +23,20 @@
   [role='button']:not(:disabled) {
     cursor: pointer;
   }
+
+  /* One keyboard focus ring for every control, in the theme's focus color.
+     :where() keeps it at zero specificity, so any component that draws its
+     own focus state (a ring utility, data-focus styles) still wins. */
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='switch'], [tabindex]) {
+    /* the ring's color at rest too: transition-colors includes outline-color,
+       so without it the ring would fade in from black on every focus */
+    outline-color: var(--er-focus-ring);
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='switch'], [tabindex]):focus-visible {
+    outline: 2px solid var(--er-focus-ring);
+    outline-offset: 2px;
+  }
 }
 
 html {
@@ -39,15 +54,17 @@ body {
   background-color: var(--er-surface-secondary);
 }
 
-.container {
-  width: 100vw;
-  max-width: 100%;
+/* The nav's wordmark. On phones it scales with the viewport so the header row
+   keeps room to breathe; from about 450px up it stays at its full size. The
+   heart beside it is sized in em, so it scales with it. */
+.nav-brand {
+  font-size: clamp(0.9375rem, 4.4vw, 1.225rem);
 }
 
 .product-name {
-  font-size: 1.225rem; 
-  font-weight: bolder; 
-  letter-spacing: -0.045em; 
+  font-size: 1em;
+  font-weight: bolder;
+  letter-spacing: -0.045em;
 }
 
 .site-content {
@@ -65,7 +82,18 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Text stays selectable (song titles, artists, share links), except on the
+   surfaces a press or long-press drags: the country cards and their rows, and
+   the bars of buttons, where a held tap would otherwise start a selection. */
+.no-select,
+nav,
+button,
+[role='button'] {
+  -webkit-user-select: none;
   user-select: none;
+  -webkit-touch-callout: none;
 }
 
 code {
@@ -96,9 +124,74 @@ code {
   background: rgba(0, 0, 0, 0);
 }
 
-/* keep the heat map tooltip arrow in sync with its themed surface */
-#country-tooltip .react-tooltip-arrow {
-  background-color: var(--er-tooltip-bg);
+/* === TOOLTIPS ===
+   shared look for react-tooltip: the same raised surface, border and drop
+   shadow as the dropdown menus. doubled class to outrank the library's
+   injected variant styles without `!important`. the arrow inherits the
+   background, and the `border` prop on <Tooltip> draws its edge. */
+.react-tooltip.er-tooltip {
+  /* above the body-level dropdown menus (z-1000) */
+  z-index: 1100;
+  max-width: min(17rem, calc(100vw - 1.5rem));
+  border-radius: 0.625rem;
+  background: var(--er-tooltip-bg);
+  color: var(--er-text-secondary);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: normal;
+  text-align: left;
+  text-transform: none;
+  white-space: normal;
+  box-shadow:
+    0 14px 36px -10px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(0, 0, 0, 0.05);
+  transition:
+    opacity 160ms var(--er-view-ease, ease-out),
+    translate 220ms var(--er-view-ease, ease-out),
+    scale 220ms var(--er-view-ease, ease-out);
+}
+
+.react-tooltip.er-tooltip .react-tooltip-content-wrapper {
+  padding: 0.5rem 0.75rem;
+}
+
+/* hidden and closing share one resting state, so the tooltip eases out of
+   (and back toward) the side its icon is on */
+.react-tooltip.er-tooltip.react-tooltip__closing {
+  scale: 0.96;
+  transition-duration: 120ms;
+}
+.react-tooltip.er-tooltip[class*='react-tooltip__place-bottom'].react-tooltip__closing {
+  translate: 0 -4px;
+}
+.react-tooltip.er-tooltip[class*='react-tooltip__place-top'].react-tooltip__closing {
+  translate: 0 4px;
+}
+.react-tooltip.er-tooltip[class*='react-tooltip__place-left'].react-tooltip__closing {
+  translate: 4px 0;
+}
+.react-tooltip.er-tooltip[class*='react-tooltip__place-right'].react-tooltip__closing {
+  translate: -4px 0;
+}
+
+/* the heat map's hover label: same surface, tighter and a touch brighter */
+.react-tooltip.er-tooltip--compact {
+  border-radius: 0.5rem;
+  color: var(--er-text-primary);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.react-tooltip.er-tooltip--compact .react-tooltip-content-wrapper {
+  padding: 0.375rem 0.625rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .react-tooltip.er-tooltip,
+  .react-tooltip.er-tooltip.react-tooltip__closing {
+    translate: none;
+    scale: none;
+  }
 }
 
 /* MAP (react-simple-maps)
@@ -498,7 +591,10 @@ code {
   color: var(--er-icon-muted);
 }
 
-.houseUser:hover {
+/* the icons sit inside round nav buttons (see NavBar), so hovering anywhere on
+   the button plays the fade and the cog's turn, not just the glyph itself */
+.houseUser:hover,
+.nav-icon-button:hover .houseUser {
   opacity: 0.5 !important;
   cursor: pointer;
 }
@@ -509,7 +605,8 @@ code {
   color: var(--er-icon-muted);
 }
 
-.configCog:hover {
+.configCog:hover,
+.nav-icon-button:hover .configCog {
   opacity: 0.5 !important;
   cursor: pointer;
   -webkit-animation: cog-spin 900ms none normal;
@@ -676,8 +773,10 @@ code {
   will-change: transform;
 }
 
-.max-w-50vw-6em {
-  width: clamp(6em, 45vw, 10.5em);
+/* The ranked column's width in the select view, before the lg minimum takes
+   over: half the screen, within limits (see RankedCountriesList). */
+.select-ranked-column-width {
+  width: calc(clamp(6em, 45vw, 10.5em) + 0.5em);
 }
 
 /* The welcome card. `.overlay`/`.slide-left` belong to it alone — App's
@@ -1014,5 +1113,32 @@ select:-webkit-autofill {
 
   .react-joyride__tooltip button {
     transition: none;
+  }
+}
+
+/* AMBIENT MOTION UNDER REDUCED MOTION
+   The ambient loops are part of the look, so they stay for everyone else. With
+   reduced motion asked for, each one stops on its resting frame (no scale, no
+   tilt, no drift), which is also how it looks between beats, so nothing reads
+   as broken or half-drawn. The background breathe, #1 glow, eq-bars and the
+   view transitions have their own rules next to their definitions. */
+@media (prefers-reduced-motion: reduce) {
+  .subtle-pulse,
+  .pulse-on-load,
+  .pulse-on-load:hover,
+  .configCog:hover,
+  .nav-icon-button:hover .configCog,
+  .tada-animation,
+  .tada-animation-6s,
+  .bounce-right,
+  .overlay-bg,
+  .er-ripple {
+    animation: none !important;
+  }
+
+  /* the ripple is a one-shot circle appended to the button; without its
+     animation it would sit there at scale 0, so hide it outright */
+  .er-ripple {
+    display: none;
   }
 }

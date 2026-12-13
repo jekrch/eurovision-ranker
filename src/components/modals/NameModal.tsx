@@ -43,7 +43,7 @@ const NameModal: React.FC<NameModalProps> = (props: NameModalProps) => {
   };
 
   return (
-    <Modal isOpen={props.isOpen} onClose={props.onClose} closeBtnClassName="hidden">
+    <Modal isOpen={props.isOpen} onClose={props.onClose} hideCloseButton>
       <div className="mb-3">
         <input
           id="name"

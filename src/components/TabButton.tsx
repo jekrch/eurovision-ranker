@@ -1,5 +1,6 @@
 import { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import classNames from 'classnames';
 import React from 'react';
 
 type TabButtonProps = {
@@ -7,8 +8,12 @@ type TabButtonProps = {
   onClick: () => void;
   icon: IconDefinition;
   label: string;
-  /** Render the label next to the icon instead of only as its accessible name. */
-  showLabel?: boolean;
+  /**
+   * Render the label next to the icon instead of only as its accessible name.
+   * 'wide' shows it from the sm breakpoint up and keeps the tab icon-only on
+   * phones, where a row of labelled tabs won't fit.
+   */
+  showLabel?: boolean | 'wide';
 };
 
 /**
@@ -32,7 +37,17 @@ const TabButton: React.FC<TabButtonProps> = ({ isActive, onClick, icon, label, s
       >
         <span data-tab-indicator-target className="inline-flex items-center gap-2">
           <FontAwesomeIcon className="text-md" icon={icon} fixedWidth />
-          {showLabel && <span className="text-sm">{label}</span>}
+          {showLabel && (
+            // eases in as the tab is picked; the underline grows to take it in
+            <span
+              className={classNames(
+                'text-sm tab-label-enter-animation',
+                showLabel === 'wide' && 'hidden sm:inline',
+              )}
+            >
+              {label}
+            </span>
+          )}
         </span>
       </button>
     </li>

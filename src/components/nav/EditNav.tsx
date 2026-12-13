@@ -16,7 +16,7 @@ import { useRefillUnranked, useResetRanking } from '../../hooks/useResetRanking'
 import { selectActiveRankedItems } from '../../redux/rankingSelectors';
 import { addAllPaginatedContestants, setIsDeleteMode } from '../../redux/rootSlice';
 import { AppDispatch, AppState } from '../../redux/store';
-import IconButton from '../IconButton';
+import { Button } from '../Button';
 
 type EditNavProps = {
   setNameModalShow: React.Dispatch<SetStateAction<boolean>>;
@@ -106,60 +106,62 @@ const EditNav: React.FC<EditNavProps> = ({
     }
   }
 
+  const isDeleteActive = rankedItems.length > 0 && isDeleteMode;
+
+  // Copper for the one main action, plum for the rest, and Clear set apart at
+  // the far end. A disabled button keeps its color and fades, so it never
+  // reads as one of the plum ones.
   return (
-    <nav className="edit-nav-bg bg-gray-800x text-white px-3 pt-1 sticky bottom-0 z-50">
-      <div className="container lg:max-w-160 mx-auto flex justify-between items-center">
-        <ul className="flex space-x-2">
-          <li>
-            <div className="tour-step-3 flex items-center">
-              <IconButton
-                icon={faArrowRight}
-                disabled={bulkMove.isAddingAll || isClearing || !canAddAll()}
-                onClick={addAll}
-                iconClassName="mr-[0.3em]"
-                title="Add All"
-              />
-              <IconButton
-                icon={faTrashAlt}
-                disabled={
-                  bulkMove.isAddingAll ||
-                  isClearing ||
-                  (!rankedItems.length && !selectedContestants?.length)
-                }
-                className="ml-4"
-                iconClassName="mr-[0.3em]"
-                onClick={clear}
-                title="Clear"
-              />
+    <nav className="edit-nav-bg text-white px-3 pt-1 sticky bottom-0 z-50">
+      <div className="tour-step-3 w-full max-w-[41em] mx-auto flex items-center gap-2 sm:gap-3">
+        <Button
+          variant="primary"
+          size="sm"
+          icon={faArrowRight}
+          disabled={bulkMove.isAddingAll || isClearing || !canAddAll()}
+          onClick={addAll}
+        >
+          Add All
+        </Button>
 
-              {!globalSearch && (
-                <IconButton
-                  icon={isDeleteMode ? faCheckSquare : faSquare}
-                  disabled={!rankedItems.length}
-                  className={classNames(
-                    'ml-4',
-                    rankedItems.length && isDeleteMode
-                      ? 'bg-red-800 border-red-100 hover:bg-red-700'
-                      : null,
-                  )}
-                  iconClassName="mr-[0.3em]"
-                  onClick={() => {
-                    dispatch(setIsDeleteMode(!isDeleteMode));
-                  }}
-                  title="Delete"
-                />
-              )}
+        <Button variant="neutral" size="sm" icon={faPenAlt} onClick={() => setNameModalShow(true)}>
+          Name
+        </Button>
 
-              <IconButton
-                icon={faPenAlt}
-                className="ml-4"
-                iconClassName="mr-[0.3em]"
-                onClick={() => setNameModalShow(true)}
-                title="Name"
-              />
-            </div>
-          </li>
-        </ul>
+        {!globalSearch && (
+          <Button
+            variant={isDeleteActive ? 'none' : 'neutral'}
+            size="sm"
+            icon={isDeleteMode ? faCheckSquare : faSquare}
+            disabled={!rankedItems.length}
+            aria-pressed={isDeleteActive}
+            className={classNames(
+              'transition-colors duration-150',
+              isDeleteActive && 'text-white bg-red-800 hover:bg-red-700',
+            )}
+            onClick={() => {
+              dispatch(setIsDeleteMode(!isDeleteMode));
+            }}
+          >
+            Delete
+          </Button>
+        )}
+
+        <span className="flex-1" aria-hidden="true" />
+
+        <Button
+          variant="neutral"
+          size="sm"
+          icon={faTrashAlt}
+          disabled={
+            bulkMove.isAddingAll ||
+            isClearing ||
+            (!rankedItems.length && !selectedContestants?.length)
+          }
+          onClick={clear}
+        >
+          Clear
+        </Button>
       </div>
     </nav>
   );

@@ -21,7 +21,7 @@ const SignInPrompt: React.FC<{
     <button
       type="button"
       onClick={onSignIn}
-      className={`px-5 py-2 text-sm font-medium text-white bg-(--er-button-primary) hover:bg-(--er-button-primary-hover) rounded-md transition-colors shadow-sm${children ? ' mb-5' : ''}`}
+      className={`px-5 py-2 text-sm font-medium text-(--er-on-button-primary) bg-(--er-button-primary) hover:bg-(--er-button-primary-hover) rounded-md transition-colors shadow-sm${children ? ' mb-5' : ''}`}
     >
       Sign In
     </button>

@@ -21,6 +21,20 @@
  */
 
 :root {
+  /* MOTION STANDARD. Smooth, modern motion on every change of state is a core
+     part of this app's feel, not decoration to add later. Nothing the user
+     causes should snap: a highlight slides to the new choice (TabBar,
+     SegmentedControl), a panel or row eases in and out, a toggle's knob
+     travels, a control that appears pops in (.pop-in-animation), an image
+     fades in as it loads (useImageFadeIn), a theme change crossfades the page
+     (changeThemeSmoothly). When adding UI, give it its transition in the same
+     change.
+
+     Everything uses --er-view-ease. A sliding indicator takes
+     --er-tab-indicator-duration, a color or hover change 150ms, and nothing
+     that runs on interaction is longer than ~400ms. Animate transform and
+     opacity, not layout. Each animation has a prefers-reduced-motion rule
+     that leaves it on its resting frame. */
   /* decelerating curve: leaves quickly, lands softly */
   --er-view-ease: cubic-bezier(0.16, 1, 0.3, 1);
   --er-view-duration: 280ms;
@@ -431,5 +445,123 @@
 
   .tab-indicator-animation {
     transition: none;
+  }
+}
+
+/* THEME CHANGE
+   Picking a theme crossfades the whole page from the old palette to the new
+   one (see changeThemeSmoothly) instead of swapping every color in one frame.
+   A little longer than a view switch: it's the biggest change on screen. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 420ms;
+  animation-timing-function: var(--er-view-ease);
+}
+
+/* IMAGES
+   A flag or video still that arrives after its card is drawn fades in rather
+   than popping. The resting opacity is the image's own (a flag sits at 0.8);
+   the component holds it at 0 until it has loaded (see useImageFadeIn). */
+.img-fade-in {
+  transition: opacity 320ms var(--er-view-ease);
+}
+
+/* a small control appearing in place (a clear button, a delete mark) */
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.pop-in-animation {
+  animation: popIn 180ms var(--er-view-ease) backwards;
+}
+
+/* a line of text appearing in place (no search results) */
+.fade-in-animation {
+  animation: viewEnter var(--er-view-duration) var(--er-view-ease) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+
+  .img-fade-in {
+    transition: none;
+  }
+
+  .pop-in-animation,
+  .fade-in-animation {
+    animation: none;
+  }
+}
+
+/* VOTES TABLE ROWS
+   Each row of the song modal's votes table carries a bar of its total against
+   the round's highest (a background sized inline). When the table appears, or
+   the round or sort changes, the rows cascade in and their bars grow from the
+   left on the same stagger. */
+@keyframes voteBarGrow {
+  from {
+    background-size: 0% 100%;
+  }
+}
+
+.vote-row-enter-animation {
+  animation:
+    viewItemEnter var(--er-view-item-duration) var(--er-view-ease) backwards,
+    voteBarGrow 520ms var(--er-view-ease) backwards;
+  animation-delay: calc(var(--er-stagger-index, 0) * var(--er-stagger-step));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vote-row-enter-animation {
+    animation: none;
+  }
+}
+
+/* the quiz score ticking up: a quick swell in the success color */
+@keyframes scoreBump {
+  0% {
+    transform: scale(1.4);
+    color: var(--er-accent-success);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.score-bump-animation {
+  animation: scoreBump 420ms var(--er-view-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .score-bump-animation {
+    animation: none;
+  }
+}
+
+/* a tab's name appearing beside its icon as the tab is picked */
+@keyframes tabLabelEnter {
+  from {
+    opacity: 0;
+    transform: translateX(-4px);
+  }
+}
+
+.tab-label-enter-animation {
+  animation: tabLabelEnter 240ms var(--er-view-ease) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab-label-enter-animation {
+    animation: none;
   }
 }

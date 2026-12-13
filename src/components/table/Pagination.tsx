@@ -10,6 +10,7 @@ import React from 'react';
 
 import Dropdown from '../Dropdown';
 import { ContestantRow } from './tableTypes';
+import { Button } from '../Button';
 
 interface PaginationProps {
   pageSize: number;
@@ -31,48 +32,56 @@ const Pagination: React.FC<PaginationProps> = ({
   const navButtonClass = classNames(
     'flex h-8 min-w-8 items-center justify-center rounded-md px-2 text-xs leading-none',
     'text-(--er-text-primary) bg-white/5 ring-1 ring-white/5',
-    'hover:bg-(--er-button-primary) hover:text-white transition-colors',
+    'hover:bg-(--er-button-primary) hover:text-(--er-on-button-primary) transition-colors',
     'disabled:opacity-30 disabled:pointer-events-none',
   );
 
   const renderPageButtons = () => {
     return (
       <>
-        <button
+        <Button
+          variant="none"
+          ripple={false}
           onClick={() => handlePageChange(1)}
           disabled={currentPage === 1}
           aria-label="First page"
           className={navButtonClass}
         >
           <FontAwesomeIcon icon={faAnglesLeft} />
-        </button>
-        <button
+        </Button>
+        <Button
+          variant="none"
+          ripple={false}
           onClick={() => handlePageChange(currentPage - 1)}
           disabled={currentPage === 1}
           aria-label="Previous page"
           className={navButtonClass}
         >
           <FontAwesomeIcon icon={faAngleLeft} />
-        </button>
+        </Button>
         <span className="px-1.5 text-sm font-medium text-(--er-text-secondary) tabular-nums whitespace-nowrap">
           {currentPage} / {totalPages}
         </span>
-        <button
+        <Button
+          variant="none"
+          ripple={false}
           onClick={() => handlePageChange(currentPage + 1)}
           disabled={currentPage === totalPages}
           aria-label="Next page"
           className={navButtonClass}
         >
           <FontAwesomeIcon icon={faAngleRight} />
-        </button>
-        <button
+        </Button>
+        <Button
+          variant="none"
+          ripple={false}
           onClick={() => handlePageChange(totalPages)}
           disabled={currentPage === totalPages}
           aria-label="Last page"
           className={navButtonClass}
         >
           <FontAwesomeIcon icon={faAnglesRight} />
-        </button>
+        </Button>
       </>
     );
 

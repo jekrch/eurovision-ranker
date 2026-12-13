@@ -97,7 +97,7 @@ const ContestantTable: React.FC = () => {
             />
             <div className="flex items-center gap-3 rounded-lg bg-(--er-surface-tertiary-70) ring-1 ring-white/5 px-3 py-[0.35em]">
               <Switch
-                label="adv"
+                label="All years"
                 labelClassName="text-sm text-(--er-text-tertiary)"
                 checked={globalSearch}
                 setChecked={switchAdvancedMode}

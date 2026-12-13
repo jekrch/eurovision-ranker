@@ -221,6 +221,25 @@
   --er-drag-shadow: rgba(0, 0, 0, 0.45);
   --er-drag-shadow-soft: rgba(0, 0, 0, 0.3);
   --er-drag-ring: color-mix(in srgb, var(--er-focus-ring) 55%, transparent);
+
+  /* the press ripple on buttons (see Button.tsx): the theme's lightest text
+     color, half transparent, so it reads on copper and plum alike */
+  --er-ripple: color-mix(in srgb, var(--er-text-primary) 50%, transparent);
+
+  /* Text on a filled primary button (button-primary or interactive-primary).
+     White in most themes; the themes whose primary is too light for white text
+     to reach 4.5:1 set it to their darkest surface instead. The tour's primary
+     button follows suit, keeping its own softer light text elsewhere. */
+  --er-on-button-primary: #ffffff;
+  --er-tour-button-text: var(--er-interactive-text-light);
+
+  /* Medal colors for the top three of a finished ranking (the sorter's result).
+     The same warm metals in every theme, muted to sit with the palettes, with
+     a dark number on each (5:1 or better). */
+  --er-rank-gold: #d6ad5a;
+  --er-rank-silver: #b9bcc8;
+  --er-rank-bronze: #b67d4f;
+  --er-on-rank-medal: #1b1410;
 }
 
 /* Midnight Theme - Modern dark purple/blue variant */
@@ -468,7 +487,11 @@
 }
 
 /* Sunset Theme - Warm orange/purple gradient variant with golden hour */
-[data-theme="s"] { 
+[data-theme="s"] {
+  /* dark text on primary buttons: 5.6:1 on the copper button, where white was 3.3:1 */
+  --er-on-button-primary: #1a1118;
+  --er-tour-button-text: #1a1118;
+ 
   /* === BACKGROUND COLORS d=== */
   --er-surface-primary: #1a1118;
   --er-surface-secondary: #241a20;
@@ -708,6 +731,10 @@
 
 /* Pastel Theme - Vintage whimsical aesthetic with soft warm tones */
 [data-theme="p"] {
+  /* dark text on primary buttons: 5.5:1 on the rose button, where white was 3.2:1 */
+  --er-on-button-primary: #1f1420;
+  --er-tour-button-text: #1f1420;
+
   /* === BACKGROUND COLORS === */
   --er-surface-primary: #1f1420;
   --er-surface-secondary: #2a1e28;
@@ -827,6 +854,10 @@
 
 /*  Rainbow */
 [data-theme="r"] {
+  /* dark text on primary buttons: 4.7:1 on the pink button, where white was 4.2:1 */
+  --er-on-button-primary: #120818;
+  --er-tour-button-text: #120818;
+
   /* === BACKGROUND COLORS === */
   --er-surface-primary: #1a0d1f;
   --er-surface-secondary: #251631;

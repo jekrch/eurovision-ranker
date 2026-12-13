@@ -31,11 +31,10 @@ import Dropdown from '../../Dropdown';
 import TooltipHelp from '../../TooltipHelp';
 
 // Shared styling tokens — kept in sync with the modern GroupsTab look.
-const sectionLabel =
-  'text-[11px] font-semibold uppercase tracking-[0.08em] text-(--er-text-subtle)';
+const sectionLabel = 'text-2xs font-semibold uppercase tracking-[0.08em] text-(--er-text-subtle)';
 const fieldLabel = 'text-xs text-(--er-text-subtle)';
 const primaryBtn =
-  'inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium rounded-md text-white bg-(--er-button-primary) hover:bg-(--er-button-primary-hover) disabled:bg-(--er-button-neutral)/40 disabled:text-(--er-text-subtle) disabled:cursor-not-allowed transition-colors';
+  'inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium rounded-md text-(--er-on-button-primary) bg-(--er-button-primary) hover:bg-(--er-button-primary-hover) disabled:bg-(--er-button-neutral)/40 disabled:text-(--er-text-subtle) disabled:cursor-not-allowed transition-colors';
 const sectionCard = 'rounded-lg bg-(--er-button-neutral)/15 ring-1 ring-white/5 overflow-hidden';
 const headerBar =
   'flex items-center gap-2 px-4 py-2.5 border-b border-white/5 bg-(--er-button-neutral)/15';

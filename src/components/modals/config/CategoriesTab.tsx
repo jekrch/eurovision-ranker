@@ -1,6 +1,10 @@
-import { faTrash } from '@fortawesome/free-solid-svg-icons';
+import { faLayerGroup, faPlus, faTrash, faXmark } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import classNames from 'classnames';
 import React, { useState } from 'react';
 
+import { dangerBtn } from './cloud/styles';
+import SettingsSection, { settingsFieldLabel, settingsIntro } from './SettingsSection';
 import { useAppDispatch, useAppSelector } from '../../../hooks/stateHooks';
 import { setShowComparison } from '../../../redux/rootSlice';
 import { AppDispatch, AppState } from '../../../redux/store';
@@ -9,8 +13,8 @@ import {
   isValidCategoryName,
   saveCategories,
 } from '../../../utilities/CategoryUtil';
+import { Button } from '../../Button';
 import Checkbox from '../../Checkbox';
-import IconButton from '../../IconButton';
 import TooltipHelp from '../../TooltipHelp';
 
 const CategoriesTab: React.FC = () => {
@@ -54,78 +58,56 @@ const CategoriesTab: React.FC = () => {
     dispatch(setShowComparison(checked === true));
   };
 
+  const inputClass =
+    'min-w-0 rounded-md border border-white/5 bg-(--er-surface-primary) px-2.5 py-1.5 text-sm text-(--er-text-primary) placeholder-(--er-text-subtle) transition-colors focus:outline-hidden focus:ring-2 focus:ring-(--er-button-primary)/40 focus:border-(--er-button-primary)/40';
+
   return (
-    <div className="mb-0">
-      <p className="relative mb-[1em] mt-2 text-sm">
-        Create categories to build multiple rankings based on different criteria: e.g.{' '}
-        <i>Vocals, Dance, Lyrics</i> etc.
+    <div className="text-sm space-y-4">
+      <p className={settingsIntro}>
+        Create categories to build multiple rankings based on different criteria, e.g.{' '}
+        <i>Vocals, Dance, Lyrics</i>.
       </p>
-      <div className="mt-5 mb-[1.5em]">
-        <span className="font-bold ml-0 whitespace-nowrap">Categories</span>
-        <div className="mt-4">
+
+      <SettingsSection
+        icon={faLayerGroup}
+        title="Categories"
+        help="Each category has its own ranking. A category's weight sets how much it counts toward the total ranking"
+      >
+        <div className="flex items-center gap-2">
           <input
             type="text"
+            aria-label="New category name"
             placeholder="Enter category name"
             value={newCategoryName}
             onChange={(e) => setNewCategoryName(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === 'Enter') addCategory();
             }}
-            className="px-2.5 py-1.5 ml-1 mr-3 border text-(--er-text-primary) text-sm rounded-lg bg-(--er-border-subtle) border-(--er-border-medium) placeholder-(--er-text-subtle)"
+            className={classNames(inputClass, 'flex-1')}
           />
-          <IconButton
-            className="ml-1 pl-[0.7em] py-[0.5em] pr-[1em]"
-            onClick={addCategory}
-            icon={undefined}
-            title="Add"
-          />
-          {categories?.length > 0 && (
-            <IconButton
-              className="ml-3 mt-2 bg-rose-800 hover:bg-rose-700 text-white font-normal pl-[0.7em] py-[0.5em] pr-[1em]"
-              onClick={() => {
-                saveCategories([], dispatch, categories, activeCategory);
-              }}
-              disabled={!categories?.length}
-              icon={faTrash}
-              title="Clear"
-            />
-          )}
+          <Button variant="primary" size="sm" icon={faPlus} onClick={addCategory}>
+            Add
+          </Button>
         </div>
-        <div className="mt-1">
-          <TooltipHelp
-            content="When viewing a category ranking, also display the contestant's rank in each other category"
-            className="ml-2 pb-1"
-          />
-          <Checkbox
-            id="total-checkbox"
-            checked={showComparison}
-            onChange={(c) => onShowComparisonChange(c)}
-            label="Show Category Comparisons"
-          />
-        </div>
-        <table className="mt-4 w-full table-auto">
-          {categories?.length > 0 && (
-            <thead>
-              <tr className="text-sm">
-                <th className="text-left px-2">Name</th>
-                <th className="text-left px-2">Weight</th>
-                <th className="px-2"></th>
-              </tr>
-            </thead>
-          )}
-          <tbody>
-            {categories.map((category, index) => (
-              <tr key={index}>
-                <td className="px-2 py-2">
+
+        {categories?.length > 0 && (
+          <>
+            <div className="mt-4 mb-1 flex items-center gap-3 pr-10">
+              <span className={classNames(settingsFieldLabel, 'flex-1')}>Name</span>
+              <span className={classNames(settingsFieldLabel, 'w-32 shrink-0')}>Weight</span>
+            </div>
+            <ul className="divide-y divide-white/5">
+              {categories.map((category, index) => (
+                <li key={index} className="view-item-enter-animation flex items-center gap-3 py-2">
                   <input
                     type="text"
+                    aria-label={`Category ${index + 1} name`}
                     value={category.name}
                     onChange={(e) => updateCategoryName(index, e.target.value)}
-                    className="px-2.5 py-1.5 mr-3 text-(--er-text-primary) text-sm rounded-lg bg-(--er-border-subtle) border-(--er-border-medium) placeholder-(--er-text-subtle) w-full"
+                    className={classNames(inputClass, 'flex-1')}
                   />
-                </td>
-                <td className="px-2">
-                  <div className="flex items-center">
+                  <label className="w-32 shrink-0 flex items-center gap-2">
+                    <span className="sr-only">{`${category.name} weight`}</span>
                     <input
                       type="range"
                       min="0"
@@ -135,22 +117,49 @@ const CategoriesTab: React.FC = () => {
                       onChange={(e) => updateCategoryWeight(index, parseInt(e.target.value))}
                       className="w-full range accent-(--er-button-primary)"
                     />
-                    <span className="ml-2 w-3">{category.weight}</span>
-                  </div>
-                </td>
-                <td className="px-2">
+                    <span className="w-4 text-right tabular-nums text-(--er-text-secondary)">
+                      {category.weight}
+                    </span>
+                  </label>
                   <button
+                    type="button"
+                    aria-label={`Delete ${category.name}`}
+                    title="Delete category"
                     onClick={() => deleteCategory(index, dispatch, categories, activeCategory)}
-                    className="bg-rose-800 hover:bg-rose-700 text-white rounded-md px-[0.5em] py-[0.1em]"
+                    className="w-7 h-7 shrink-0 grid place-items-center rounded-md text-(--er-text-subtle) transition-colors duration-150 hover:text-red-300 hover:bg-red-500/10"
                   >
-                    X
+                    <FontAwesomeIcon icon={faXmark} />
                   </button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+
+        <div className="mt-2 flex flex-wrap items-center gap-x-2">
+          <div className="flex items-center -ml-3 -my-1.5">
+            <Checkbox
+              id="total-checkbox"
+              checked={showComparison}
+              onChange={(c) => onShowComparisonChange(c)}
+              label="Show category comparisons"
+            />
+            <TooltipHelp content="When viewing a category ranking, also display the contestant's rank in each other category" />
+          </div>
+          {categories?.length > 0 && (
+            <button
+              type="button"
+              className={classNames(dangerBtn, 'ml-auto whitespace-nowrap')}
+              onClick={() => {
+                saveCategories([], dispatch, categories, activeCategory);
+              }}
+            >
+              <FontAwesomeIcon icon={faTrash} />
+              Clear all
+            </button>
+          )}
+        </div>
+      </SettingsSection>
     </div>
   );
 };

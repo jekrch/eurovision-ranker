@@ -3,6 +3,7 @@ import React from 'react';
 
 import { AuthErrorBox, EmailSentNotice, IconInput } from './AuthFormElements';
 import { primaryBtn } from './authStyles';
+import { Button } from '../../Button';
 
 type ResetInitiateFormProps = {
   email: string;
@@ -39,9 +40,9 @@ export const ResetInitiateForm: React.FC<ResetInitiateFormProps> = ({
           onChange={setEmail}
         />
         <AuthErrorBox error={authError} />
-        <button type="submit" disabled={loading} className={primaryBtn}>
+        <Button variant="none" type="submit" disabled={loading} className={primaryBtn}>
           {loading ? 'Sending…' : 'Send Reset Link'}
-        </button>
+        </Button>
       </>
     )}
   </form>
@@ -84,8 +85,8 @@ export const ResetCompleteForm: React.FC<ResetCompleteFormProps> = ({
       onChange={setConfirmPassword}
     />
     <AuthErrorBox error={authError} />
-    <button type="submit" disabled={loading} className={primaryBtn}>
+    <Button variant="none" type="submit" disabled={loading} className={primaryBtn}>
       {loading ? 'Resetting…' : 'Reset Password'}
-    </button>
+    </Button>
   </form>
 );

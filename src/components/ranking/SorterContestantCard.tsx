@@ -1,9 +1,10 @@
 import classNames from 'classnames';
 import React from 'react';
-import { FaYoutube } from 'react-icons/fa';
+import { FaPlay } from 'react-icons/fa';
 
 import { CountryContestant } from '../../data/CountryContestant';
 import { useAppSelector } from '../../hooks/stateHooks';
+import { useImageFadeIn } from '../../hooks/useImageFadeIn';
 import { getYouTubeVideoId, getYoutubeThumbnail } from '../../utilities/YoutubeUtil';
 import { LazyLoadedFlag } from '../LazyFlag';
 import { useVideoPip } from '../video/VideoPipContext';
@@ -24,6 +25,7 @@ const SorterContestantCard: React.FC<SorterContestantCardProps> = ({
   const contestant = countryContestant.contestant;
   const country = countryContestant.country;
   const youtubeThumb = getYoutubeThumbnail(contestant?.youtube);
+  const thumbFade = useImageFadeIn(youtubeThumb);
   // links we can't embed fall back to opening YouTube
   const canPlayInline = !!(contestant?.youtube && getYouTubeVideoId(contestant.youtube));
 
@@ -42,24 +44,30 @@ const SorterContestantCard: React.FC<SorterContestantCardProps> = ({
 
   // thumbnail related styles
   const thumbContainerStyles =
-    'absolute top-0 right-0 h-full w-[35%] pointer-events-none overflow-hidden';
-  const thumbImageStyles = 'w-full h-full object-cover opacity-50';
-  // apply mask directly as inline style for thumbnail image
-  const thumbMaskStyle: React.CSSProperties = {
+    'absolute top-0 right-0 h-full w-[38%] pointer-events-none overflow-hidden';
+  const thumbContainerMask: React.CSSProperties = {
+    WebkitMaskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.75) 45%)',
+    maskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.75) 45%)',
+  };
+  const thumbImageStyles = 'w-full h-full object-cover opacity-55';
+  // Official videos carry the country name and contest logo burned into their
+  // left side; anchoring the crop to the right of the frame and zooming toward
+  // it keeps that text out of the card, as on the ranked cards.
+  const thumbImageStyle: React.CSSProperties = {
     display: 'block',
-    WebkitMaskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.7) 40%)',
-    maskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.7) 40%)',
-    objectPosition: '50% 50%',
-    objectFit: 'cover',
-    transform: 'scale(1.05)',
+    // these cards are taller than the ranked ones, so the crop sits higher and
+    // closer in to keep the label along the bottom out of frame
+    objectPosition: '82% 15%',
+    transform: 'scale(1.6)',
+    transformOrigin: '82% 15%',
   };
 
-  // fade the artist/song bar backgrounds out toward the right so the thumbnail
-  // shows through. the dark scrim is solid on the left (keeping text readable
-  // over the flag) and fades to fully transparent before the right edge.
-  const nameBarBgStyle: React.CSSProperties = {
+  // One soft shade behind all the text, rather than a dark chip per line: it
+  // starts where the flag fades out, darkest behind the words, and clears
+  // before the thumbnail so the video still shows through.
+  const textShadeStyle: React.CSSProperties = {
     backgroundImage:
-      'linear-gradient(to right, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.32) 45%, transparent 80%)',
+      'linear-gradient(to right, transparent 4.5rem, rgba(0,0,0,0.42) 9rem, rgba(0,0,0,0.28) 58%, transparent 82%)',
   };
 
   // note: removed useEffect hook for flag-mask css as styles are applied inline
@@ -106,94 +114,81 @@ const SorterContestantCard: React.FC<SorterContestantCardProps> = ({
 
         {/* youtube thumbnail */}
         {youtubeThumb && showThumbnail && (
-          <div className={thumbContainerStyles}>
+          <div className={thumbContainerStyles} style={thumbContainerMask}>
             <div className="relative w-full h-full">
               <img
+                ref={thumbFade.ref}
                 src={youtubeThumb}
-                className={thumbImageStyles}
-                style={thumbMaskStyle} // apply mask style directly
+                onLoad={thumbFade.onLoad}
+                className={classNames(thumbImageStyles, thumbFade.className)}
+                style={{ ...thumbImageStyle, ...thumbFade.style }}
                 alt=""
               />
             </div>
           </div>
         )}
 
+        {/* the shade the text sits on */}
+        <div className="absolute inset-0 pointer-events-none" style={textShadeStyle} />
+
         {/* content */}
-        {/* ensure content area uses full height available from min-h */}
-        <div className="relative z-10 flex flex-col items-stretch justify-center w-full p-2 pl-32 min-h-[9em]">
-          <div className="grow text-(--er-text-secondary) font-bold flex flex-col justify-center">
-            {/* country name and youtube link */}
-            {/* country name container prevents pushing youtube link down */}
-            <div className="flex justify-between items-center mb-2">
-              {/* allow country name to truncate */}
-              <span className="overflow-hidden text-ellipsis whitespace-nowrap text-lg font-semibold tracking-tight text-(--er-text-primary) bg-black/30 ring-1 ring-inset ring-white/10 backdrop-blur-xs rounded-lg px-2.5 py-1 shadow-xs shadow-black/20 mr-2 shrink">
-                {country?.name}
-              </span>
-
-              {/* keep youtube link from shrinking */}
-              <span className="flex flex-row items-center shrink-0">
-                {contestant?.youtube && (
-                  <a
-                    href={contestant?.youtube}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="rounded-sm text-(--er-accent-error) hover:brightness-125 drop-shadow-[0_1px_2px_rgba(0,0,0,0.4)] transition-[filter] duration-150"
-                    onClick={(e) => {
-                      // don't count the click as picking this card
-                      e.stopPropagation();
-                      // modified clicks (new tab etc.) keep the plain link behavior
-                      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
-                        return;
-                      }
-                      // play in the floating player instead of leaving the sorter
-                      if (canPlayInline) {
-                        e.preventDefault();
-                        playVideo(countryContestant);
-                      }
-                    }}
-                  >
-                    <FaYoutube className="text-4xl" title="Watch on YouTube" />
-                  </a>
-                )}
-              </span>
+        <div className="relative z-10 flex items-center gap-3 w-full min-h-[9em] py-3 pl-32 pr-3 [text-shadow:0_1px_3px_rgba(0,0,0,0.6)]">
+          <div className="grow min-w-0">
+            <div className="truncate text-xl font-bold tracking-tight text-(--er-text-primary)">
+              {country?.name}
             </div>
-
-            {/* artist, song, and year info */}
-            <div className="pr-2 font-normal">
-              {contestant ? (
-                <>
-                  {/* use block and truncate artist name to prevent wrapping */}
-                  <div
-                    className="block font-semibold text-base rounded-lg px-2 py-1 text-(--er-text-primary) overflow-hidden text-ellipsis whitespace-nowrap"
-                    style={nameBarBgStyle}
-                  >
-                    {contestant?.artist}
-                  </div>
-
-                  {/* use block and truncate song name to prevent wrapping */}
-                  <div
-                    style={nameBarBgStyle}
-                    className="mt-2 block font-medium text-sm rounded-lg px-2 py-1 text-(--er-text-secondary) overflow-hidden text-ellipsis whitespace-nowrap"
-                  >
+            {contestant ? (
+              <>
+                <div className="truncate mt-0.5 text-base font-semibold text-(--er-text-primary)">
+                  {contestant?.artist}
+                </div>
+                <div className="mt-1.5 flex items-center gap-2 min-w-0">
+                  <span className="truncate px-1.5 py-0.5 text-sm text-(--er-text-secondary) rounded-sm bg-(--er-surface-tertiary-70) ring-1 ring-inset ring-white/5 [text-shadow:none]">
                     {contestant.song?.length && !contestant.song?.toLowerCase().includes('tbd')
                       ? `"${contestant.song}"`
                       : `${contestant.song}`}
-                  </div>
-
-                  {isGlobalMode && contestant && (
-                    // year tag remains inline-block as it's short
-                    <div className="bg-black/30 ring-1 ring-inset ring-white/10 backdrop-blur-xs text-(--er-text-secondary) text-xs font-semibold tabular-nums tracking-wide text-center py-0.5 px-2 mt-2 inline-block rounded-md ml-2">
+                  </span>
+                  {isGlobalMode && (
+                    <span className="shrink-0 px-1.5 py-0.5 text-xs font-semibold tabular-nums rounded-sm bg-black/35 ring-1 ring-inset ring-white/10 text-(--er-text-secondary) [text-shadow:none]">
                       {contestant.year}
-                    </div>
+                    </span>
                   )}
-                </>
-              ) : (
-                <span className="font-medium text-sm bg-black/30 ring-1 ring-inset ring-white/10 backdrop-blur-xs rounded-lg inline-block px-2.5 py-1 text-(--er-text-tertiary) italic">
-                  did not participate
-                </span>
-              )}
-            </div>
+                </div>
+              </>
+            ) : (
+              <div className="mt-1 text-sm italic text-(--er-text-tertiary)">
+                did not participate
+              </div>
+            )}
           </div>
+
+          {contestant?.youtube && (
+            <a
+              href={contestant.youtube}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Play ${country?.name}'s video`}
+              title="Play video"
+              className="shrink-0 self-start grid place-items-center w-9 h-9 rounded-full text-white bg-black/45 ring-1 ring-inset ring-white/15 shadow-md shadow-black/30 transition-[background-color,transform] duration-150 hover:bg-[#e62117] hover:scale-105 motion-reduce:hover:scale-100"
+              onClick={(e) => {
+                // don't count the click as picking this card
+                e.stopPropagation();
+                // modified clicks (new tab etc.) keep the plain link behavior
+                if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+                  return;
+                }
+                // play in the floating player instead of leaving the sorter
+                if (canPlayInline) {
+                  e.preventDefault();
+                  playVideo(countryContestant);
+                }
+              }}
+              // Enter on the link plays the video; it mustn't also pick the card
+              onKeyDown={(e) => e.stopPropagation()}
+            >
+              <FaPlay className="text-xs translate-x-px" aria-hidden="true" />
+            </a>
+          )}
         </div>
       </div>
     </div>

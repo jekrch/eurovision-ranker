@@ -3,6 +3,7 @@ import React from 'react';
 
 import { AuthErrorBox, EmailSentNotice, IconInput, InviteAlert } from './AuthFormElements';
 import { primaryBtn } from './authStyles';
+import { Button } from '../../Button';
 
 type RegisterInitiateFormProps = {
   email: string;
@@ -42,9 +43,9 @@ export const RegisterInitiateForm: React.FC<RegisterInitiateFormProps> = ({
           onChange={setEmail}
         />
         <AuthErrorBox error={authError} />
-        <button type="submit" disabled={loading} className={primaryBtn}>
+        <Button variant="none" type="submit" disabled={loading} className={primaryBtn}>
           {loading ? 'Sending…' : 'Create Account'}
-        </button>
+        </Button>
       </>
     )}
   </form>
@@ -87,8 +88,8 @@ export const RegisterCompleteForm: React.FC<RegisterCompleteFormProps> = ({
       onChange={setConfirmPassword}
     />
     <AuthErrorBox error={authError} />
-    <button type="submit" disabled={loading} className={primaryBtn}>
+    <Button variant="none" type="submit" disabled={loading} className={primaryBtn}>
       {loading ? 'Creating…' : 'Create Account'}
-    </button>
+    </Button>
   </form>
 );

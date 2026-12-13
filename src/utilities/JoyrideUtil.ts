@@ -118,7 +118,7 @@ export const joyrideStyles: PartialDeep<Styles> = {
     fontSize: '0.8rem',
     fontWeight: 600,
     letterSpacing: '0.01em',
-    color: 'var(--er-interactive-text-light)',
+    color: 'var(--er-tour-button-text)',
   },
   buttonBack: {
     color: 'var(--er-text-muted)',

@@ -1,6 +1,6 @@
 import {
   faChartLine,
-  faEdit,
+  faLayerGroup,
   faList,
   faSlidersH,
   faUserCircle,
@@ -107,20 +107,23 @@ const ConfigModal: React.FC<ConfigModalProps> = (props: ConfigModalProps) => {
             onClick={() => setActiveTab('rankings')}
             icon={faList}
             label="Rankings"
+            showLabel={activeTab === 'rankings' && 'wide'}
           />
 
           <TabButton
             isActive={activeTab === 'display'}
             onClick={() => setActiveTab('display')}
-            icon={faEdit}
+            icon={faSlidersH}
             label="Display"
+            showLabel={activeTab === 'display' && 'wide'}
           />
 
           <TabButton
             isActive={activeTab === 'categories'}
             onClick={() => setActiveTab('categories')}
-            icon={faSlidersH}
+            icon={faLayerGroup}
             label="Categories"
+            showLabel={activeTab === 'categories' && 'wide'}
           />
 
           {!globalSearch && contestHasVotes && (
@@ -129,6 +132,7 @@ const ConfigModal: React.FC<ConfigModalProps> = (props: ConfigModalProps) => {
               onClick={() => setActiveTab('analyze')}
               icon={faChartLine}
               label="Analyze"
+              showLabel={activeTab === 'analyze' && 'wide'}
             />
           )}
 
@@ -137,6 +141,7 @@ const ConfigModal: React.FC<ConfigModalProps> = (props: ConfigModalProps) => {
             onClick={() => setActiveTab('account')}
             icon={faUserCircle}
             label="Account"
+            showLabel={activeTab === 'account' && 'wide'}
           />
 
           <TabButton
@@ -144,6 +149,7 @@ const ConfigModal: React.FC<ConfigModalProps> = (props: ConfigModalProps) => {
             onClick={() => setActiveTab('groups')}
             icon={faUserGroup}
             label="Groups"
+            showLabel={activeTab === 'groups' && 'wide'}
           />
         </TabBar>
         <div className={hairline}></div>

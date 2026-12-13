@@ -34,7 +34,7 @@ const GlobalConfirmationModal: React.FC<GlobalConfirmationModalProps> = ({
       isOpen={isOpen}
       onClose={onClose}
       className={classNames('max-w-[28em]', className)}
-      closeBtnClassName="hidden"
+      hideCloseButton
     >
       <div className="mb-4 text-sm text-gray-900 dark:text-(--er-text-secondary) whitespace-pre-line leading-[1.2em]">
         {message}

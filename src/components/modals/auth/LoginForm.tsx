@@ -4,6 +4,7 @@ import React from 'react';
 import { AuthErrorBox, IconInput } from './AuthFormElements';
 import { primaryBtn } from './authStyles';
 import { AuthTab } from './authTypes';
+import { Button } from '../../Button';
 
 type LoginFormProps = {
   email: string;
@@ -56,9 +57,9 @@ const LoginForm: React.FC<LoginFormProps> = ({
 
     <AuthErrorBox error={authError} />
 
-    <button type="submit" disabled={loading} className={primaryBtn}>
+    <Button variant="none" type="submit" disabled={loading} className={primaryBtn}>
       {loading ? 'Signing in…' : 'Sign In'}
-    </button>
+    </Button>
   </form>
 );
 

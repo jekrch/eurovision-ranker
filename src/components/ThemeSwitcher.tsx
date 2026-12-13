@@ -24,7 +24,7 @@ const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({ currentTheme, onThemeChan
                                 w-8 h-8
                                 rounded-md
                                 border-[0.1em]
-                                transition-all
+                                transition
                                 cursor-pointer
                                 ${
                                   isActive

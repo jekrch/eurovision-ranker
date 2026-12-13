@@ -65,7 +65,7 @@ const TableBody: React.FC<TableBodyProps> = ({
                           ? 'bg-(--er-accent-error)/10 ring-(--er-accent-error)/30 text-(--er-accent-error) group-hover:bg-(--er-accent-error)/20'
                           : isSelected
                             ? 'bg-(--er-accent-success)/15 ring-(--er-accent-success)/40 text-(--er-accent-success)'
-                            : 'bg-white/5 ring-white/10 text-(--er-text-tertiary) group-hover:bg-(--er-button-primary) group-hover:ring-transparent group-hover:text-white',
+                            : 'bg-white/5 ring-white/10 text-(--er-text-tertiary) group-hover:bg-(--er-button-primary) group-hover:ring-transparent group-hover:text-(--er-on-button-primary)',
                       )}
                     >
                       {showSelected ? (

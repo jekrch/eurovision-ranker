@@ -26,3 +26,6 @@ stats.html
 
 .claude
 /.doc
+
+# visual review screenshots (bun run shots)
+/.shots

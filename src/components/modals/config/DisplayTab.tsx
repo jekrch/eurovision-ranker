@@ -2,18 +2,23 @@ import {
   faCopy,
   faDownload,
   faIceCream,
+  faIdCard,
   faLink,
   faMoon,
   faPalette,
   faRainbow,
+  faShareNodes,
+  faSquarePollVertical,
   faStar,
   faSun,
   faTree,
   faWater,
   faWheatAwn,
 } from '@fortawesome/free-solid-svg-icons';
+import classNames from 'classnames';
 import React, { useEffect, useState } from 'react';
 
+import SettingsSection, { settingsFieldLabel, settingsIntro } from './SettingsSection';
 import { contests } from '../../../data/Contests';
 import { countries, escCountries } from '../../../data/Countries';
 import { CountryContestant } from '../../../data/CountryContestant';
@@ -37,15 +42,16 @@ import {
   downloadFile,
   getExportDataString,
 } from '../../../utilities/export/ExportUtil';
+import { changeThemeSmoothly } from '../../../utilities/themeTransition';
 import {
   assignVotesByContestants,
   fetchVotesByCode,
   updateVoteTypeCode,
   voteCodeHasType,
 } from '../../../utilities/VoteProcessor';
+import { Button } from '../../Button';
 import Checkbox from '../../Checkbox';
 import Dropdown from '../../Dropdown';
-import IconButton from '../../IconButton';
 import TooltipHelp from '../../TooltipHelp';
 
 // Theme configuration with icons
@@ -133,7 +139,7 @@ const DisplayTab: React.FC = () => {
     const themeOption = THEME_OPTIONS.find((opt) => opt.display === displayName);
     const themeCode = themeOption?.code || '';
 
-    dispatch(setTheme(themeCode));
+    changeThemeSmoothly(() => dispatch(setTheme(themeCode)));
   };
 
   // Handle vote type input change
@@ -192,77 +198,74 @@ const DisplayTab: React.FC = () => {
     }
   }
 
-  // shared classes so every row lines up on the same grid
-  const rowClass = 'flex items-center min-h-9';
-  const labelClass = 'ml-1 w-16 shrink-0 text-sm font-semibold';
+  // a checkbox row: the box lines up with the section's padding (the checkbox
+  // pads itself for a larger touch target), its help sits after the label
+  const optionRow = 'flex items-center -ml-3 -my-1.5';
 
   return (
-    <div className="-mt-2">
-      {/* Display toggles */}
-      <section className="py-3 border-b border-(--er-border-subtle) space-y-1">
-        <div className={rowClass}>
-          <TooltipHelp content="Display the contestant's place in the final contest if applicable" />
+    <div className="text-sm space-y-4">
+      <p className={settingsIntro}>
+        Choose what each ranked card shows, pick a theme, and share or export your ranking.
+      </p>
+
+      <SettingsSection icon={faIdCard} title="Ranking cards" bodyClassName="px-4 py-2">
+        <div className={optionRow}>
           <Checkbox
             id="place-checkbox"
             checked={showPlace}
-            label="Show Place"
+            label="Show place"
             onChange={(c) => onShowPlaceChange(c)}
           />
+          <TooltipHelp content="Display the contestant's place in the final contest if applicable" />
         </div>
-        <div className={rowClass}>
-          <TooltipHelp content="Determine whether to show a thumbnail of the song video" />
+        <div className={optionRow}>
           <Checkbox
             id="thumbnail-checkbox"
             checked={showThumbnail}
-            label="Show Video Thumbnails"
+            label="Show video thumbnails"
             onChange={(c) => onShowThumbnailsChange(c)}
           />
+          <TooltipHelp content="Determine whether to show a thumbnail of the song video" />
         </div>
-        <div className={rowClass}>
-          <TooltipHelp content="When viewing a category ranking, also display the contestant's rank in each other category" />
+        <div className={optionRow}>
           <Checkbox
             id="comparison-checkbox"
             checked={showComparison}
-            label="Show Category Comparisons"
+            label="Show category comparisons"
             onChange={(c) => onShowComparisonChange(c)}
           />
+          <TooltipHelp content="When viewing a category ranking, also display the contestant's rank in each other category" />
         </div>
-      </section>
+      </SettingsSection>
 
-      {/* Votes */}
       {contests[contest].features.votes && (
-        <section className="py-3 border-b border-(--er-border-subtle) space-y-2">
-          <div>
-            <div className="flex items-center">
-              <TooltipHelp content="Select which types of votes to display with each ranked country" />
-              <span className="ml-1 text-sm font-semibold">Show Votes:</span>
-            </div>
-            <div className="ml-4 mt-1 flex flex-wrap gap-y-1">
-              <Checkbox
-                id="total-checkbox"
-                checked={voteCodeHasType(vote, 't')}
-                onChange={(c) => onVoteTypeInputChanged('t', c)}
-                label="Total"
-              />
-              <Checkbox
-                id="tele-checkbox"
-                checked={voteCodeHasType(vote, 'tv')}
-                onChange={(c) => onVoteTypeInputChanged('tv', c)}
-                label="Tele"
-                className="ml-[0.5em]"
-              />
-              <Checkbox
-                id="jury-checkbox"
-                checked={voteCodeHasType(vote, 'j')}
-                onChange={(c) => onVoteTypeInputChanged('j', c)}
-                label="Jury"
-                className="ml-[0.5em]"
-              />
-            </div>
+        <SettingsSection
+          icon={faSquarePollVertical}
+          title="Votes to show"
+          help="Select which types of votes to display with each ranked country, and which country they come from"
+        >
+          <div className="flex flex-wrap items-center gap-x-1 -ml-3 -my-2 mb-1.5">
+            <Checkbox
+              id="total-checkbox"
+              checked={voteCodeHasType(vote, 't')}
+              onChange={(c) => onVoteTypeInputChanged('t', c)}
+              label="Total"
+            />
+            <Checkbox
+              id="tele-checkbox"
+              checked={voteCodeHasType(vote, 'tv')}
+              onChange={(c) => onVoteTypeInputChanged('tv', c)}
+              label="Tele"
+            />
+            <Checkbox
+              id="jury-checkbox"
+              checked={voteCodeHasType(vote, 'j')}
+              onChange={(c) => onVoteTypeInputChanged('j', c)}
+              label="Jury"
+            />
           </div>
-          <div className={rowClass}>
-            <TooltipHelp content="Choose which country to display voting counts from. 'All' will show the total vote count" />
-            <span className={labelClass}>From:</span>
+          <div className="flex items-center gap-2.5">
+            <span className={classNames(settingsFieldLabel, 'w-11 shrink-0')}>From</span>
             <Dropdown
               key="country-selector-2"
               className="min-w-[8em] max-w-full"
@@ -272,46 +275,37 @@ const DisplayTab: React.FC = () => {
               options={voteDisplaySourceOptions}
               showSearch={true}
             />
+            <TooltipHelp content="Choose which country to display voting counts from. 'All' will show the total vote count" />
           </div>
-        </section>
+        </SettingsSection>
       )}
 
-      {/* Theme */}
-      <section className="py-3">
-        <div className={rowClass}>
-          <TooltipHelp content="Choose the color theme used throughout the app" />
-          <span className={labelClass}>Theme:</span>
-          <Dropdown
-            key="theme-selector"
-            className="min-w-[8em]"
-            menuClassName=""
-            value={themeSelection}
-            onChange={(v) => onThemeInputChanged(v)}
-            options={THEME_OPTIONS.map((opt) => opt.display)}
-            showSearch={false}
-          />
-        </div>
-      </section>
+      <SettingsSection
+        icon={faPalette}
+        title="Theme"
+        help="Choose the color theme used throughout the app"
+      >
+        <Dropdown
+          key="theme-selector"
+          className="min-w-[8em]"
+          menuClassName=""
+          value={themeSelection}
+          onChange={(v) => onThemeInputChanged(v)}
+          options={THEME_OPTIONS.map((opt) => opt.display)}
+          showSearch={false}
+        />
+      </SettingsSection>
 
-      {/* Export */}
-      <section className="mt-1 pt-4 border-t border-(--er-border-subtle)">
-        <div className="ml-1 mb-3 text-sm font-semibold uppercase tracking-wide text-(--er-text-muted)">
-          Export
-        </div>
-
-        <div className="ml-1 mb-3 flex items-center gap-3 flex-wrap">
-          <span className="w-20 shrink-0 text-sm font-semibold">Share:</span>
-          <IconButton
-            className="pl-[0.7em] py-[0.5em] px-[1em]"
-            onClick={copyUrlToClipboard}
-            icon={faLink}
-            title="Copy URL"
-          />
+      <SettingsSection icon={faShareNodes} title="Share & export">
+        <div className="flex items-center gap-2.5 flex-wrap mb-3">
+          <span className={classNames(settingsFieldLabel, 'w-14 shrink-0')}>Link</span>
+          <Button variant="primary" size="sm" icon={faLink} onClick={copyUrlToClipboard}>
+            Copy URL
+          </Button>
           <TooltipHelp content="Copy a shareable URL of your current ranking" place="top" />
         </div>
-
-        <div className="ml-1 flex items-center gap-3 flex-wrap">
-          <span className="w-20 shrink-0 text-sm font-semibold">Ranking:</span>
+        <div className="flex items-center gap-2.5 flex-wrap">
+          <span className={classNames(settingsFieldLabel, 'w-14 shrink-0')}>Ranking</span>
           <Dropdown
             key="type-selector"
             className="w-24"
@@ -321,21 +315,20 @@ const DisplayTab: React.FC = () => {
             options={exportTypeOptions}
             showSearch={false}
           />
-          <IconButton
-            className="pl-[0.7em] py-[0.5em] pr-[1em]"
-            onClick={downloadExport}
-            icon={faDownload}
-            title="Download"
-          />
-          <IconButton
-            className="pl-[0.7em] py-[0.5em] pr-[1em]"
-            onClick={() => copyToClipboard(rankedItems, exportTypeSelection as EXPORT_TYPE)}
+          <Button variant="neutral" size="sm" icon={faDownload} onClick={downloadExport}>
+            Download
+          </Button>
+          <Button
+            variant="neutral"
+            size="sm"
             icon={faCopy}
-            title="Copy"
-          />
+            onClick={() => copyToClipboard(rankedItems, exportTypeSelection as EXPORT_TYPE)}
+          >
+            Copy
+          </Button>
           <TooltipHelp content="Download or copy your ranking in the selected format" place="top" />
         </div>
-      </section>
+      </SettingsSection>
     </div>
   );
 };

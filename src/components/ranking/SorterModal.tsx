@@ -65,7 +65,7 @@ const SorterModal: React.FC<SorterModalProps> = ({ isOpen, onClose, initialItems
   );
   const btnApply = classNames(
     btnBase,
-    'font-semibold! text-white! ring-white/15 shadow-xs shadow-black/30',
+    'font-semibold! text-(--er-on-button-primary)! ring-white/15 shadow-xs shadow-black/30',
     'bg-linear-to-b! from-white/8 to-transparent',
     'bg-(--er-button-primary)! hover:bg-(--er-button-primary-hover)!',
     'disabled:bg-white/5! disabled:text-(--er-text-subtle)! disabled:opacity-50 disabled:shadow-none',
@@ -95,6 +95,15 @@ const SorterModal: React.FC<SorterModalProps> = ({ isOpen, onClose, initialItems
   const stepKey = currentSortState?.totalComparisons ?? 0;
   const cardKey = (side: 'left' | 'right', item: CountryContestant) =>
     `${side}-${item.uid ?? item.country?.key ?? stepKey}`;
+
+  // the choice cards can't be <button>s (each holds a video link), so they take
+  // Enter and Space themselves to be pickable from the keyboard
+  const choiceKeyDown = (event: React.KeyboardEvent, side: 'left' | 'right') => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      handleChoice(side);
+    }
+  };
 
   // placeholder shown while the session loads or can't start
   const statusMessage = (message: string) => (
@@ -139,7 +148,14 @@ const SorterModal: React.FC<SorterModalProps> = ({ isOpen, onClose, initialItems
           className={classNames('w-full min-w-0', cardEnterClass)}
           style={staggerStyle(0)}
         >
-          <div onClick={() => handleChoice('left')} className={choiceWrapperClass}>
+          <div
+            role="button"
+            tabIndex={canInteract ? 0 : -1}
+            aria-label={`Choose ${currentComparison.leftItem.country?.name ?? 'this one'}`}
+            onClick={() => handleChoice('left')}
+            onKeyDown={(event) => choiceKeyDown(event, 'left')}
+            className={choiceWrapperClass}
+          >
             <SorterContestantCard
               countryContestant={currentComparison.leftItem}
               showAsPreviousChoice={previousChoiceForThisStep === 'left'}
@@ -149,7 +165,7 @@ const SorterModal: React.FC<SorterModalProps> = ({ isOpen, onClose, initialItems
 
         <div className="flex items-center gap-3 w-full max-w-56 my-1 select-none">
           <span className="h-px flex-1 bg-linear-to-r from-transparent to-white/15" />
-          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/6 ring-1 ring-inset ring-white/10 text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-(--er-text-subtle)">
+          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/6 ring-1 ring-inset ring-white/10 text-2xs font-semibold uppercase tracking-[0.12em] text-(--er-text-subtle)">
             vs
           </span>
           <span className="h-px flex-1 bg-linear-to-l from-transparent to-white/15" />
@@ -161,7 +177,14 @@ const SorterModal: React.FC<SorterModalProps> = ({ isOpen, onClose, initialItems
           className={classNames('w-full min-w-0', cardEnterClass)}
           style={staggerStyle(1)}
         >
-          <div onClick={() => handleChoice('right')} className={choiceWrapperClass}>
+          <div
+            role="button"
+            tabIndex={canInteract ? 0 : -1}
+            aria-label={`Choose ${currentComparison.rightItem.country?.name ?? 'this one'}`}
+            onClick={() => handleChoice('right')}
+            onKeyDown={(event) => choiceKeyDown(event, 'right')}
+            className={choiceWrapperClass}
+          >
             <SorterContestantCard
               countryContestant={currentComparison.rightItem}
               showAsPreviousChoice={previousChoiceForThisStep === 'right'}
@@ -232,7 +255,7 @@ const SorterModal: React.FC<SorterModalProps> = ({ isOpen, onClose, initialItems
                   style={{ width: `${progress}%` }}
                 />
               </div>
-              <div className="text-[0.7rem] text-(--er-text-subtle) text-right mt-1.5 min-h-[1em] tabular-nums">
+              <div className="text-xs text-(--er-text-subtle) text-right mt-1.5 min-h-[1em] tabular-nums">
                 {currentSortState ? (
                   <span>
                     Comparisons:{' '}

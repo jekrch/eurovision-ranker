@@ -145,7 +145,7 @@ const RankedHeaderMenu: React.FC<RankedHeaderMenuProps> = (props: RankedHeaderMe
     <div className="relative inline-block" ref={menuRef}>
       <button
         className={classNames(
-          'tour-step-6 w-6 h-6 bg-(--er-surface-muted-accent) hover:bg-(--er-surface-light) rounded-full flex justify-center items-center cursor-pointer transition-all duration-150 active:scale-90',
+          'tour-step-6 w-6 h-6 bg-(--er-surface-muted-accent) hover:bg-(--er-surface-light) rounded-full flex justify-center items-center cursor-pointer transition duration-150 active:scale-90',
           { 'bg-(--er-surface-light)!': isMenuOpen },
         )}
         onClick={toggleMenu}

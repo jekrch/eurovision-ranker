@@ -231,8 +231,12 @@ export const useSorterSession = (
     [isSessionLoaded, choiceLog],
   ); // depends on initialization and choice history
 
-  // memoized sort state for the current history index
-  // uses cache if available and valid, otherwise triggers computation
+  // memoized sort state for the current history index. uses the cache if it
+  // holds a valid entry, otherwise replays choices to rebuild it. the replay is
+  // synchronous, so it never touches `isComputing` -- that flag only covers the
+  // deferred initSortState run in the effect above. setting it here would be a
+  // state update during render, and on an index the replay can't land on
+  // exactly it would flip back and forth until react gave up.
   const currentSortState = useMemo((): SortState | null => {
     if (!isSessionLoaded) {
       return null;
@@ -245,17 +249,14 @@ export const useSorterSession = (
       liveStateRef.current &&
       liveStateRef.current.totalComparisons === currentHistoryIndex
     ) {
-      if (isComputing) setIsComputing(false);
       return liveStateRef.current;
     }
 
     const compressedData = stateCacheRef.current[currentHistoryIndex];
     if (compressedData) {
-      //setIsComputing(false); // ensure computing flag is off if cache hit
       const decompressed = decompressFullState(compressedData);
       // validate decompressed state consistency
       if (decompressed && decompressed.totalComparisons === currentHistoryIndex) {
-        if (isComputing) setIsComputing(false); // turn off if it was on
         liveStateRef.current = decompressed; // keep uncompressed for subsequent renders
         liveStateIndexRef.current = currentHistoryIndex;
         return decompressed; // return valid cached state
@@ -268,9 +269,7 @@ export const useSorterSession = (
     }
 
     // if cache miss or invalid, compute the state
-    if (!isComputing) setIsComputing(true); // indicate computation start
     const computedState = computeStateAtIndex(currentHistoryIndex);
-    if (isComputing) setIsComputing(false); // indicate computation end
 
     // cache the computed state uncompressed so re-renders at this index reuse it
     if (computedState && computedState.totalComparisons === currentHistoryIndex) {
@@ -300,7 +299,7 @@ export const useSorterSession = (
     return computedState;
     // cacheVersion is intentional: bump it to force a recompute when the cache changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isSessionLoaded, currentHistoryIndex, cacheVersion, computeStateAtIndex, isComputing]);
+  }, [isSessionLoaded, currentHistoryIndex, cacheVersion, computeStateAtIndex]);
 
   // derived state for UI interaction checks
   const canInteract = isOpen && isSessionLoaded && !isComputing;

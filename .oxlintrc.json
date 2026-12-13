@@ -14,10 +14,9 @@
     "react/exhaustive-deps": "warn",
     "react/react-in-jsx-scope": "off",
 
-    // React Compiler rules: off until the app adopts the compiler (118 findings today).
+    // React Compiler rules: off until the app adopts the compiler (114 findings today).
     "react/refs": "off",
     "react/set-state-in-effect": "off",
-    "react/set-state-in-render": "off",
     "react/purity": "off",
     "react/immutability": "off",
 

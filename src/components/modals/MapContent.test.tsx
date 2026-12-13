@@ -1,20 +1,28 @@
 // @vitest-environment jsdom
-import { render } from '@testing-library/react';
+import { fireEvent, render } from '@testing-library/react';
 import React from 'react';
 
 import MapContent from './MapContent';
 
-function renderMap(countryCodes: string[] = ['SE', 'FI']) {
-  return render(
-    <MapContent
-      countryCodes={countryCodes}
-      isHighlighted={(code) => countryCodes.includes(code)}
-      getColorByIndex={() => '#123456'}
-      onHover={vi.fn()}
-      onLeave={vi.fn()}
-    />,
-  );
+function renderMap(
+  countryCodes: string[] = ['SE', 'FI'],
+  overrides: Partial<React.ComponentProps<typeof MapContent>> = {},
+) {
+  const props = {
+    countryCodes,
+    isHighlighted: (code: string) => countryCodes.includes(code),
+    getColorByIndex: () => '#123456',
+    selectedCode: null,
+    onHover: vi.fn(),
+    onSelect: vi.fn(),
+    onMove: vi.fn(),
+    ...overrides,
+  };
+  return { ...render(<MapContent {...props} />), props };
 }
+
+const badge = (container: HTMLElement, code: string) =>
+  container.querySelector(`[data-map-anchor="${code}"]`) as Element;
 
 describe('the heat map', () => {
   it('draws the zoomable map of countries', () => {
@@ -77,5 +85,48 @@ describe('the heat map', () => {
 
     expect(container.querySelectorAll('.map-geography').length).toBeGreaterThan(0);
     expect(container.querySelectorAll('.map-badge')).toHaveLength(0);
+  });
+
+  describe('tapping and clicking', () => {
+    it('selects a ranked country from its badge or its outline', () => {
+      const { container, props } = renderMap(['SE']);
+
+      fireEvent.click(badge(container, 'SE'));
+      fireEvent.click(container.querySelector('.map-geography--ranked') as Element);
+
+      expect(props.onSelect).toHaveBeenNthCalledWith(1, 'SE');
+      expect(props.onSelect).toHaveBeenNthCalledWith(2, 'SE');
+    });
+
+    it('clears the selection on an unranked country or the sea', () => {
+      const { container, props } = renderMap(['SE']);
+
+      fireEvent.click(container.querySelector('.map-geography:not(.map-geography--ranked)')!);
+      fireEvent.click(container.querySelector('.map-heat')!);
+
+      expect(props.onSelect).toHaveBeenNthCalledWith(1, null);
+      expect(props.onSelect).toHaveBeenNthCalledWith(2, null);
+      expect(props.onSelect).toHaveBeenCalledTimes(2);
+    });
+
+    it('outlines the selected country and its badge', () => {
+      const { container } = renderMap(['SE', 'FI'], { selectedCode: 'FI' });
+
+      expect(badge(container, 'FI').classList).toContain('map-badge--selected');
+      expect(badge(container, 'SE').classList).not.toContain('map-badge--selected');
+      expect(container.querySelectorAll('.map-geography--selected').length).toBeGreaterThan(0);
+    });
+
+    it('treats a mouse over a country as hover, but not a touch', () => {
+      const { container, props } = renderMap(['SE']);
+
+      fireEvent.pointerEnter(badge(container, 'SE'), { pointerType: 'touch' });
+      expect(props.onHover).not.toHaveBeenCalled();
+
+      fireEvent.pointerEnter(badge(container, 'SE'), { pointerType: 'mouse' });
+      fireEvent.pointerLeave(badge(container, 'SE'), { pointerType: 'mouse' });
+      expect(props.onHover).toHaveBeenNthCalledWith(1, 'SE');
+      expect(props.onHover).toHaveBeenNthCalledWith(2, null);
+    });
   });
 });

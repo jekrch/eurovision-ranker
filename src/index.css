@@ -203,6 +203,20 @@ code {
   --map-unranked-fill: color-mix(in srgb, var(--er-surface-tertiary) 55%, var(--er-surface-primary));
 }
 
+/* the "vs. result" colours (mapCompare.ts): amber where you ranked a country
+   above its placing, blue where the contest placed it higher, and a neutral
+   where you agree that sits clear of unranked land. Blue and amber stay apart
+   for the common colour vision deficiencies; each leans a little toward the
+   theme's accent so it belongs to the palette. */
+.map-palette {
+  --map-more: color-mix(in oklab, #e3a24f 80%, var(--er-accent-blue));
+  --map-less: color-mix(in oklab, #4f8fd8 80%, var(--er-accent-blue));
+  --map-agree: color-mix(in oklab, var(--er-surface-tertiary) 70%, var(--er-text-muted));
+  /* ranked, but out in a semi-final with no overall placing: close to
+     unranked land, set apart by its badge */
+  --map-no-result: color-mix(in oklab, var(--er-surface-tertiary) 80%, var(--er-surface-primary));
+}
+
 .map-geography {
   fill: var(--map-unranked-fill);
   stroke: var(--er-border-subtle);
@@ -217,6 +231,10 @@ code {
    the shared stagger, see transitions.css) */
 .map-geography--ranked {
   fill: var(--map-geography-fill);
+  /* switching what the map colours by eases each country into its new fill */
+  transition:
+    fill var(--er-view-duration) var(--er-view-ease),
+    stroke 0.15s ease;
   animation: mapFillIn var(--er-view-item-duration) var(--er-view-ease) backwards;
   animation-delay: calc(var(--er-stagger-index, 0) * var(--er-stagger-step));
 }
@@ -227,15 +245,29 @@ code {
   }
 }
 
-.map-geography:hover {
-  fill: var(--er-surface-accent);
-  stroke: var(--er-border-secondary);
-  stroke-width: 2;
+/* hover only where there's a pointer that hovers: a phone keeps :hover on
+   whatever was last tapped, which would leave a stray highlight behind */
+@media (hover: hover) {
+  .map-geography:hover {
+    fill: var(--er-surface-accent);
+    stroke: var(--er-border-secondary);
+    stroke-width: 2;
+  }
+
+  .map-geography--ranked:hover {
+    fill: var(--map-geography-fill);
+    stroke: var(--er-focus-ring);
+  }
+
+  .map-badge:hover .map-badge__disc {
+    stroke: var(--er-focus-ring);
+  }
 }
 
-.map-geography--ranked:hover {
-  fill: var(--map-geography-fill);
+/* the tapped or clicked country, whose label stays open */
+.map-geography--selected {
   stroke: var(--er-focus-ring);
+  stroke-width: 2;
 }
 
 /* rank badges: the plain card treatment (card surface, card outline, solid
@@ -290,10 +322,12 @@ code {
 .map-badge__disc--microstate {
   stroke: var(--map-geography-fill);
   stroke-width: 2.5;
+  transition: stroke var(--er-view-duration) var(--er-view-ease);
 }
 
-.map-badge:hover .map-badge__disc {
+.map-badge--selected .map-badge__disc {
   stroke: var(--er-focus-ring);
+  stroke-width: 2;
 }
 
 .map-badge__label {

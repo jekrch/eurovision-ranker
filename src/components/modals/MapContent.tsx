@@ -52,8 +52,39 @@ interface MapContentProps {
   countryCodes: string[];
   isHighlighted: (code: string) => boolean;
   getColorByIndex: (code: string) => string;
-  onHover: (name: string, rank: string) => void;
-  onLeave: () => void;
+  /** the country tapped or clicked, whose label stays open */
+  selectedCode: string | null;
+  /** a mouse pointer over a country, or off it (null); touch has no hover */
+  onHover: (code: string | null) => void;
+  /** a tap or click on a ranked country, or on anything else (null) */
+  onSelect: (code: string | null) => void;
+  /** the map started moving under a pan or zoom */
+  onMove: () => void;
+}
+
+/**
+ * Pointer handlers shared by a country's outline and its badge. Hover follows
+ * a mouse only: a tap fires an emulated hover too, and that's the tap's job.
+ */
+function countryHandlers(
+  code: string,
+  ranked: boolean,
+  onHover: (code: string | null) => void,
+  onSelect: (code: string | null) => void,
+) {
+  return {
+    onPointerEnter: (e: React.PointerEvent) => {
+      if (e.pointerType === 'mouse') onHover(code);
+    },
+    onPointerLeave: (e: React.PointerEvent) => {
+      if (e.pointerType === 'mouse') onHover(null);
+    },
+    onClick: (e: React.MouseEvent) => {
+      // the map's own click (on the sea) clears the selection
+      e.stopPropagation();
+      onSelect(ranked ? code : null);
+    },
+  };
 }
 
 const preparedGeography = {
@@ -144,12 +175,13 @@ interface RendererProps {
   countryCodes: string[];
   isHighlighted: (code: string) => boolean;
   getColorByIndex: (code: string) => string;
-  onHover: (name: string, rank: string) => void;
-  onLeave: () => void;
+  selectedCode: string | null;
+  onHover: (code: string | null) => void;
+  onSelect: (code: string | null) => void;
 }
 
 const GeographyRenderer: React.FC<RendererProps> = React.memo(
-  ({ filterFn, countryCodes, isHighlighted, getColorByIndex, onHover, onLeave }) => (
+  ({ filterFn, countryCodes, isHighlighted, getColorByIndex, selectedCode, onHover, onSelect }) => (
     <Geographies geography={preparedGeography as MapGeographySource}>
       {({ geographies }) =>
         geographies?.filter(filterFn).map((geo) => {
@@ -165,13 +197,14 @@ const GeographyRenderer: React.FC<RendererProps> = React.memo(
             <Geography
               key={properties.UNIQUE_KEY}
               geography={geo}
-              data-tooltip-id="country-tooltip"
-              onMouseEnter={() => onHover(properties.name || '', (index + 1).toString())}
-              onMouseLeave={onLeave}
+              {...countryHandlers(countryCode, highlight, onHover, onSelect)}
               // the hover state and the fill's entrance live in index.css
               // under "MAP"; the country's rank colour reaches them through
               // this property
-              className={classNames('map-geography', { 'map-geography--ranked': highlight })}
+              className={classNames('map-geography', {
+                'map-geography--ranked': highlight,
+                'map-geography--selected': highlight && countryCode === selectedCode,
+              })}
               style={
                 {
                   '--map-geography-fill': getColorByIndex(countryCode),
@@ -193,8 +226,9 @@ GeographyRenderer.displayName = 'GeographyRenderer';
 interface RankBadgesProps {
   countryCodes: string[];
   getColorByIndex: (code: string) => string;
-  onHover: (name: string, rank: string) => void;
-  onLeave: () => void;
+  selectedCode: string | null;
+  onHover: (code: string | null) => void;
+  onSelect: (code: string | null) => void;
   only: (code: string) => boolean;
 }
 
@@ -204,7 +238,7 @@ interface RankBadgesProps {
  * Badges hold their size on screen as the map zooms (index.css, "MAP").
  */
 const RankBadges: React.FC<RankBadgesProps> = React.memo(
-  ({ countryCodes, getColorByIndex, onHover, onLeave, only }) => {
+  ({ countryCodes, getColorByIndex, selectedCode, onHover, onSelect, only }) => {
     const points = getLabelPoints();
     // drawn lowest rank first, so where badges overlap the higher rank is on top
     const ranked = countryCodes
@@ -221,10 +255,11 @@ const RankBadges: React.FC<RankBadgesProps> = React.memo(
             <Marker
               key={code}
               coordinates={point!.at}
-              data-tooltip-id="country-tooltip"
-              onMouseEnter={() => onHover(point!.name, rank.toString())}
-              onMouseLeave={onLeave}
-              className="map-badge"
+              data-map-anchor={code}
+              {...countryHandlers(code, true, onHover, onSelect)}
+              className={classNames('map-badge', {
+                'map-badge--selected': code === selectedCode,
+              })}
             >
               <g className="map-badge__scale">
                 <g className="map-badge__enter" style={staggerStyle(index)}>
@@ -256,8 +291,10 @@ const MapContent: React.FC<MapContentProps> = ({
   countryCodes,
   isHighlighted,
   getColorByIndex,
+  selectedCode,
   onHover,
-  onLeave,
+  onSelect,
+  onMove,
 }) => {
   const mapRef = React.useRef<HTMLDivElement>(null);
   // the box the map is drawn into, measured before the first paint so the map
@@ -266,9 +303,13 @@ const MapContent: React.FC<MapContentProps> = ({
 
   // the zoom level goes straight to CSS, which scales the badges back down, so
   // zooming never re-renders the map
-  const handleMove = React.useCallback(({ zoom }: { zoom?: number }) => {
-    if (zoom) mapRef.current?.style.setProperty('--map-zoom', String(zoom));
-  }, []);
+  const handleMove = React.useCallback(
+    ({ zoom }: { zoom?: number }) => {
+      if (zoom) mapRef.current?.style.setProperty('--map-zoom', String(zoom));
+      onMove();
+    },
+    [onMove],
+  );
 
   // as does the scale the map is drawn at, which keeps a badge the same size
   // on a phone and a wide screen
@@ -302,12 +343,15 @@ const MapContent: React.FC<MapContentProps> = ({
     [rankingKey, height],
   );
 
-  const sharedProps = { countryCodes, isHighlighted, getColorByIndex, onHover, onLeave };
-  const badgeProps = { countryCodes, getColorByIndex, onHover, onLeave };
+  const badgeProps = { countryCodes, getColorByIndex, selectedCode, onHover, onSelect };
+  const sharedProps = { ...badgeProps, isHighlighted };
 
   return (
     <div
       ref={mapRef}
+      // a tap or click that reaches the map itself (the sea, the frame)
+      // closes the open label
+      onClick={() => onSelect(null)}
       className="map-heat relative w-full h-[65vh] sm:h-[min(70vh,48vw)] rounded-lg overflow-hidden shadow-lg ring-1"
       style={
         {

@@ -1,4 +1,4 @@
-import pako from 'pako';
+import { deflate, inflate } from 'pako';
 
 import { CountryContestant } from '../../../data/CountryContestant';
 import { logger } from '../../../utilities/logger';
@@ -124,7 +124,7 @@ export const compressFullState = (state: SortState): Uint8Array | null => {
     };
 
     const jsonString = JSON.stringify(encoded, jsonReplacer);
-    const compressed = pako.deflate(jsonString);
+    const compressed = deflate(jsonString);
     return compressed;
   } catch (e) {
     logger.error('error compressing full state:', e);
@@ -140,7 +140,7 @@ export const compressFullState = (state: SortState): Uint8Array | null => {
 export const decompressFullState = (compressedData: Uint8Array): SortState | null => {
   if (!compressedData || compressedData.length === 0) return null;
   try {
-    const jsonString = pako.inflate(compressedData, { to: 'string' });
+    const jsonString = inflate(compressedData, { toText: true });
     const encoded = JSON.parse(jsonString, jsonReviver) as EncodedState;
 
     const allItems = Object.freeze(encoded.allItems || []);

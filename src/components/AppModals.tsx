@@ -8,7 +8,6 @@ import AuthModal from './modals/auth/AuthModal';
 import EmptyRankingModal from './modals/EmptyRankingModal';
 import JoinGroupModal from './modals/groups/JoinGroupModal';
 import { useModalController } from './modals/ModalControllerContext';
-import SorterModal from './ranking/SorterModal';
 
 // lazy load the modal components to reduce initial bundle size
 const LazyMainModal = React.lazy(() => import('./modals/MainModal'));
@@ -19,6 +18,11 @@ const LazySongModal = React.lazy(() => import('./modals/LyricsModal'));
 const LazyQuizModal = React.lazy(() => import('./modals/quiz/QuizModal'));
 const LazyJoyrideTour = React.lazy(() => import('../tour/JoyrideTour'));
 const LazyJoyrideTourSort = React.lazy(() => import('../tour/JoyrideTourSort'));
+
+// the sorter (and pako, which only it uses) stays out of the main bundle. It's
+// fetched once the page goes idle, so the first open still animates in at once.
+const loadSorterModal = () => import('./ranking/SorterModal');
+const LazySorterModal = React.lazy(loadSorterModal);
 
 interface AppModalsProps {
   // App-owned URL-writer arming counter, bumped by the tour modals on edits.
@@ -63,12 +67,30 @@ const AppModals: React.FC<AppModalsProps> = ({ setRefreshUrl }) => {
   // past the point where quizModalOpen flips false. Latching this on the first
   // open mirrors the hasRendered gate the useModal-backed modals use.
   const [quizHasRendered, setQuizHasRendered] = useState(false);
+  // same latch for the sorter, which keeps its session between opens
+  const [sorterHasRendered, setSorterHasRendered] = useState(false);
 
   useEffect(() => {
     if (quizModalOpen) {
       setQuizHasRendered(true);
     }
   }, [quizModalOpen]);
+
+  useEffect(() => {
+    if (isSorterModalOpen) {
+      setSorterHasRendered(true);
+    }
+  }, [isSorterModalOpen]);
+
+  useEffect(() => {
+    const prefetch = () => void loadSorterModal();
+    if (typeof window.requestIdleCallback === 'function') {
+      const id = window.requestIdleCallback(prefetch, { timeout: 4000 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const id = window.setTimeout(prefetch, 2000);
+    return () => window.clearTimeout(id);
+  }, []);
 
   return (
     <>
@@ -162,12 +184,15 @@ const AppModals: React.FC<AppModalsProps> = ({ setRefreshUrl }) => {
         </Suspense>
       )}
 
-      {/* Include the sorter modal */}
-      <SorterModal
-        isOpen={isSorterModalOpen}
-        onClose={closeSorterModal}
-        initialItems={getItemsToSort()}
-      />
+      {(isSorterModalOpen || sorterHasRendered) && (
+        <Suspense fallback={<div />}>
+          <LazySorterModal
+            isOpen={isSorterModalOpen}
+            onClose={closeSorterModal}
+            initialItems={getItemsToSort()}
+          />
+        </Suspense>
+      )}
 
       <AuthModal
         isOpen={authModalOpen}

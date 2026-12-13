@@ -1,4 +1,4 @@
-import pako from 'pako';
+import { deflate } from 'pako';
 import { describe, it, expect } from 'vitest';
 
 import { compressFullState, decompressFullState } from './sorterStateCodec';
@@ -75,7 +75,7 @@ describe('a stored sorter state that cannot be read back', () => {
 
   it('restores what it can from a state stored without its optional parts', () => {
     const items = Array.from({ length: 3 }, (_, i) => make(`C${i}`));
-    const stored = pako.deflate(
+    const stored = deflate(
       JSON.stringify({
         action: 'init',
         isComplete: false,

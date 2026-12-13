@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import Papa from 'papaparse';
 
 import { asiaOnlyCountries, countries, escCountries } from './Countries';
+import { supportedYears } from './Contestants';
 import { convertRankingsStrToArray } from '../utilities/UrlUtil';
 
 const root = join(__dirname, '..', '..');
@@ -96,5 +97,41 @@ describe('lyrics files', () => {
 
   it('holds at most one lyrics row per Asia entry', () => {
     expect(duplicates(asiaLyrics.map((row) => row.id!))).toEqual([]);
+  });
+});
+
+describe('contest info', () => {
+  const rows = readCsv('contestInfo.csv');
+  const keys = countries.map((c) => c.key);
+
+  it('has one row for every year of the traditional contest', () => {
+    const years = rows.map((r) => r.year);
+    expect(duplicates(years)).toEqual([]);
+    expect(supportedYears.filter((y) => !years.includes(y))).toEqual([]);
+  });
+
+  it('names a known host country and city for every year', () => {
+    expect(rows.filter((r) => !keys.includes(r.host_country_id ?? '')).map((r) => r.year)).toEqual(
+      [],
+    );
+    expect(rows.filter((r) => !r.host_city).map((r) => r.year)).toEqual([]);
+  });
+
+  it('names a known country for every contest hosted on behalf of another', () => {
+    const behalf = rows.filter((r) => r.on_behalf_of);
+    expect(behalf.filter((r) => !keys.includes(r.on_behalf_of!))).toEqual([]);
+  });
+
+  it('writes every date as an ISO date in its own year', () => {
+    const bad = rows.flatMap((r) =>
+      ['sf1_date', 'sf2_date', 'final_date']
+        .map((col) => r[col])
+        .filter((d) => d && !new RegExp(`^${r.year}-\\d{2}-\\d{2}$`).test(d)),
+    );
+    expect(bad).toEqual([]);
+  });
+
+  it('marks only known statuses', () => {
+    expect(rows.filter((r) => !['held', 'cancelled'].includes(r.status ?? ''))).toEqual([]);
   });
 });

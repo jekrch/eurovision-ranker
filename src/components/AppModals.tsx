@@ -13,6 +13,7 @@ import { useModalController } from './modals/ModalControllerContext';
 const LazyMainModal = React.lazy(() => import('./modals/MainModal'));
 const LazyNameModal = React.lazy(() => import('./modals/NameModal'));
 const LazyMapModal = React.lazy(() => import('./modals/MapModal'));
+const LazyContestInfoModal = React.lazy(() => import('./modals/contestInfo/ContestInfoModal'));
 const LazyConfigModal = React.lazy(() => import('./modals/config/ConfigModal'));
 const LazySongModal = React.lazy(() => import('./modals/LyricsModal'));
 const LazyQuizModal = React.lazy(() => import('./modals/quiz/QuizModal'));
@@ -47,6 +48,10 @@ const AppModals: React.FC<AppModalsProps> = ({ setRefreshUrl }) => {
     openConfigModalWithTab,
     openLoginModal,
     selectedCountryContestant,
+    songOrigin,
+    songExit,
+    backFromSong,
+    closeSongModal,
     isSorterModalOpen,
     closeSorterModal,
     openSorterModal,
@@ -116,7 +121,9 @@ const AppModals: React.FC<AppModalsProps> = ({ setRefreshUrl }) => {
           <LazySongModal
             isOpen={modalState.song.isOpen}
             countryContestant={selectedCountryContestant}
-            onClose={() => closeModal('song')}
+            onClose={closeSongModal}
+            back={songOrigin ? { label: songOrigin.label, onBack: backFromSong } : undefined}
+            exit={songExit}
           />
         )}
       </Suspense>
@@ -142,7 +149,21 @@ const AppModals: React.FC<AppModalsProps> = ({ setRefreshUrl }) => {
 
       {(modalState.map.isOpen || modalState.map.hasRendered) && (
         <Suspense fallback={<div />}>
-          <LazyMapModal isOpen={modalState.map.isOpen} onClose={() => closeModal('map')} />
+          <LazyMapModal
+            isOpen={modalState.map.isOpen}
+            onClose={() => closeModal('map')}
+            covered={modalState.song.isOpen && songOrigin?.modal === 'map'}
+          />
+        </Suspense>
+      )}
+
+      {(modalState.contestInfo.isOpen || modalState.contestInfo.hasRendered) && (
+        <Suspense fallback={<div />}>
+          <LazyContestInfoModal
+            isOpen={modalState.contestInfo.isOpen}
+            onClose={() => closeModal('contestInfo')}
+            covered={modalState.song.isOpen && songOrigin?.modal === 'contestInfo'}
+          />
         </Suspense>
       )}
 

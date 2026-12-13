@@ -4,6 +4,16 @@ import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react';
 import classNames from 'classnames';
 import React, { useEffect, useState } from 'react';
 
+import { LazyLoadedFlag } from './LazyFlag';
+
+/** Extra context shown after an option, e.g. a year's host city and flag. */
+export type DropdownOptionDetail = {
+  label: string;
+  flagCode?: string;
+  /** a short muted tag after the label ('cancelled') */
+  note?: string;
+};
+
 type DropdownProps = {
   className?: string;
   menuClassName?: string;
@@ -14,6 +24,8 @@ type DropdownProps = {
   showSearch?: boolean;
   openUpwards?: boolean;
   mini?: boolean;
+  /** Detail for an option; the search matches it as well as the option. */
+  getOptionDetail?: (option: string) => DropdownOptionDetail | undefined;
 };
 
 type SearchFieldProps = {
@@ -190,6 +202,29 @@ const MenuPanel: React.FC<MenuPanelProps> = ({ open, openUpwards, children }) =>
   );
 };
 
+/**
+ * The muted second half of an option row. It arrives after the menu can
+ * already be open (the details load on their own), so it fades in rather than
+ * appearing in one frame.
+ */
+const OptionDetail: React.FC<{ detail?: DropdownOptionDetail }> = ({ detail }) => {
+  if (!detail) return null;
+  return (
+    <span className="fade-in-animation ml-auto flex min-w-0 items-center gap-1.5 pl-2 text-(--er-text-muted)">
+      {detail.flagCode && (
+        <LazyLoadedFlag
+          code={detail.flagCode}
+          className="h-[0.7rem] w-[1.05rem] shrink-0 rounded-[2px] object-cover opacity-80"
+        />
+      )}
+      <span className="truncate">{detail.label}</span>
+      {detail.note && (
+        <span className="shrink-0 text-2xs text-(--er-text-subtle)">{detail.note}</span>
+      )}
+    </span>
+  );
+};
+
 const Dropdown: React.FC<DropdownProps> = ({
   value,
   onChange,
@@ -200,12 +235,17 @@ const Dropdown: React.FC<DropdownProps> = ({
   buttonClassName,
   openUpwards,
   mini,
+  getOptionDetail,
 }) => {
   const [filter, setFilter] = useState('');
 
-  const filteredOptions = options.filter((option) =>
-    filter?.length ? option.toLowerCase().includes(filter.toLowerCase()) : true,
-  );
+  const query = filter.trim().toLowerCase();
+  const filteredOptions = options.filter((option) => {
+    if (!query) return true;
+    if (option.toLowerCase().includes(query)) return true;
+    const detail = getOptionDetail?.(option);
+    return !!detail && `${detail.label} ${detail.note ?? ''}`.toLowerCase().includes(query);
+  });
 
   return (
     <Menu as="div" className={classNames('relative inline-block text-left z-40', className)}>
@@ -278,7 +318,10 @@ const Dropdown: React.FC<DropdownProps> = ({
                           )}
                         />
                       )}
-                      <span className="truncate">{option}</span>
+                      <span className={classNames('truncate', getOptionDetail && 'shrink-0')}>
+                        {option}
+                      </span>
+                      <OptionDetail detail={getOptionDetail?.(option)} />
                     </button>
                   )}
                 </MenuItem>

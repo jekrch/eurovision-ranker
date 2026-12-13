@@ -24,6 +24,8 @@ const LazyMapContent = React.lazy(() => import('./MapContent'));
 interface MapModalProps {
   isOpen: boolean;
   onClose: () => void;
+  /** song details are open over the map */
+  covered?: boolean;
 }
 
 const MODE_OPTIONS: { value: MapMode; label: string }[] = [
@@ -40,7 +42,7 @@ const LegendBar: React.FC<{ background: string }> = ({ background }) => (
  * Modal displaying a heat map of the users ranking.
  * Opened from the ranked items header menu
  */
-const MapModal: React.FC<MapModalProps> = ({ isOpen, onClose }) => {
+const MapModal: React.FC<MapModalProps> = ({ isOpen, onClose, covered = false }) => {
   const rankedItems = useAppSelector(selectActiveRankedItems);
   const { openSongModalWithData } = useModalController();
   // a country under the mouse, and one tapped or clicked: its card stays open
@@ -104,14 +106,11 @@ const MapModal: React.FC<MapModalProps> = ({ isOpen, onClose }) => {
     }
   }, [isOpen]);
 
-  // the song details open in their own modal, which this one would cover, so
-  // the map steps aside for them
+  // the song details open over the map, which steps aside for them and keeps
+  // its pinned card, so the details' back button finds it as it was
   const openDetails = useCallback(
-    (item: CountryContestant) => {
-      onClose();
-      openSongModalWithData(item);
-    },
-    [onClose, openSongModalWithData],
+    (item: CountryContestant) => openSongModalWithData(item, { modal: 'map', label: 'Heat map' }),
+    [openSongModalWithData],
   );
 
   // the card shows what the mouse is over, or else what was tapped; only a
@@ -151,6 +150,7 @@ const MapModal: React.FC<MapModalProps> = ({ isOpen, onClose }) => {
       closeBtnClassName="top-1! right-2!"
       isOpen={isOpen}
       onClose={onClose}
+      covered={covered}
     >
       <div className="-mt-3 mb-3">
         <div className="w-full text-sm font-semibold text-center text-(--er-text-primary)">

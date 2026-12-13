@@ -49,11 +49,7 @@ describe('SongLyricsTab', () => {
 
     // A whitespace-only row collapses to nothing, so the gap needs a
     // non-breaking space to hold a line's height.
-    expect(rows.map((row) => row.textContent)).toEqual([
-      'end of verse',
-      ' ',
-      'start of chorus',
-    ]);
+    expect(rows.map((row) => row.textContent)).toEqual(['end of verse', ' ', 'start of chorus']);
   });
 
   it('lists multiple composers and lyricists separated by commas', () => {

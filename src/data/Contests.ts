@@ -35,6 +35,12 @@ export interface ContestDef {
   /** Vote file for a year, or null when the contest has no vote data. */
   voteFile: (year: string) => string | null;
   lyricsFile: string | null;
+  /**
+   * Per-year fact sheet (host, venue, dates, presenters), or null when the
+   * contest has none. Without one, the contest sheet and the host cities in
+   * the year picker are left out.
+   */
+  infoFile: string | null;
   features: ContestFeatures;
 }
 
@@ -53,6 +59,7 @@ export const contests: Record<ContestId, ContestDef> = {
       year === escDefaultYear ? ['mainCurrent.csv'] : ['main.csv', 'mainCurrent.csv'],
     voteFile: (year) => (year === escDefaultYear ? 'votesCurrent.csv' : 'votes.csv'),
     lyricsFile: 'lyrics.csv',
+    infoFile: 'contestInfo.csv',
     features: { globalMode: true, quiz: true, lyrics: true, votes: true, map: true },
   },
   asia: {
@@ -66,6 +73,7 @@ export const contests: Record<ContestId, ContestDef> = {
     // and turn on the votes feature.
     voteFile: () => null,
     lyricsFile: 'lyricsAsia.csv',
+    infoFile: null,
     features: { globalMode: false, quiz: false, lyrics: true, votes: false, map: false },
   },
 };

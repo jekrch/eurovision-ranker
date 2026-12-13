@@ -13,6 +13,7 @@ import {
   faSort,
   faPlay,
   faCircleQuestion,
+  faCircleInfo,
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import classNames from 'classnames';
@@ -39,6 +40,10 @@ const MENU_LEAVE_MS = 100;
 
 interface RankedHeaderMenuProps {
   onMapClick?: () => void;
+  /** opens the contest sheet for the ranking's year; no item without it */
+  onContestInfoClick?: () => void;
+  /** names the contest year in that item, e.g. "Eurovision 2019" */
+  contestInfoLabel?: string;
   openNameModal: () => void;
   openConfig: (tab: string) => void;
   openSorterModal: () => void;
@@ -183,6 +188,15 @@ const RankedHeaderMenu: React.FC<RankedHeaderMenuProps> = (props: RankedHeaderMe
               icon={faCircleQuestion}
               text="Quiz"
               onClick={props.openQuizModal}
+              afterClick={close}
+            />
+          )}
+
+          {props.onContestInfoClick && (
+            <MenuItem
+              icon={faCircleInfo}
+              text={`About ${props.contestInfoLabel ?? 'this contest'}`}
+              onClick={props.onContestInfoClick}
               afterClick={close}
             />
           )}

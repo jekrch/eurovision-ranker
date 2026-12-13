@@ -1,24 +1,34 @@
-import { faSort, faShareNodes } from '@fortawesome/free-solid-svg-icons';
+import { faCircleInfo, faSort, faShareNodes } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import classNames from 'classnames';
 import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import Ripples from 'react-ripples';
 
 import RankedHeaderMenu from './RankedHeaderMenu';
-import { contestYearOptions, contests, formatContestYear } from '../../data/Contests';
+import {
+  ContestYearOption,
+  contestYearOptions,
+  contests,
+  formatContestYear,
+} from '../../data/Contests';
 import { CountryContestant } from '../../data/CountryContestant';
 import { useAppDispatch, useAppSelector } from '../../hooks/stateHooks';
-import { useRankingDirty } from '../../hooks/useRankingDirty';
+import { useAllContestInfo, useYearOptionDetails } from '../../hooks/useContestInfo';
+import { useHasUnsavedRanking, useRankingDirty } from '../../hooks/useRankingDirty';
 import { selectActiveRankedItems } from '../../redux/rankingSelectors';
 import { setActiveCategory, setContest, setShowTotalRank, setYear } from '../../redux/rootSlice';
 import { AppDispatch, AppState } from '../../redux/store';
 import Dropdown from '../Dropdown';
+import GlobalConfirmationModal from '../modals/GlobalConfirmationModal';
 
 const yearOptions = contestYearOptions();
 const yearOptionLabels = yearOptions.map((o) => o.label);
 
 interface IRankedItemsHeaderProps {
   setMapModalShow: () => void;
+  /** Opens the contest sheet; without it (or for a contest with no info) there's no button. */
+  openContestInfo?: () => void;
   openNameModal: () => void;
   openConfig: (tab: string) => void;
   generateYoutubePlaylistUrl: (rankedItems: CountryContestant[]) => string;
@@ -27,8 +37,36 @@ interface IRankedItemsHeaderProps {
   openQuizModal: () => void;
 }
 
+/**
+ * The small "i" beside the year that opens its contest sheet. It pops in, so
+ * it doesn't appear in one frame when switching to a contest that has one.
+ */
+const ContestInfoButton: React.FC<{ onClick: () => void; label: string; className?: string }> = ({
+  onClick,
+  label,
+  className = 'size-7',
+}) => (
+  <button
+    type="button"
+    onClick={onClick}
+    aria-label={`About ${label}`}
+    title={`About ${label}`}
+    data-umami-event="Contest info button"
+    className={classNames(
+      'pop-in-animation inline-grid shrink-0 place-items-center rounded-full align-middle',
+      'text-(--er-text-subtle) transition-colors duration-150 motion-reduce:transition-none',
+      'hover:bg-white/10 hover:text-(--er-text-secondary)',
+      'focus:outline-hidden focus-visible:ring-2 focus-visible:ring-(--er-focus-ring)',
+      className,
+    )}
+  >
+    <FontAwesomeIcon icon={faCircleInfo} className="text-sm" />
+  </button>
+);
+
 const RankedItemsHeader: React.FC<IRankedItemsHeaderProps> = ({
   setMapModalShow,
+  openContestInfo,
   generateYoutubePlaylistUrl,
   openNameModal,
   openConfig,
@@ -50,6 +88,7 @@ const RankedItemsHeader: React.FC<IRankedItemsHeaderProps> = ({
   const currentRankingId = useAppSelector((state: AppState) => state.auth.currentRankingId);
   const user = useAppSelector((state: AppState) => state.auth.user);
   const { isDirty } = useRankingDirty();
+  const hasUnsavedRanking = useHasUnsavedRanking();
   const [activeTab, setActiveTab] = useState(0);
 
   // Show a subtle attribution while a ranking loaded by id is still pristine.
@@ -81,16 +120,42 @@ const RankedItemsHeader: React.FC<IRankedItemsHeaderProps> = ({
 
   const titleYear = formatContestYear(contest, year);
 
+  const hasContestInfo = !!openContestInfo && !!contests[contest].infoFile && !globalSearch;
+  const contestInfoLabel = `${contests[contest].label} ${year}`;
+  // host cities in the year picker, loaded once the page is idle
+  const yearOptionDetail = useYearOptionDetails(yearOptions, showUnranked);
+  // the host city, for the year title's tooltip
+  const contestYearInfo = useAllContestInfo(hasContestInfo && !showUnranked, true)[contest]?.get(
+    year,
+  );
+  const contestInfoTitle = contestYearInfo?.hostCity
+    ? `About ${contestInfoLabel} · ${contestYearInfo.hostCity}`
+    : `About ${contestInfoLabel}`;
+
   // picking another contest's year switches contest first (which resets the
   // year to that contest's default), then lands on the year that was picked
-  const selectContestYear = (label: string) => {
-    const option = yearOptions.find((o) => o.label === label);
-    if (!option) return;
+  const switchTo = (option: ContestYearOption) => {
     if (option.contest !== contest) {
       dispatch(setContest(option.contest));
       if (option.year !== contests[option.contest].defaultYear) dispatch(setYear(option.year));
     } else if (option.year !== year) {
       dispatch(setYear(option.year));
+    }
+  };
+
+  // moving an unsaved ranking to another year asks first
+  // the year waiting on the answer is kept after the dialog closes, so its
+  // message doesn't empty while it fades out
+  const [pendingSwitch, setPendingSwitch] = useState<ContestYearOption | null>(null);
+  const [confirmingSwitch, setConfirmingSwitch] = useState(false);
+  const selectContestYear = (label: string) => {
+    const option = yearOptions.find((o) => o.label === label);
+    if (!option || (option.contest === contest && option.year === year)) return;
+    if (hasUnsavedRanking) {
+      setPendingSwitch(option);
+      setConfirmingSwitch(true);
+    } else {
+      switchTo(option);
     }
   };
 
@@ -102,7 +167,9 @@ const RankedItemsHeader: React.FC<IRankedItemsHeaderProps> = ({
       )}
     >
       {showUnranked ? (
-        <div className="w-full m-auto flex items-center justify-center">
+        <div className="relative w-full m-auto flex items-center justify-center">
+          {/* the picker stays centred in the bar; the info button is pinned to
+              the bar's right edge rather than sitting beside it */}
           <Dropdown
             className="tour-step-1 min-w-[5em] w-auto"
             buttonClassName="h-[1.8em]!"
@@ -110,7 +177,16 @@ const RankedItemsHeader: React.FC<IRankedItemsHeaderProps> = ({
             onChange={selectContestYear}
             options={yearOptionLabels}
             showSearch={true}
+            getOptionDetail={yearOptionDetail}
           />
+          {hasContestInfo && (
+            <ContestInfoButton
+              key={`${contest}-info`}
+              onClick={openContestInfo!}
+              label={contestInfoLabel}
+              className="absolute right-1 top-1/2 -translate-y-1/2 size-7"
+            />
+          )}
         </div>
       ) : (
         // ---- main container for header content ----
@@ -146,11 +222,37 @@ const RankedItemsHeader: React.FC<IRankedItemsHeaderProps> = ({
           <div className="justify-center text-center grow mx-2">
             {' '}
             {/* Use grow to take available space, mx-2 for spacing */}
-            <div>
-              {!globalSearch ? titleYear : null}
+            <div className="flex min-w-0 items-center justify-center">
+              {hasContestInfo ? (
+                // the year is the way into its contest sheet: it reads as the
+                // title, with a small info mark that says it can be opened, and
+                // stays on the title's own line
+                <button
+                  key={`${contest}-title`}
+                  type="button"
+                  onClick={openContestInfo}
+                  aria-label={`About ${contestInfoLabel}`}
+                  title={contestInfoTitle}
+                  data-umami-event="Contest info title"
+                  className={classNames(
+                    'group -my-0.5 inline-flex shrink-0 items-center gap-1 rounded-md px-1.5 py-0.5',
+                    'transition-colors duration-150 motion-reduce:transition-none',
+                    'hover:bg-white/10 hover:text-(--er-text-primary)',
+                    'focus:outline-hidden focus-visible:ring-2 focus-visible:ring-(--er-focus-ring)',
+                  )}
+                >
+                  {titleYear}
+                  <FontAwesomeIcon
+                    icon={faCircleInfo}
+                    className="pop-in-animation text-xs opacity-55 transition-opacity duration-150 group-hover:opacity-100"
+                  />
+                </button>
+              ) : (
+                !globalSearch && <span className="shrink-0">{titleYear}</span>
+              )}
               {name && (
-                <span className="font-bold text-(--er-text-tertiary) text-md">
-                  {!globalSearch ? ` · ` : ``}
+                <span className="truncate font-bold text-(--er-text-tertiary) text-md">
+                  {!globalSearch ? '\u00a0· ' : ''}
                   {name}
                 </span>
               )}
@@ -178,12 +280,26 @@ const RankedItemsHeader: React.FC<IRankedItemsHeaderProps> = ({
             openNameModal={openNameModal}
             openConfig={openConfig}
             onMapClick={setMapModalShow}
+            onContestInfoClick={hasContestInfo ? openContestInfo : undefined}
+            contestInfoLabel={contestInfoLabel}
             openSorterModal={openSorterModal} // This is still needed for the menu item
             openQuizModal={openQuizModal}
             generateYoutubePlaylistUrl={() => generateYoutubePlaylistUrl(rankedItems)}
           />
           {/* ---- End Right Side Menu Button ---- */}
         </div>
+      )}
+
+      {/* portaled, so no transformed ancestor in the ranked column can
+          trap the fixed-position dialog */}
+      {createPortal(
+        <GlobalConfirmationModal
+          isOpen={confirmingSwitch}
+          onClose={() => setConfirmingSwitch(false)}
+          onConfirm={() => pendingSwitch && switchTo(pendingSwitch)}
+          message={`Your ${titleYear} ranking isn't saved. Switch to ${pendingSwitch?.label ?? ''} anyway?`}
+        />,
+        document.body,
       )}
 
       {/* ... rest of the component (tabs) ... */}

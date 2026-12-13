@@ -170,3 +170,81 @@ describe('a modal with a decorative backdrop', () => {
     expect(screen.getByTestId('confetti')).toBeTruthy();
   });
 });
+
+describe('a modal with another opened over it', () => {
+  it('stays open when the page or the modal over it is clicked', () => {
+    const { onClose } = open({ covered: true });
+
+    fireEvent.mouseDown(document.body);
+
+    expect(onClose).not.toHaveBeenCalled();
+  });
+
+  it('steps aside, out of reach', () => {
+    open({ covered: true });
+
+    const panel = document.querySelector('[data-modal-content]')!;
+    expect(panel.className).toContain('opacity-0');
+    expect(panel.className).toContain('pointer-events-none');
+    expect(panel.hasAttribute('inert')).toBe(true);
+  });
+
+  it('comes back when uncovered', () => {
+    const { rerender, onClose } = open({ covered: true });
+    rerender(
+      <Modal isOpen onClose={onClose} covered={false}>
+        <p>modal body</p>
+      </Modal>,
+    );
+
+    const panel = document.querySelector('[data-modal-content]')!;
+    expect(panel.className).toContain('opacity-100');
+    expect(panel.hasAttribute('inert')).toBe(false);
+  });
+});
+
+describe('a stacked modal', () => {
+  it('layers over the modal underneath without a second backdrop', () => {
+    open({ stacked: true });
+
+    const overlay = document.querySelector('[data-modal-content]')!.parentElement!;
+    expect(overlay.className).toContain('z-[60]');
+    expect(overlay.className).not.toContain('backdrop-blur');
+  });
+
+  it('slides back out to the right when going back', () => {
+    const onClose = vi.fn();
+    const { rerender } = render(
+      <Modal isOpen stacked exit="back" onClose={onClose}>
+        <p>modal body</p>
+      </Modal>,
+    );
+    settle();
+    rerender(
+      <Modal isOpen={false} stacked exit="back" onClose={onClose}>
+        <p>modal body</p>
+      </Modal>,
+    );
+
+    expect(document.querySelector('[data-modal-content]')!.className).toContain('translate-x-8');
+  });
+
+  it('sinks away like any modal when dismissed', () => {
+    const onClose = vi.fn();
+    const { rerender } = render(
+      <Modal isOpen stacked exit="dismiss" onClose={onClose}>
+        <p>modal body</p>
+      </Modal>,
+    );
+    settle();
+    rerender(
+      <Modal isOpen={false} stacked exit="dismiss" onClose={onClose}>
+        <p>modal body</p>
+      </Modal>,
+    );
+
+    const className = document.querySelector('[data-modal-content]')!.className;
+    expect(className).toContain('translate-y-4');
+    expect(className).not.toContain('translate-x-8');
+  });
+});

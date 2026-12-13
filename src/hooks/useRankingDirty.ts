@@ -57,3 +57,13 @@ export function useRankingDirty(): RankingDirtyState {
 
   return { currentRankingId, rankingParams, currentSignature, isDirty, isEmpty };
 }
+
+/**
+ * There's a ranking on screen that would be lost by moving it to another year
+ * or contest: it has entries, and it isn't saved (or has changed since it was
+ * saved or loaded).
+ */
+export function useHasUnsavedRanking(): boolean {
+  const { isDirty, isEmpty } = useRankingDirty();
+  return isDirty && !isEmpty;
+}

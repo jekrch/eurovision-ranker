@@ -55,3 +55,12 @@ export function fetchLyricsCsv(contest: ContestId = DEFAULT_CONTEST): Promise<st
   const file = contests[contest].lyricsFile;
   return file ? getFileContents(file) : Promise.resolve('');
 }
+
+/**
+ * Contest info CSV (one row per year) for a contest. Resolves to an empty
+ * string when the contest has none.
+ */
+export function fetchContestInfoCsv(contest: ContestId = DEFAULT_CONTEST): Promise<string> {
+  const file = contests[contest].infoFile;
+  return file ? getFileContents(file) : Promise.resolve('');
+}

@@ -410,6 +410,115 @@
   animation-delay: calc(var(--er-stagger-index, 0) * var(--er-stagger-step) * 1.5);
 }
 
+/* CONTENT SWAP (see SlideSwap)
+   One piece of content giving way to the next, like stepping between contest
+   years. It's a shared-axis move: both pieces travel the same way, but they
+   never show at full strength together. The old one fades out within the
+   first ~120ms while it starts to slide; the new one starts fading in just
+   before that ends (so there's never an empty frame) and finishes sliding
+   into place. Sliding and fading are separate animations so
+   each gets its own timing; only transform and opacity change. The distance
+   is a variable so a small title can travel less than a page. */
+:root {
+  --er-swap-distance: 28px;
+  --er-swap-slide-duration: 360ms;
+  --er-swap-slide-delay: 30ms;
+  --er-swap-fade-in-duration: 230ms;
+  --er-swap-fade-in-delay: 80ms;
+  --er-swap-leave-duration: 220ms;
+  --er-swap-fade-out-duration: 120ms;
+  /* settles softly without the long expo tail, so the visible part of the
+     slide still reads as motion */
+  --er-swap-slide-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --er-swap-leave-ease: cubic-bezier(0.4, 0, 1, 1);
+}
+
+@keyframes swapSlideInForward {
+  from {
+    transform: translateX(var(--er-swap-distance));
+  }
+}
+
+@keyframes swapSlideInBackward {
+  from {
+    transform: translateX(calc(var(--er-swap-distance) * -1));
+  }
+}
+
+@keyframes swapSlideOutForward {
+  to {
+    transform: translateX(calc(var(--er-swap-distance) * -0.5));
+  }
+}
+
+@keyframes swapSlideOutBackward {
+  to {
+    transform: translateX(calc(var(--er-swap-distance) * 0.5));
+  }
+}
+
+@keyframes swapFadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes swapFadeOut {
+  to {
+    opacity: 0;
+  }
+}
+
+.swap-enter-forward {
+  animation:
+    swapSlideInForward var(--er-swap-slide-duration) var(--er-swap-slide-ease)
+      var(--er-swap-slide-delay) backwards,
+    swapFadeIn var(--er-swap-fade-in-duration) ease-out var(--er-swap-fade-in-delay) backwards;
+}
+
+.swap-enter-backward {
+  animation:
+    swapSlideInBackward var(--er-swap-slide-duration) var(--er-swap-slide-ease)
+      var(--er-swap-slide-delay) backwards,
+    swapFadeIn var(--er-swap-fade-in-duration) ease-out var(--er-swap-fade-in-delay) backwards;
+}
+
+.swap-enter-none {
+  animation: swapFadeIn var(--er-swap-fade-in-duration) ease-out var(--er-swap-fade-in-delay)
+    backwards;
+}
+
+.swap-leave-forward {
+  animation:
+    swapSlideOutForward var(--er-swap-leave-duration) var(--er-swap-leave-ease) forwards,
+    swapFadeOut var(--er-swap-fade-out-duration) linear forwards;
+}
+
+.swap-leave-backward {
+  animation:
+    swapSlideOutBackward var(--er-swap-leave-duration) var(--er-swap-leave-ease) forwards,
+    swapFadeOut var(--er-swap-fade-out-duration) linear forwards;
+}
+
+.swap-leave-none {
+  animation: swapFadeOut var(--er-swap-fade-out-duration) linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* without motion the new content simply fades up, and the old just goes */
+  .swap-enter-forward,
+  .swap-enter-backward,
+  .swap-enter-none {
+    animation: swapFadeIn 120ms linear backwards;
+  }
+
+  .swap-leave-forward,
+  .swap-leave-backward,
+  .swap-leave-none {
+    display: none;
+  }
+}
+
 /* the tab strip's underline (see TabBar). It travels by transform; the width is
    a real width rather than a scale, so that the line lands exactly as wide as it
    was measured to be, and it's transitioned alongside the travel - one 2px bar

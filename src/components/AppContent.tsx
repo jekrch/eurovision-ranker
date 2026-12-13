@@ -204,6 +204,7 @@ const AppContent: React.FC<AppContentProps> = ({
                   setRunSortTour={() => openModal('sortTour')}
                   openNameModal={() => openModal('name')}
                   openMapModal={() => openModal('map')}
+                  openContestInfo={() => openModal('contestInfo')}
                   openSorterModal={openSorterModal}
                   openAuthModal={openLoginModal}
                   openQuizModal={() => setQuizModalOpen(true)}

@@ -1,14 +1,24 @@
-import { faAlignLeft, faPlay, faChartColumn } from '@fortawesome/free-solid-svg-icons';
+import {
+  faAlignLeft,
+  faChartColumn,
+  faChevronLeft,
+  faPlay,
+} from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import classNames from 'classnames';
 import React from 'react';
 
 import Modal from './Modal';
 import { hairline } from './modalStyles';
 import SongLyricsTab from './song/SongLyricsTab';
 import { TabKey } from './song/songModalUtils';
+import SongThumbnailBackdrop from './song/SongThumbnailBackdrop';
 import SongVideoTab from './song/SongVideoTab';
 import SongVotesTab from './song/SongVotesTab';
 import { useSongModal } from './song/useSongModal';
 import { CountryContestant } from '../../data/CountryContestant';
+import { useAppSelector } from '../../hooks/stateHooks';
+import { AppState } from '../../redux/store';
 import TabBar from '../TabBar';
 import TabButton from '../TabButton';
 
@@ -16,6 +26,13 @@ type SongModalProps = {
   isOpen: boolean;
   countryContestant?: CountryContestant;
   onClose: () => void;
+  /**
+   * Opened from another modal (the heat map, a contest sheet): the details
+   * slide in over it, and this leads back to it.
+   */
+  back?: { label: string; onBack: () => void };
+  /** how the details leave when opened from another modal (see Modal's `exit`) */
+  exit?: 'back' | 'dismiss';
 };
 
 /**
@@ -28,6 +45,7 @@ type SongModalProps = {
 const SongModal: React.FC<SongModalProps> = (props: SongModalProps) => {
   const m = useSongModal({ isOpen: props.isOpen, countryContestant: props.countryContestant });
   const { contestant, videoId } = m;
+  const showThumbnail = useAppSelector((state: AppState) => state.root.showThumbnail);
 
   const tabProps = (tab: TabKey) => ({
     isActive: m.activeTab === tab,
@@ -39,9 +57,27 @@ const SongModal: React.FC<SongModalProps> = (props: SongModalProps) => {
     <Modal
       isOpen={props.isOpen}
       onClose={props.onClose}
+      stacked={!!props.back}
+      exit={props.exit}
       className="z-50 select-text h-[36em] gradient-background-modal"
     >
-      <div className="mt-[-0.5em] mr-[1.2em] mb-3">
+      {showThumbnail && <SongThumbnailBackdrop videoId={videoId} />}
+      {props.back && (
+        <button
+          type="button"
+          onClick={props.back.onBack}
+          className={classNames(
+            '-mt-3 -ml-2.5 mb-1.5 inline-flex h-8 max-w-[calc(100%-2.5rem)] items-center gap-1.5 self-start rounded-full pl-2.5 pr-3',
+            'text-xs font-medium text-(--er-text-tertiary) transition-colors duration-150',
+            'hover:bg-white/10 hover:text-(--er-text-primary) motion-reduce:transition-none',
+            'focus:outline-hidden focus-visible:ring-2 focus-visible:ring-(--er-focus-ring)',
+          )}
+        >
+          <FontAwesomeIcon icon={faChevronLeft} className="text-2xs" />
+          <span className="truncate">{props.back.label}</span>
+        </button>
+      )}
+      <div className={classNames('mr-[1.2em] mb-3', props.back ? 'mt-0' : 'mt-[-0.5em]')}>
         <div className="font-semibold text-base text-(--er-text-secondary) pr-6">
           {props.countryContestant?.country.name} &ndash; {contestant?.artist}
         </div>

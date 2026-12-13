@@ -41,6 +41,8 @@ interface RankedCountriesListProps {
   setRunSortTour: (run: boolean) => void;
   openNameModal: () => void;
   openMapModal: () => void;
+  /** the contest sheet for the ranking's year */
+  openContestInfo?: () => void;
   openSorterModal: () => void;
   openAuthModal: () => void;
   openQuizModal: () => void;
@@ -76,6 +78,7 @@ const RankedCountriesList: React.FC<RankedCountriesListProps> = ({
   setRunSortTour,
   openNameModal,
   openMapModal,
+  openContestInfo,
   openSorterModal,
   openAuthModal,
   openQuizModal,
@@ -194,6 +197,7 @@ const RankedCountriesList: React.FC<RankedCountriesListProps> = ({
           >
             <RankedItemsHeader
               setMapModalShow={() => openMapModal()}
+              openContestInfo={openContestInfo}
               generateYoutubePlaylistUrl={() => generateYoutubePlaylistUrl(rankedItems)}
               openNameModal={openNameModal}
               openConfig={openConfigModal}

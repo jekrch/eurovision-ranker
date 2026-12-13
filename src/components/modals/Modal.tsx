@@ -25,6 +25,25 @@ type ModalContainerProps = {
    * results confetti. Fades in/out with the modal.
    */
   backdropContent?: ReactNode;
+  /**
+   * Another modal has been opened over this one (song details from the heat
+   * map, say). The panel steps aside to the left and fades, ignores clicks,
+   * and keeps its state, so coming back finds it as it was. Its backdrop stays,
+   * so the page doesn't flash between the two.
+   */
+  covered?: boolean;
+  /**
+   * This modal sits over another one. It brings no backdrop of its own (the one
+   * underneath is already dimmed), layers above it, and slides in from the
+   * right, like a page pushed onto a stack.
+   */
+  stacked?: boolean;
+  /**
+   * How a stacked modal leaves: 'back' slides it out to the right, the way it
+   * came in, uncovering the modal underneath; 'dismiss' sinks it away like any
+   * other modal. Ignored when not stacked.
+   */
+  exit?: 'back' | 'dismiss';
 };
 
 /**
@@ -44,13 +63,14 @@ const Modal: React.FC<ModalContainerProps> = ({
   closeWarning,
   shouldCloseWarn = false,
   backdropContent,
+  covered = false,
+  stacked = false,
+  exit = 'dismiss',
 }: ModalContainerProps) => {
   const modalRef = useRef<HTMLDivElement>(null);
   const [showModal, setShowModal] = useState(false);
-  const [transitionStyles, setTransitionStyles] = useState({
-    opacity: 'opacity-0',
-    transform: 'translate-y-4 scale-95',
-  });
+  // false while the panel is on its way in or out, true once it has arrived
+  const [entered, setEntered] = useState(false);
   // --- State for the confirmation modal ---
   const [isConfirmationOpen, setIsConfirmationOpen] = useState(false);
 
@@ -86,24 +106,13 @@ const Modal: React.FC<ModalContainerProps> = ({
 
     if (isOpen) {
       setShowModal(false);
-      setTransitionStyles({
-        opacity: 'opacity-0',
-        transform: 'translate-y-4 scale-95',
-      });
+      setEntered(false);
       setShowModal(true);
-      timeoutId = setTimeout(() => {
-        setTransitionStyles({
-          opacity: 'opacity-100',
-          transform: 'translate-y-0 scale-100',
-        });
-      }, 50);
+      timeoutId = setTimeout(() => setEntered(true), 50);
     } else {
       // if the modal is closing, ensure the confirmation modal is also closed
       setIsConfirmationOpen(false);
-      setTransitionStyles({
-        opacity: 'opacity-0',
-        transform: 'translate-y-4 scale-95',
-      });
+      setEntered(false);
       timeoutId = setTimeout(() => setShowModal(false), 300);
     }
 
@@ -112,8 +121,9 @@ const Modal: React.FC<ModalContainerProps> = ({
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      // don't close if the confirmation modal is open
-      if (isConfirmationOpen) {
+      // don't close if the confirmation modal is open, or while another
+      // modal is open over this one (its clicks land outside this panel)
+      if (isConfirmationOpen || covered) {
         return;
       }
       // Ignore clicks within dropdowns
@@ -140,18 +150,33 @@ const Modal: React.FC<ModalContainerProps> = ({
       document.removeEventListener('mousedown', handleClickOutside);
     };
     // Depend on isOpen, handleAttemptClose, and isConfirmationOpen
-  }, [isOpen, handleAttemptClose, isConfirmationOpen]);
+  }, [isOpen, handleAttemptClose, isConfirmationOpen, covered]);
 
   // render null if the parent indicates closed AND the fade-out is complete
   if (!showModal && !isOpen) return null;
+
+  const visible = isOpen && showModal && entered;
+  // where the panel waits before coming in, and where it goes when it leaves:
+  // a stacked modal moves sideways (in from the right, back out to the right),
+  // any other rises into place and sinks away
+  const away =
+    stacked && (isOpen || exit === 'back')
+      ? 'opacity-0 translate-x-8'
+      : 'opacity-0 translate-y-4 scale-95';
+  const panelState = covered
+    ? 'opacity-0 -translate-x-8 pointer-events-none'
+    : visible
+      ? 'opacity-100 translate-x-0 translate-y-0 scale-100'
+      : away;
 
   return (
     <>
       <div
         className={classNames(
-          'fixed inset-0 z-50 flex justify-center items-center transition-opacity duration-300',
-          modalBackdrop,
-          isOpen && showModal ? transitionStyles.opacity : 'opacity-0', // Control overlay visibility smoothly
+          'fixed inset-0 flex justify-center items-center transition-opacity duration-300',
+          // a stacked modal shares the dimmed backdrop of the one underneath
+          stacked ? 'z-[60]' : ['z-50', modalBackdrop],
+          visible ? 'opacity-100' : 'opacity-0', // Control overlay visibility smoothly
           !isOpen && !showModal ? 'pointer-events-none' : '', // Prevent interaction when fully closed
         )}
         // prevent clicks on the overlay from triggering when confirmation is open
@@ -166,12 +191,12 @@ const Modal: React.FC<ModalContainerProps> = ({
         <div
           ref={modalRef}
           data-modal-content
+          // a covered panel can't be tabbed into or read out either
+          inert={covered || undefined}
           className={classNames(
             'relative z-10 bg-(--er-surface-secondary) m-4 max-h-[85vh] text-(--er-text-tertiary) p-6 max-w-lg w-full min-w-0 flex flex-col transform transition duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]',
             modalPanel,
-            isOpen && showModal
-              ? `${transitionStyles.opacity} ${transitionStyles.transform}`
-              : 'opacity-0 translate-y-4 scale-95', // Control modal visibility/position smoothly
+            panelState,
             className,
           )}
         >

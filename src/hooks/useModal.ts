@@ -8,7 +8,8 @@ export type ModalType =
   | 'config'
   | 'tour'
   | 'sortTour'
-  | 'emptyRanking';
+  | 'emptyRanking'
+  | 'contestInfo';
 
 interface ModalState {
   isOpen: boolean;
@@ -34,6 +35,7 @@ export const useModal = (initialTab: string = 'about'): UseModalReturn => {
     tour: { isOpen: false, hasRendered: false },
     sortTour: { isOpen: false, hasRendered: false },
     emptyRanking: { isOpen: false, hasRendered: false },
+    contestInfo: { isOpen: false, hasRendered: false },
   });
 
   const [currentTab, setModalTab] = useState(initialTab);

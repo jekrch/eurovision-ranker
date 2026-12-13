@@ -1,0 +1,1 @@
+import{r}from"./rolldown-runtime-D8ksij3g.js";import{i as n}from"./react-Sjngko1S.js";var t=r(n(),1);function e(r){const n=(0,t.useRef)(null);return r&&null===n.current&&(n.current=Date.now()),null!==n.current&&Date.now()-n.current<900}export{e as t};

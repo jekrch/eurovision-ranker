@@ -1,0 +1,72 @@
+year,edition,status,host_country_id,host_city,venue,sf1_date,sf2_date,final_date,presenters,slogan,broadcaster,on_behalf_of,notes,source
+2026,70,held,at,Vienna,Wiener Stadthalle,2026-05-12,2026-05-14,2026-05-16,Victoria Swarovski; Michael Ostrowski; Emily Busvine (green room),United by Music,ORF,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_2026
+2025,69,held,ch,Basel,St. Jakobshalle,2025-05-13,2025-05-15,2025-05-17,Hazel Brugger; Sandra Studer; Michelle Hunziker (final),Welcome Home,SRG SSR,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_2025
+2024,68,held,se,Malmö,Malmö Arena,2024-05-07,2024-05-09,2024-05-11,Petra Mede; Malin Åkerman,United by Music,SVT,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_2024
+2023,67,held,gb,Liverpool,M&S Bank Arena Liverpool,2023-05-09,2023-05-11,2023-05-13,Alesha Dixon; Hannah Waddingham; Julia Sanina; Graham Norton (final),United by Music,BBC,ua,"Ukraine won in 2022 and could not host, so the BBC staged it on its behalf.",https://en.wikipedia.org/wiki/Eurovision_Song_Contest_2023
+2022,66,held,it,Turin,Palasport Olimpico,2022-05-10,2022-05-12,2022-05-14,Alessandro Cattelan; Laura Pausini; Mika,The Sound of Beauty,RAI,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_2022
+2021,65,held,nl,Rotterdam,Rotterdam Ahoy,2021-05-18,2021-05-20,2021-05-22,Chantal Janzen; Edsilia Rombley; Jan Smit; Nikkie de Jager,Open Up,AVROTROS; NOS; NPO,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_2021
+2020,,cancelled,nl,Rotterdam,Rotterdam Ahoy,2020-05-12,2020-05-14,2020-05-16,Chantal Janzen; Edsilia Rombley; Jan Smit; Nikkie de Jager (online host),Open Up,AVROTROS; NOS; NPO,,Cancelled because of the COVID-19 pandemic.;Replaced on 16 May by Eurovision: Europe Shine a Light.,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_2020
+2019,64,held,il,Tel Aviv,Expo Tel Aviv,2019-05-14,2019-05-16,2019-05-18,Erez Tal; Bar Refaeli; Assi Azar; Lucy Ayoub,Dare to Dream,IPBC/Kan,,Madonna performed in the interval of the final.,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_2019
+2018,63,held,pt,Lisbon,Altice Arena,2018-05-08,2018-05-10,2018-05-12,Sílvia Alberto; Daniela Ruah; Catarina Furtado; Filomena Cautela,All Aboard!,RTP,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_2018
+2017,62,held,ua,Kyiv,International Exhibition Centre,2017-05-09,2017-05-11,2017-05-13,Oleksandr Skichko; Volodymyr Ostapchuk; Timur Miroshnychenko,Celebrate Diversity,UA:PBC,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_2017
+2016,61,held,se,Stockholm,Ericsson Globe,2016-05-10,2016-05-12,2016-05-14,Petra Mede; Måns Zelmerlöw,Come Together,SVT,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_2016
+2015,60,held,at,Vienna,Wiener Stadthalle,2015-05-19,2015-05-21,2015-05-23,Mirjam Weichselbraun; Alice Tumler; Arabella Kiesbauer; Conchita Wurst,Building Bridges,ORF,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_2015
+2014,59,held,dk,Copenhagen,B&W Hallerne,2014-05-06,2014-05-08,2014-05-10,Lise Rønne; Nikolaj Koppel; Pilou Asbæk,#JoinUs,DR,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_2014
+2013,58,held,se,Malmö,Malmö Arena,2013-05-14,2013-05-16,2013-05-18,Petra Mede,We Are One,SVT,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_2013
+2012,57,held,az,Baku,Baku Crystal Hall,2012-05-22,2012-05-24,2012-05-26,Leyla Aliyeva Quliyeva; Eldar Gasimov; Nargiz Birk-Petersen,Light Your Fire!,İTV,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_2012
+2011,56,held,de,Düsseldorf,Esprit Arena,2011-05-10,2011-05-12,2011-05-14,Anke Engelke; Judith Rakers; Stefan Raab,Feel Your Heart Beat!,NDR,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_2011
+2010,55,held,no,Bærum,Telenor Arena,2010-05-25,2010-05-27,2010-05-29,Erik Solbakken; Haddy N'jie; Nadia Hasnaoui,Share the Moment,NRK,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_2010
+2009,54,held,ru,Moscow,Olimpiyskiy Arena,2009-05-12,2009-05-14,2009-05-16,Natalia Vodianova (semi-finals); Andrey Malakhov (semi-finals); Ivan Urgant (final); Alsou Abramova (final),,C1R,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_2009
+2008,53,held,rs,Belgrade,Belgrade Arena,2008-05-20,2008-05-22,2008-05-24,Jovana Janković; Željko Joksimović,Confluence of Sound,RTS,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_2008
+2007,52,held,fi,Helsinki,Hartwall Areena,2007-05-10,,2007-05-12,Jaana Pelkonen; Mikko Leppilampi,True Fantasy,YLE,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_2007
+2006,51,held,gr,Athens,O.A.C.A. Olympic Indoor Hall,2006-05-18,,2006-05-20,Maria Menounos; Sakis Rouvas,Feel the Rhythm,ERT,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_2006
+2005,50,held,ua,Kyiv,Palace of Sports,2005-05-19,,2005-05-21,Maria Efrosinina; Pavlo Shylko,Awakening,NTU,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_2005
+2004,49,held,tr,Istanbul,Abdi İpekçi Arena,2004-05-12,,2004-05-15,Korhan Abay; Meltem Cumbul,Under the Same Sky,TRT,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_2004
+2003,48,held,lv,Riga,Skonto Hall,,,2003-05-24,Marie N; Renārs Kaupers,Magical Rendez-vous,LTV,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_2003
+2002,47,held,ee,Tallinn,Saku Suurhall,,,2002-05-25,Annely Peebo; Marko Matvere,A Modern Fairytale,ETV,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_2002
+2001,46,held,dk,Copenhagen,Parken Stadium,,,2001-05-12,Natasja Crone Back; Søren Pilmark,,DR,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_2001
+2000,45,held,se,Stockholm,Stockholm Globe Arena,,,2000-05-13,Kattis Ahlström; Anders Lundin,,SVT,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_2000
+1999,44,held,il,Jerusalem,International Convention Centre,,,1999-05-29,Dafna Dekel; Yigal Ravid; Sigal Shachmon,,IBA,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1999
+1998,43,held,gb,Birmingham,National Indoor Arena,,,1998-05-09,Terry Wogan; Ulrika Jonsson,,BBC,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1998
+1997,42,held,ie,Dublin,Point Theatre,,,1997-05-03,Carrie Crowley; Ronan Keating,,RTÉ,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1997
+1996,41,held,no,Oslo,Oslo Spektrum,,,1996-05-18,Ingvild Bryn; Morten Harket,,NRK,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1996
+1995,40,held,ie,Dublin,Point Theatre,,,1995-05-13,Mary Kennedy,,RTÉ,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1995
+1994,39,held,ie,Dublin,Point Theatre,,,1994-04-30,Cynthia Ní Mhurchú; Gerry Ryan,,RTÉ,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1994
+1993,38,held,ie,Millstreet,Green Glens Arena,,,1993-05-15,Fionnuala Sweeney,,RTÉ,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1993
+1992,37,held,se,Malmö,Malmö Isstadion,,,1992-05-09,Lydia Capolicchio; Harald Treutiger,,SVT,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1992
+1991,36,held,it,Rome,Stage 15,,,1991-05-04,Gigliola Cinquetti; Toto Cutugno,,RAI,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1991
+1990,35,held,yu,Zagreb,Vatroslav Lisinski Concert Hall,,,1990-05-05,Oliver Mlakar; Helga Vlahović,,JRT; RTV Zagreb,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1990
+1989,34,held,ch,Lausanne,Palais de Beaulieu,,,1989-05-06,Jacques Deschenaux; Lolita Morena,,SRG SSR; TSR,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1989
+1988,33,held,ie,Dublin,RDS Simmonscourt Pavilion,,,1988-04-30,Pat Kenny; Michelle Rocca,,RTÉ,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1988
+1987,32,held,be,Brussels,Centenary Palace,,,1987-05-09,Viktor Lazlo,,RTBF,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1987
+1986,31,held,no,Bergen,Grieghallen,,,1986-05-03,Åse Kleveland,,NRK,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1986
+1985,30,held,se,Gothenburg,Scandinavium,,,1985-05-04,Lill Lindfors,,SVT,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1985
+1984,29,held,lu,Luxembourg City,Théâtre Municipal,,,1984-05-05,Désirée Nosbusch,,RTL,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1984
+1983,28,held,de,Munich,Rudi-Sedlmayer-Halle,,,1983-04-23,Marlene Charell,,BR,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1983
+1982,27,held,gb,Harrogate,Harrogate International Centre,,,1982-04-24,Jan Leeming,,BBC,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1982
+1981,26,held,ie,Dublin,RDS Simmonscourt,,,1981-04-04,Doireann Ní Bhriain,,RTÉ,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1981
+1980,25,held,nl,The Hague,Nederlands Congresgebouw,,,1980-04-19,Marlous Fluitsma,,NOS,,"Israel won in 1979 but declined to host, so the Netherlands staged it in The Hague.",https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1980
+1979,24,held,il,Jerusalem,International Convention Center,,,1979-03-31,Daniel Pe'er; Yardena Arazi,,IBA,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1979
+1978,23,held,fr,Paris,Palais des Congrès,,,1978-04-22,Denise Fabre; Léon Zitrone,,TF1,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1978
+1977,22,held,gb,London,Wembley Conference Centre,,,1977-05-07,Angela Rippon,,BBC,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1977
+1976,21,held,nl,The Hague,Nederlands Congresgebouw,,,1976-04-03,Corry Brokken,,NOS,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1976
+1975,20,held,se,Stockholm,Stockholmsmässan,,,1975-03-22,Karin Falck,,SR,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1975
+1974,19,held,gb,Brighton,Brighton Dome,,,1974-04-06,Katie Boyle,,BBC,,"Luxembourg won in 1973 but declined to host again, so the BBC staged it in Brighton.",https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1974
+1973,18,held,lu,Luxembourg City,Nouveau Théâtre,,,1973-04-07,Helga Guitton,,CLT,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1973
+1972,17,held,gb,Edinburgh,Usher Hall,,,1972-03-25,Moira Shearer,,BBC,,"Monaco won in 1971 but could not host, so the BBC staged it in Edinburgh.",https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1972
+1971,16,held,ie,Dublin,Gaiety Theatre,,,1971-04-03,Bernadette Ní Ghallchóir,,RTÉ,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1971
+1970,15,held,nl,Amsterdam,RAI International Congress Centre,,,1970-03-21,Willy Dobbe,,NOS,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1970
+1969,14,held,es,Madrid,Teatro Real,,,1969-03-29,Laurita Valenzuela,,TVE,,"Four countries tied for first. With no tie-break rule, all four won.",https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1969
+1968,13,held,gb,London,Royal Albert Hall,,,1968-04-06,Katie Boyle,,BBC,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1968
+1967,12,held,at,Vienna,Großer Festsaal der Wiener Hofburg,,,1967-04-08,Erica Vaal,,ORF,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1967
+1966,11,held,lu,Luxembourg City,Villa Louvigny,,,1966-03-05,Josiane Shen,,CLT,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1966
+1965,10,held,it,Naples,Sala di Concerto della RAI,,,1965-03-20,Renata Mauro,,RAI,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1965
+1964,9,held,dk,Copenhagen,Tivolis Koncertsal,,,1964-03-21,Lotte Wæver,,DR,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1964
+1963,8,held,gb,London,BBC Television Centre,,,1963-03-23,Katie Boyle,,BBC,,"France won in 1962 but declined to host, so the BBC staged it in London.",https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1963
+1962,7,held,lu,Luxembourg City,Villa Louvigny,,,1962-03-18,Mireille Delannoy,,CLT,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1962
+1961,6,held,fr,Cannes,Palais des Festivals,,,1961-03-18,Jacqueline Joubert,,RTF,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1961
+1960,5,held,gb,London,Royal Festival Hall,,,1960-03-29,Catherine Boyle,,BBC,,"The Netherlands won in 1959 but declined to host, so the BBC staged it in London.",https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1960
+1959,4,held,fr,Cannes,Palais des Festivals,,,1959-03-11,Jacqueline Joubert,,RTF,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1959
+1958,3,held,nl,Hilversum,AVRO Studios,,,1958-03-12,Hannie Lips,,NTS,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1958
+1957,2,held,de,Frankfurt,Großer Sendesaal des Hessischen Rundfunks,,,1957-03-03,Anaid Iplicjian,,HR,,,https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1957
+1956,1,held,ch,Lugano,Teatro Kursaal,,,1956-05-24,Lohengrin Filipello,,SRG SSR; RSI,,"Each country sent two songs, and only the winner was announced.",https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1956

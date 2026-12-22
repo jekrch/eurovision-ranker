@@ -11,9 +11,13 @@ import {
   passwordResetInitiate,
   registerComplete,
   registerInitiate,
+  registerStatus,
 } from '../../../utilities/api/auth';
 import { ApiError } from '../../../utilities/api/types';
 import { AuthTab, AuthView } from './authTypes';
+
+const SIGNUPS_FULL_MESSAGE =
+  "We're at capacity and can't take new sign-ups right now. Please check back in the future.";
 
 type UseAuthFormsArgs = {
   isOpen: boolean;
@@ -41,6 +45,7 @@ export function useAuthForms({ isOpen, onClose, initialView, onAuthSuccess }: Us
   const [token, setToken] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [inviteBlocked, setInviteBlocked] = useState(false);
+  const [signupsFull, setSignupsFull] = useState(false);
   const [emailSent, setEmailSent] = useState(false);
 
   useEffect(() => {
@@ -62,10 +67,27 @@ export function useAuthForms({ isOpen, onClose, initialView, onAuthSuccess }: Us
       setConfirmPassword('');
       setToken('');
       setInviteBlocked(false);
+      setSignupsFull(false);
       setEmailSent(false);
       dispatch(setAuthError(null));
     }
   }, [isOpen, dispatch]);
+
+  // say up front when sign-ups are at capacity, rather than after an email is
+  // typed; if the check fails, submitting still gets the same answer
+  const onRegisterStart = isOpen && view.tab === 'register' && view.step === 1;
+  useEffect(() => {
+    if (!onRegisterStart) return;
+    let cancelled = false;
+    registerStatus()
+      .then((status) => {
+        if (!cancelled && !status.open) setSignupsFull(true);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [onRegisterStart]);
 
   const loading = authStatus === 'loading';
 
@@ -73,6 +95,7 @@ export function useAuthForms({ isOpen, onClose, initialView, onAuthSuccess }: Us
     dispatch(setAuthError(null));
     setEmailSent(false);
     setInviteBlocked(false);
+    setSignupsFull(false);
     if (tab === 'login') setView({ tab: 'login' });
     if (tab === 'reset') setView({ tab: 'reset', step: 1 });
     if (tab === 'register') setView({ tab: 'register', step: 1 });
@@ -80,6 +103,17 @@ export function useAuthForms({ isOpen, onClose, initialView, onAuthSuccess }: Us
 
   const handleApiError = (e: unknown, opts: { onForbiddenRegister?: boolean } = {}) => {
     if (e instanceof ApiError) {
+      if (e.kind === 'signups_full') {
+        // the register views show it in place of the form; elsewhere (a reset
+        // link finishing an account that never completed sign-up) it's the error
+        if (view.tab === 'register') {
+          setSignupsFull(true);
+          dispatch(setAuthError(null));
+        } else {
+          dispatch(setAuthError(SIGNUPS_FULL_MESSAGE));
+        }
+        return;
+      }
       if (e.kind === 'forbidden' && opts.onForbiddenRegister) {
         setInviteBlocked(true);
         dispatch(setAuthError(null));
@@ -193,6 +227,7 @@ export function useAuthForms({ isOpen, onClose, initialView, onAuthSuccess }: Us
     confirmPassword,
     setConfirmPassword,
     inviteBlocked,
+    signupsFull,
     emailSent,
     switchTab,
     handleLogin,

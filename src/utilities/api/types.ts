@@ -48,6 +48,7 @@ export type ApiErrorKind =
   | 'network'
   | 'unauthorized'
   | 'forbidden'
+  | 'signups_full'
   | 'rate_limited'
   | 'max_rankings'
   | 'not_found'

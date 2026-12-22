@@ -47,6 +47,9 @@ export interface RequestOptions {
 
 function classify(status: number, body: string): ApiErrorKind {
   if (status === 401) return 'unauthorized';
+  // the API's reply once its sign-up cap is reached; other 403s are plain refusals
+  if (status === 403 && body.toLowerCase().startsWith('sign-ups are at capacity'))
+    return 'signups_full';
   if (status === 403) return 'forbidden';
   if (status === 404) return 'not_found';
   if (status === 410) return 'gone';

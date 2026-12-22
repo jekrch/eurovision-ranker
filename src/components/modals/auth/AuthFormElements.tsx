@@ -15,6 +15,20 @@ export const InviteAlert: React.FC = () => (
   </div>
 );
 
+// shown in place of the sign-up form once the API's sign-up cap is reached
+export const CapacityAlert: React.FC = () => (
+  <div
+    role="status"
+    className="rounded-lg border-[0.7px] border-(--er-button-primary)/30 bg-(--er-button-primary)/10 p-3 flex gap-2.5"
+  >
+    <FontAwesomeIcon icon={faCircleInfo} className="text-(--er-button-primary) mt-0.5 shrink-0" />
+    <div className="text-xs leading-relaxed text-(--er-text-tertiary)">
+      <span className="font-semibold text-(--er-text-primary)">We're at capacity.</span> We can't
+      take new sign-ups right now. Please check back in the future.
+    </div>
+  </div>
+);
+
 export const FieldIcon: React.FC<{ icon: typeof faEnvelope }> = ({ icon }) => (
   <FontAwesomeIcon
     icon={icon}

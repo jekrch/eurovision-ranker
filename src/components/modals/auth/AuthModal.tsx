@@ -47,6 +47,8 @@ const AuthModal: React.FC<AuthModalProps> = ({
       return { title: 'Set a new password', subtitle: 'Almost done — pick a strong password.' };
     if (view.tab === 'reset')
       return { title: 'Reset your password', subtitle: "We'll email you a secure link." };
+    if (view.tab === 'register' && form.signupsFull)
+      return { title: 'Create an account', subtitle: 'New sign-ups are paused for now.' };
     if (view.tab === 'register' && view.step === 2)
       return { title: 'Finish your account', subtitle: 'Set a password to complete sign-up.' };
     return { title: 'Create an account', subtitle: 'Enter your email to get started.' };
@@ -162,6 +164,7 @@ const AuthModal: React.FC<AuthModalProps> = ({
             email={form.email}
             setEmail={form.setEmail}
             inviteBlocked={form.inviteBlocked}
+            signupsFull={form.signupsFull}
             emailSent={form.emailSent}
             authError={form.authError}
             loading={form.loading}
@@ -171,6 +174,7 @@ const AuthModal: React.FC<AuthModalProps> = ({
 
         {view.tab === 'register' && view.step === 2 && (
           <RegisterCompleteForm
+            signupsFull={form.signupsFull}
             password={form.password}
             setPassword={form.setPassword}
             confirmPassword={form.confirmPassword}

@@ -181,6 +181,8 @@ describe('request', () => {
   it.each([
     [401, '', 'unauthorized'],
     [403, '', 'forbidden'],
+    [403, 'registration is currently limited to invited users', 'forbidden'],
+    [403, 'Sign-ups are at capacity right now. Please check back in the future.', 'signups_full'],
     [404, '', 'not_found'],
     [410, '', 'gone'],
     [429, '', 'rate_limited'],

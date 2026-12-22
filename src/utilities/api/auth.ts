@@ -24,6 +24,20 @@ export interface CompletePasswordResetPayload {
   password: string;
 }
 
+export interface SignupStatus {
+  open: boolean;
+  message?: string;
+}
+
+// whether new accounts can register; false once the sign-up cap is reached
+export function registerStatus(): Promise<SignupStatus> {
+  return request<SignupStatus>({
+    method: 'GET',
+    path: '/auth/register/status',
+    auth: false,
+  });
+}
+
 export function registerInitiate(payload: InitiateRegisterPayload): Promise<void> {
   return request<void>({
     method: 'POST',

@@ -46,8 +46,6 @@ export interface ModalControllerValue {
   setAuthModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
   authModalView: AuthView | undefined;
   setAuthModalView: React.Dispatch<React.SetStateAction<AuthView | undefined>>;
-  authModalAllowRegister: boolean;
-  setAuthModalAllowRegister: React.Dispatch<React.SetStateAction<boolean>>;
   openLoginModal: () => void;
 
   // quiz modal (initialCode replays a ?quiz=<code> deep link)
@@ -95,7 +93,6 @@ export const ModalControllerProvider: React.FC<{ children: React.ReactNode }> = 
 
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authModalView, setAuthModalView] = useState<AuthView | undefined>(undefined);
-  const [authModalAllowRegister, setAuthModalAllowRegister] = useState(false);
 
   const [quizModalOpen, setQuizModalOpen] = useState(false);
   // a ?quiz=<code> deep link replays the exact same quiz; null = normal setup
@@ -144,7 +141,6 @@ export const ModalControllerProvider: React.FC<{ children: React.ReactNode }> = 
 
   const openLoginModal = useCallback(() => {
     setAuthModalView({ tab: 'login' });
-    setAuthModalAllowRegister(false);
     setAuthModalOpen(true);
   }, []);
 
@@ -168,8 +164,6 @@ export const ModalControllerProvider: React.FC<{ children: React.ReactNode }> = 
     setAuthModalOpen,
     authModalView,
     setAuthModalView,
-    authModalAllowRegister,
-    setAuthModalAllowRegister,
     openLoginModal,
     quizModalOpen,
     setQuizModalOpen,

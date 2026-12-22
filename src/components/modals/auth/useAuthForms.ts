@@ -20,6 +20,9 @@ import { AuthTab, AuthView } from './authTypes';
 const SIGNUPS_FULL_MESSAGE =
   "We're at capacity and can't take new sign-ups right now. Please check back in the future.";
 
+// the API can still limit sign-ups to certain addresses
+const SIGNUP_DECLINED_MESSAGE = "We can't create an account for this email address right now.";
+
 type UseAuthFormsArgs = {
   isOpen: boolean;
   onClose: () => void;
@@ -45,7 +48,6 @@ export function useAuthForms({ isOpen, onClose, initialView, onAuthSuccess }: Us
   const [password, setPassword] = useState('');
   const [token, setToken] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [inviteBlocked, setInviteBlocked] = useState(false);
   const [signupsFull, setSignupsFull] = useState(false);
   const [emailSent, setEmailSent] = useState(false);
 
@@ -67,7 +69,6 @@ export function useAuthForms({ isOpen, onClose, initialView, onAuthSuccess }: Us
       setPassword('');
       setConfirmPassword('');
       setToken('');
-      setInviteBlocked(false);
       setSignupsFull(false);
       setEmailSent(false);
       dispatch(setAuthError(null));
@@ -95,14 +96,13 @@ export function useAuthForms({ isOpen, onClose, initialView, onAuthSuccess }: Us
   const switchTab = (tab: AuthTab) => {
     dispatch(setAuthError(null));
     setEmailSent(false);
-    setInviteBlocked(false);
     setSignupsFull(false);
     if (tab === 'login') setView({ tab: 'login' });
     if (tab === 'reset') setView({ tab: 'reset', step: 1 });
     if (tab === 'register') setView({ tab: 'register', step: 1 });
   };
 
-  const handleApiError = (e: unknown, opts: { onForbiddenRegister?: boolean } = {}) => {
+  const handleApiError = (e: unknown, opts: { registering?: boolean } = {}) => {
     if (e instanceof ApiError) {
       if (e.kind === 'signups_full') {
         // the register views show it in place of the form; elsewhere (a reset
@@ -115,9 +115,8 @@ export function useAuthForms({ isOpen, onClose, initialView, onAuthSuccess }: Us
         }
         return;
       }
-      if (e.kind === 'forbidden' && opts.onForbiddenRegister) {
-        setInviteBlocked(true);
-        dispatch(setAuthError(null));
+      if (e.kind === 'forbidden' && opts.registering) {
+        dispatch(setAuthError(SIGNUP_DECLINED_MESSAGE));
         return;
       }
       if (e.kind === 'rate_limited') {
@@ -156,10 +155,6 @@ export function useAuthForms({ isOpen, onClose, initialView, onAuthSuccess }: Us
         dispatch(setAuthError("Google sign-in didn't work. Please try again."));
         return;
       }
-      if (e.kind === 'forbidden' && view.tab === 'login') {
-        dispatch(setAuthError("This Google account hasn't been invited yet."));
-        return;
-      }
       if (e.status === 409) {
         dispatch(
           setAuthError('This email already has an account. Please sign in with your password.'),
@@ -167,7 +162,7 @@ export function useAuthForms({ isOpen, onClose, initialView, onAuthSuccess }: Us
         return;
       }
     }
-    handleApiError(e, { onForbiddenRegister: true });
+    handleApiError(e, { registering: true });
   };
 
   const handleGoogle = async (credential: string) => {
@@ -226,7 +221,7 @@ export function useAuthForms({ isOpen, onClose, initialView, onAuthSuccess }: Us
       dispatch(setAuthStatus('idle'));
       setEmailSent(true);
     } catch (err) {
-      handleApiError(err, { onForbiddenRegister: true });
+      handleApiError(err, { registering: true });
     }
   };
 
@@ -261,7 +256,6 @@ export function useAuthForms({ isOpen, onClose, initialView, onAuthSuccess }: Us
     token,
     confirmPassword,
     setConfirmPassword,
-    inviteBlocked,
     signupsFull,
     emailSent,
     switchTab,

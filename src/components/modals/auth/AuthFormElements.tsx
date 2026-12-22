@@ -4,17 +4,6 @@ import React from 'react';
 
 import { inputWithIcon } from './authStyles';
 
-export const InviteAlert: React.FC = () => (
-  <div className="rounded-lg border-[0.7px] border-(--er-button-primary)/30 bg-(--er-button-primary)/10 p-3 flex gap-2.5">
-    <FontAwesomeIcon icon={faCircleInfo} className="text-(--er-button-primary) mt-0.5 shrink-0" />
-    <div className="text-xs leading-relaxed text-(--er-text-tertiary)">
-      <span className="font-semibold text-(--er-text-primary)">Private preview.</span> Accounts are
-      invite-only while this feature is being tested with a small group. Public sign-ups will open
-      in a future release. Thanks for your patience!
-    </div>
-  </div>
-);
-
 // shown in place of the sign-up form once the API's sign-up cap is reached
 export const CapacityAlert: React.FC = () => (
   <div

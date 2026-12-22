@@ -63,7 +63,6 @@ function renderModal(tab: 'login' | 'register' = 'login') {
     <AuthModal
       isOpen
       onClose={onClose}
-      allowRegister
       initialView={tab === 'login' ? { tab } : { tab, step: 1 }}
     />,
     { wrapper: storeWrapper(store) },
@@ -75,7 +74,7 @@ describe('signing in with Google', () => {
   it('sends the credential to the API, signs in and closes', async () => {
     reply(200, JSON.stringify({ token: 'api-token' }));
     const { onClose, store } = renderModal();
-    fireEvent.click(await screen.findByText('signin_with'));
+    fireEvent.click(await screen.findByText('continue_with'));
 
     await waitFor(() => expect(onClose).toHaveBeenCalled());
     expect(store.getState().auth.token).toBe('api-token');
@@ -88,33 +87,60 @@ describe('signing in with Google', () => {
   it.each([
     ['a rejected credential', 401, 'google sign-in failed', /google sign-in didn't work/i],
     ['an account that needs its password', 409, 'x', /sign in with your password/i],
-    ['an address that is not invited', 403, 'registration is limited', /hasn't been invited/i],
+    [
+      'an address not allowed to sign up',
+      403,
+      'registration is limited',
+      /can't create an account/i,
+    ],
     ['sign-ups at capacity', 403, FULL, /we're at capacity/i],
     ['too many attempts', 429, '', /too many attempts/i],
   ])('explains %s', async (_, status, body, message) => {
     reply(status, body);
     const { onClose } = renderModal();
-    fireEvent.click(await screen.findByText('signin_with'));
+    fireEvent.click(await screen.findByText('continue_with'));
 
     expect(await screen.findByText(message)).toBeTruthy();
     expect(onClose).not.toHaveBeenCalled();
   });
 
+  it('creates an account from the sign-up form', async () => {
+    reply(200, JSON.stringify({ token: 'api-token' }));
+    const { onClose, store } = renderModal('register');
+    expect(screen.getByPlaceholderText('Email address')).toBeTruthy();
+    fireEvent.click(await screen.findByText('continue_with'));
+
+    await waitFor(() => expect(onClose).toHaveBeenCalled());
+    expect(store.getState().auth.token).toBe('api-token');
+  });
+
   it('offers it on the sign-up form, until sign-ups turn out to be full', async () => {
     reply(403, FULL);
     renderModal('register');
-    fireEvent.click(await screen.findByText('signup_with'));
+    fireEvent.click(await screen.findByText('continue_with'));
 
     expect(await screen.findByText(/we're at capacity/i)).toBeTruthy();
-    expect(screen.queryByText('signup_with')).toBeNull();
+    expect(screen.queryByText('continue_with')).toBeNull();
+  });
+
+  it('is there before the Google script arrives, and stays put between tabs', async () => {
+    let arrive: (g: typeof google) => void = () => {};
+    loadGoogleIdentity.mockReturnValue(new Promise((resolve) => (arrive = resolve)));
+    renderModal();
+    expect(screen.getByText('Continue with Google')).toBeTruthy();
+
+    await act(async () => arrive(google));
+    fireEvent.click(screen.getByText('Register'));
+    expect(screen.getByText('Continue with Google')).toBeTruthy();
+    expect(google.renderButton).toHaveBeenCalledTimes(1);
   });
 
   it('is left out of the password reset form', async () => {
     renderModal();
-    await screen.findByText('signin_with');
+    await screen.findByText('continue_with');
     fireEvent.click(screen.getByText('Forgot password?'));
 
-    expect(screen.queryByText('signin_with')).toBeNull();
+    expect(screen.queryByText('continue_with')).toBeNull();
   });
 
   it('is left out when no client ID is configured', async () => {

@@ -1,4 +1,4 @@
-import { faCircleInfo, faRotate, faUpload } from '@fortawesome/free-solid-svg-icons';
+import { faRotate, faUpload } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import React from 'react';
 
@@ -28,21 +28,9 @@ const SavedRankingsTab: React.FC<SavedRankingsTabProps> = ({ openAuthModal }) =>
       <SignInPrompt
         icon={faUpload}
         title="Save your rankings"
-        description="Sign in to save and sync your rankings across devices."
+        description="Sign in or create an account to save and sync your rankings across devices."
         onSignIn={openAuthModal}
-      >
-        <div className="w-full max-w-sm rounded-lg border-[0.7px] border-(--er-button-primary)/30 bg-(--er-button-primary)/10 p-3 flex gap-2.5 text-left">
-          <FontAwesomeIcon
-            icon={faCircleInfo}
-            className="text-(--er-button-primary) mt-0.5 shrink-0"
-          />
-          <div className="text-xs leading-relaxed text-(--er-text-tertiary)">
-            <span className="font-semibold text-(--er-text-primary)">Private preview.</span>{' '}
-            Accounts are invite-only while this feature is being tested with a small group. Public
-            sign-ups will open in a future release. Thanks for your patience!
-          </div>
-        </div>
-      </SignInPrompt>
+      />
     );
   }
 

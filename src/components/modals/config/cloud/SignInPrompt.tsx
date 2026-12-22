@@ -3,15 +3,12 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import React from 'react';
 
 // Shared "sign in to use this feature" empty state for the cloud config tabs.
-// `children` renders an optional footer (e.g. the Saved-rankings private-preview
-// note); when present the Sign In button keeps its bottom margin.
 const SignInPrompt: React.FC<{
   icon: IconDefinition;
   title: string;
   description: string;
   onSignIn: () => void;
-  children?: React.ReactNode;
-}> = ({ icon, title, description, onSignIn, children }) => (
+}> = ({ icon, title, description, onSignIn }) => (
   <div className="flex flex-col items-center text-center py-6 px-2">
     <div className="w-14 h-14 rounded-full bg-linear-to-br from-(--er-button-primary)/30 to-(--er-button-primary-hover)/20 flex items-center justify-center mb-4 ring-1 ring-(--er-button-primary)/20">
       <FontAwesomeIcon icon={icon} className="text-(--er-button-primary) text-lg" />
@@ -21,11 +18,10 @@ const SignInPrompt: React.FC<{
     <button
       type="button"
       onClick={onSignIn}
-      className={`px-5 py-2 text-sm font-medium text-(--er-on-button-primary) bg-(--er-button-primary) hover:bg-(--er-button-primary-hover) rounded-md transition-colors shadow-sm${children ? ' mb-5' : ''}`}
+      className="px-5 py-2 text-sm font-medium text-(--er-on-button-primary) bg-(--er-button-primary) hover:bg-(--er-button-primary-hover) rounded-md transition-colors shadow-sm"
     >
       Sign In
     </button>
-    {children}
   </div>
 );
 

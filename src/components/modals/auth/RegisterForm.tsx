@@ -2,19 +2,12 @@ import { faEnvelope, faLock } from '@fortawesome/free-solid-svg-icons';
 import React from 'react';
 
 import { Button } from '../../Button';
-import {
-  AuthErrorBox,
-  CapacityAlert,
-  EmailSentNotice,
-  IconInput,
-  InviteAlert,
-} from './AuthFormElements';
+import { AuthErrorBox, CapacityAlert, EmailSentNotice, IconInput } from './AuthFormElements';
 import { primaryBtn } from './authStyles';
 
 type RegisterInitiateFormProps = {
   email: string;
   setEmail: (value: string) => void;
-  inviteBlocked: boolean;
   signupsFull: boolean;
   emailSent: boolean;
   authError: string | null | undefined;
@@ -25,7 +18,6 @@ type RegisterInitiateFormProps = {
 export const RegisterInitiateForm: React.FC<RegisterInitiateFormProps> = ({
   email,
   setEmail,
-  inviteBlocked,
   signupsFull,
   emailSent,
   authError,
@@ -33,9 +25,7 @@ export const RegisterInitiateForm: React.FC<RegisterInitiateFormProps> = ({
   onSubmit,
 }) => (
   <form onSubmit={onSubmit} className="space-y-3">
-    {inviteBlocked ? (
-      <InviteAlert />
-    ) : signupsFull ? (
+    {signupsFull ? (
       <CapacityAlert />
     ) : emailSent ? (
       <EmailSentNotice>

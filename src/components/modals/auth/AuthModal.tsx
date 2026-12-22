@@ -8,10 +8,10 @@ import {
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import React from 'react';
 
+import { useHeightMorph } from '../../../hooks/useHeightMorph';
 import { SegmentedControl } from '../../SegmentedControl';
 import Modal from '../Modal';
 import ModalHeader from '../ModalHeader';
-import { InviteAlert } from './AuthFormElements';
 import { tabBtn, tabThumb } from './authStyles';
 import { AuthView } from './authTypes';
 import GoogleSignIn from './GoogleSignIn';
@@ -27,19 +27,18 @@ interface AuthModalProps {
   isOpen: boolean;
   onClose: () => void;
   initialView?: AuthView;
-  allowRegister?: boolean;
   onAuthSuccess?: () => void;
 }
 
-const AuthModal: React.FC<AuthModalProps> = ({
-  isOpen,
-  onClose,
-  initialView,
-  allowRegister = false,
-  onAuthSuccess,
-}) => {
+const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialView, onAuthSuccess }) => {
   const form = useAuthForms({ isOpen, onClose, initialView, onAuthSuccess });
   const { view } = form;
+
+  // the forms differ in height, so the modal glides between them
+  const step = view.tab === 'login' ? 1 : view.step;
+  const bodyRef = useHeightMorph<HTMLDivElement>(
+    [isOpen, view.tab, step, form.signupsFull, form.emailSent].join(),
+  );
 
   const headerCopy = (() => {
     if (view.tab === 'login')
@@ -52,14 +51,17 @@ const AuthModal: React.FC<AuthModalProps> = ({
       return { title: 'Create an account', subtitle: 'New sign-ups are paused for now.' };
     if (view.tab === 'register' && view.step === 2)
       return { title: 'Finish your account', subtitle: 'Set a password to complete sign-up.' };
-    return { title: 'Create an account', subtitle: 'Enter your email to get started.' };
+    return {
+      title: 'Create an account',
+      subtitle: 'Save your rankings and share them with groups.',
+    };
   })();
 
   return (
     <Modal isOpen={isOpen} onClose={onClose} className="max-w-md p-0! overflow-hidden">
       <ModalHeader icon={faShieldHalved} title={headerCopy.title} subtitle={headerCopy.subtitle} />
 
-      <div className="px-6 py-5 space-y-4">
+      <div ref={bodyRef} className="px-6 py-5 space-y-4">
         {/* Tab switcher (only on step 1) */}
         {(view.tab === 'login' ||
           (view.tab === 'reset' && view.step !== 2) ||
@@ -90,19 +92,15 @@ const AuthModal: React.FC<AuthModalProps> = ({
                   </>
                 ),
               },
-              ...(allowRegister
-                ? [
-                    {
-                      value: 'register' as const,
-                      label: (
-                        <>
-                          <FontAwesomeIcon icon={faUserPlus} className="text-2xs" />
-                          Register
-                        </>
-                      ),
-                    },
-                  ]
-                : []),
+              {
+                value: 'register',
+                label: (
+                  <>
+                    <FontAwesomeIcon icon={faUserPlus} className="text-2xs" />
+                    Register
+                  </>
+                ),
+              },
             ]}
           />
         )}
@@ -119,10 +117,6 @@ const AuthModal: React.FC<AuthModalProps> = ({
             Back to sign in
           </button>
         )}
-
-        {/* Invite-only alert (shown on the login/register entry views when public sign-up isn't open) */}
-        {!allowRegister &&
-          (view.tab === 'login' || (view.tab === 'register' && view.step !== 2)) && <InviteAlert />}
 
         {view.tab === 'login' && (
           <LoginForm
@@ -164,7 +158,6 @@ const AuthModal: React.FC<AuthModalProps> = ({
           <RegisterInitiateForm
             email={form.email}
             setEmail={form.setEmail}
-            inviteBlocked={form.inviteBlocked}
             signupsFull={form.signupsFull}
             emailSent={form.emailSent}
             authError={form.authError}
@@ -174,16 +167,21 @@ const AuthModal: React.FC<AuthModalProps> = ({
         )}
 
         {(view.tab === 'login' ||
-          (view.tab === 'register' &&
-            view.step !== 2 &&
-            !form.inviteBlocked &&
-            !form.signupsFull &&
-            !form.emailSent)) && (
-          <GoogleSignIn
-            key={view.tab}
-            text={view.tab === 'login' ? 'signin_with' : 'signup_with'}
-            onCredential={form.handleGoogle}
-          />
+          (view.tab === 'register' && view.step !== 2 && !form.signupsFull && !form.emailSent)) && (
+          <GoogleSignIn onCredential={form.handleGoogle} />
+        )}
+
+        {view.tab === 'login' && (
+          <p className="text-center text-xs text-(--er-text-subtle)">
+            New here?{' '}
+            <button
+              type="button"
+              onClick={() => form.switchTab('register')}
+              className="font-medium text-(--er-text-primary) hover:underline"
+            >
+              Create an account
+            </button>
+          </p>
         )}
 
         {view.tab === 'register' && view.step === 2 && (

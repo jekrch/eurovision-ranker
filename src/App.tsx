@@ -113,7 +113,7 @@ const App: React.FC = () => {
     writerReadyRef.current = true;
   }, [refreshUrl]);
 
-  // boot: handle email-link deep paths, ?signup=beta gate, and ?id= shared
+  // boot: handle email-link deep paths, ?signup, and ?id= shared
   // rankings. Opens the matching modals via the controller.
   useDeepLinkBoot({ loadPublicRankingById });
 

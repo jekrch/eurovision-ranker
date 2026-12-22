@@ -89,7 +89,7 @@ const GroupsTab: React.FC<GroupsTabProps> = ({ openAuthModal }) => {
       <SignInPrompt
         icon={faUserGroup}
         title="Rank together"
-        description="Sign in to create a group and share rankings with friends."
+        description="Sign in or create an account to start a group and share rankings with friends."
         onSignIn={openAuthModal}
       />
     );

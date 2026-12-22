@@ -11,21 +11,15 @@ interface DeepLinkBootArgs {
 
 /**
  * On-mount boot handling for email-link deep paths and query deep links:
- * /complete-registration, /reset-password, ?signup=beta, /join-group?token=,
+ * /complete-registration, /reset-password, ?signup, /join-group?token=,
  * ?join=, ?quiz=<code>, and ?id=<ranking_id>. Each recognized link opens the
  * matching modal (via the modal controller) and strips its params back to the
  * SPA root so a reload or share copies a clean URL. Runs once; the URL is only
  * read at startup.
  */
 export function useDeepLinkBoot({ loadPublicRankingById }: DeepLinkBootArgs): void {
-  const {
-    setAuthModalView,
-    setAuthModalAllowRegister,
-    setAuthModalOpen,
-    setJoinGroupToken,
-    setQuizCode,
-    setQuizModalOpen,
-  } = useModalController();
+  const { setAuthModalView, setAuthModalOpen, setJoinGroupToken, setQuizCode, setQuizModalOpen } =
+    useModalController();
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -43,18 +37,15 @@ export function useDeepLinkBoot({ loadPublicRankingById }: DeepLinkBootArgs): vo
     if (path.endsWith('/complete-registration')) {
       const token = params.get('token') || '';
       setAuthModalView({ tab: 'register', step: 2, token });
-      setAuthModalAllowRegister(true);
       setAuthModalOpen(true);
       stripParamsAndPath(['token']);
     } else if (path.endsWith('/reset-password')) {
       const token = params.get('token') || '';
       setAuthModalView({ tab: 'reset', step: 2, token });
-      setAuthModalAllowRegister(false);
       setAuthModalOpen(true);
       stripParamsAndPath(['token']);
-    } else if (params.get('signup') === 'beta') {
+    } else if (params.has('signup')) {
       setAuthModalView({ tab: 'register', step: 1 });
-      setAuthModalAllowRegister(true);
       setAuthModalOpen(true);
       stripParamsAndPath(['signup']);
     } else if (path.endsWith('/join-group') && params.get('token')) {

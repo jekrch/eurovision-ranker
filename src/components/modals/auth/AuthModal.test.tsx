@@ -44,7 +44,6 @@ function renderRegister(step: 1 | 2 = 1) {
     <AuthModal
       isOpen
       onClose={() => {}}
-      allowRegister
       initialView={{ tab: 'register', step, token: step === 2 ? 'emailed-token' : undefined }}
     />,
     { wrapper: storeWrapper(makeTestStore()) },
@@ -61,7 +60,7 @@ describe('AuthModal sign-up at capacity', () => {
     await waitFor(() => expect(capacityNotice()).not.toBeNull());
     expect(screen.queryByPlaceholderText('Email address')).toBeNull();
     expect(screen.getByText(/check back in the future/i)).toBeTruthy();
-    expect(screen.queryByText(/enter your email/i)).toBeNull();
+    expect(screen.queryByText(/save your rankings/i)).toBeNull();
   });
 
   it('shows the sign-up form while sign-ups are open', async () => {
@@ -82,7 +81,6 @@ describe('AuthModal sign-up at capacity', () => {
     fireEvent.click(screen.getByRole('button', { name: /create account/i }));
 
     await waitFor(() => expect(capacityNotice()).not.toBeNull());
-    expect(screen.queryByText(/private preview/i)).toBeNull();
   });
 
   it('says so when finishing a sign-up after the cap was reached', async () => {
@@ -153,10 +151,16 @@ describe('AuthModal sign in', () => {
     expect(await screen.findByText(message)).toBeTruthy();
   });
 
-  it('says invites are needed when sign-up is not offered', () => {
+  it.each([
+    ['the tab', 'Register'],
+    ['the link under the form', 'Create an account'],
+  ])('leads to sign-up from %s', async (_, label) => {
+    api({ open: true });
     renderModal();
+    fireEvent.click(screen.getByText(label));
 
-    expect(screen.getByText(/private preview/i)).toBeTruthy();
+    expect(await screen.findByRole('button', { name: 'Create Account' })).toBeTruthy();
+    expect(screen.queryByPlaceholderText('Password')).toBeNull();
   });
 });
 
@@ -210,14 +214,14 @@ describe('AuthModal sign-up', () => {
       '/auth/register/status': respondWith(200, JSON.stringify({ open: true })),
       '/auth/register/initiate': respondWith(200, '{}'),
     });
-    renderModal({ allowRegister: true, initialView: { tab: 'register', step: 1 } });
+    renderModal({ initialView: { tab: 'register', step: 1 } });
     type('Email address', 'new@example.com');
     submit('Email address');
 
     expect(await screen.findByText(/for a verification link/i)).toBeTruthy();
   });
 
-  it('says invites are needed for an address that is not allowed', async () => {
+  it('explains when an address is not allowed to sign up', async () => {
     answer({
       '/auth/register/status': respondWith(200, JSON.stringify({ open: true })),
       '/auth/register/initiate': respondWith(
@@ -225,16 +229,17 @@ describe('AuthModal sign-up', () => {
         'registration is currently limited to invited users',
       ),
     });
-    renderModal({ allowRegister: true, initialView: { tab: 'register', step: 1 } });
+    renderModal({ initialView: { tab: 'register', step: 1 } });
     type('Email address', 'new@example.com');
     submit('Email address');
 
-    expect(await screen.findByText(/private preview/i)).toBeTruthy();
+    expect(await screen.findByText(/can't create an account for this email/i)).toBeTruthy();
+    expect(screen.getByPlaceholderText('Email address')).toBeTruthy();
   });
 
   it('still offers the form when the status check fails', async () => {
     answer({ '/auth/register/status': new TypeError('Failed to fetch') });
-    renderModal({ allowRegister: true, initialView: { tab: 'register', step: 1 } });
+    renderModal({ initialView: { tab: 'register', step: 1 } });
 
     await waitFor(() => expect(fetchMock).toHaveBeenCalled());
     expect(screen.getByPlaceholderText('Email address')).toBeTruthy();
@@ -245,7 +250,6 @@ describe('AuthModal sign-up', () => {
       '/auth/register/complete': respondWith(200, JSON.stringify({ token: 'first-token' })),
     });
     const { onClose } = renderModal({
-      allowRegister: true,
       initialView: { tab: 'register', step: 2, token: 'emailed-token' },
     });
     type('Password', 'password123');

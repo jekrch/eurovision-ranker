@@ -59,7 +59,6 @@ const AppModals: React.FC<AppModalsProps> = ({ setRefreshUrl }) => {
     authModalOpen,
     setAuthModalOpen,
     authModalView,
-    authModalAllowRegister,
     quizModalOpen,
     setQuizModalOpen,
     quizCode,
@@ -219,7 +218,6 @@ const AppModals: React.FC<AppModalsProps> = ({ setRefreshUrl }) => {
         isOpen={authModalOpen}
         onClose={() => setAuthModalOpen(false)}
         initialView={authModalView}
-        allowRegister={authModalAllowRegister}
         onAuthSuccess={() => {
           // Pre-seed the ConfigModal's sticky-tab storage so a first-mount
           // (modal never opened this session) still lands on Account.

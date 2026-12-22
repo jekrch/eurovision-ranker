@@ -32,7 +32,7 @@ export function areRankingsSet(): boolean {
   return categoryRankingsExist(urlParams);
 }
 
-// Auth deep-links (?signup=beta, /complete-registration, /reset-password) should
+// Auth deep-links (?signup, /complete-registration, /reset-password) should
 // skip the welcome overlay — otherwise it covers the AuthModal and a click on the
 // overlay outside the auth modal can close the auth modal too.
 export function isAuthDeepLink(): boolean {
@@ -42,7 +42,7 @@ export function isAuthDeepLink(): boolean {
     path.endsWith('/complete-registration') ||
     path.endsWith('/reset-password') ||
     path.endsWith('/join-group') ||
-    params.get('signup') === 'beta'
+    params.has('signup')
   );
 }
 

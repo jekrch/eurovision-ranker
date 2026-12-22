@@ -99,6 +99,12 @@ bun run start
 
 The application will be available at `http://localhost:3000`.
 
+To show the "Sign in with Google" button, set the OAuth client ID in `.env.local`, which Vite reads for both the dev server and builds. It must match the API's `GOOGLE_CLIENT_ID`; see [eurovision-api](https://github.com/jekrch/eurovision-api) for how to create one. Without it the button is left out.
+
+```
+VITE_GOOGLE_CLIENT_ID=your-client-id.apps.googleusercontent.com
+```
+
 ### Running Tests
 
 ```

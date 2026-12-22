@@ -14,6 +14,7 @@ import ModalHeader from '../ModalHeader';
 import { InviteAlert } from './AuthFormElements';
 import { tabBtn, tabThumb } from './authStyles';
 import { AuthView } from './authTypes';
+import GoogleSignIn from './GoogleSignIn';
 import LoginForm from './LoginForm';
 import { RegisterCompleteForm, RegisterInitiateForm } from './RegisterForm';
 import { ResetCompleteForm, ResetInitiateForm } from './ResetForm';
@@ -169,6 +170,19 @@ const AuthModal: React.FC<AuthModalProps> = ({
             authError={form.authError}
             loading={form.loading}
             onSubmit={form.handleRegisterInitiate}
+          />
+        )}
+
+        {(view.tab === 'login' ||
+          (view.tab === 'register' &&
+            view.step !== 2 &&
+            !form.inviteBlocked &&
+            !form.signupsFull &&
+            !form.emailSent)) && (
+          <GoogleSignIn
+            key={view.tab}
+            text={view.tab === 'login' ? 'signin_with' : 'signup_with'}
+            onCredential={form.handleGoogle}
           />
         )}
 

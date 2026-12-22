@@ -7,6 +7,7 @@ import { loginSuccess, setAuthError, setAuthStatus } from '../../../redux/rootSl
 import { AppState } from '../../../redux/store';
 import {
   login as apiLogin,
+  loginWithGoogle,
   passwordResetComplete,
   passwordResetInitiate,
   registerComplete,
@@ -149,6 +150,40 @@ export function useAuthForms({ isOpen, onClose, initialView, onAuthSuccess }: Us
     }
   };
 
+  const handleGoogleError = (e: unknown) => {
+    if (e instanceof ApiError) {
+      if (e.kind === 'unauthorized') {
+        dispatch(setAuthError("Google sign-in didn't work. Please try again."));
+        return;
+      }
+      if (e.kind === 'forbidden' && view.tab === 'login') {
+        dispatch(setAuthError("This Google account hasn't been invited yet."));
+        return;
+      }
+      if (e.status === 409) {
+        dispatch(
+          setAuthError('This email already has an account. Please sign in with your password.'),
+        );
+        return;
+      }
+    }
+    handleApiError(e, { onForbiddenRegister: true });
+  };
+
+  const handleGoogle = async (credential: string) => {
+    dispatch(setAuthStatus('loading'));
+    try {
+      const res = await loginWithGoogle(credential);
+      const user = res.user ?? userFromToken(res.token) ?? { id: '', email: '' };
+      dispatch(loginSuccess({ token: res.token, user }));
+      toast.success('Signed in.');
+      onAuthSuccess?.();
+      onClose();
+    } catch (err) {
+      handleGoogleError(err);
+    }
+  };
+
   const handleResetInitiate = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email) return;
@@ -231,6 +266,7 @@ export function useAuthForms({ isOpen, onClose, initialView, onAuthSuccess }: Us
     emailSent,
     switchTab,
     handleLogin,
+    handleGoogle,
     handleResetInitiate,
     handleResetComplete,
     handleRegisterInitiate,

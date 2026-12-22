@@ -68,6 +68,17 @@ export function login(payload: LoginPayload): Promise<AuthResponse> {
   });
 }
 
+// signs in with the ID token from Google's button, registering if need be
+export function loginWithGoogle(credential: string): Promise<AuthResponse> {
+  return request<AuthResponse>({
+    method: 'POST',
+    path: '/auth/google',
+    body: { credential },
+    auth: false,
+    isAuthEndpoint: true,
+  });
+}
+
 export function passwordResetInitiate(payload: InitiatePasswordResetPayload): Promise<void> {
   return request<void>({
     method: 'POST',

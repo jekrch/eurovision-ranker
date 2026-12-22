@@ -44,6 +44,8 @@ export default defineConfig({
     server: {
         open: true,
         port: 3000,
+        // Google's sign-in button needs the origin sent to it over plain http
+        headers: { 'Referrer-Policy': 'no-referrer-when-downgrade' },
         proxy: {
             '/api': {
                 target: 'https://api.eurovision-ranker.com',

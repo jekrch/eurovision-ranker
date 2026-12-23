@@ -132,6 +132,26 @@ describe('predicting', () => {
   });
 });
 
+describe('predicting the qualifiers of a semi-final', () => {
+  const inSemi = entries.map((e) => ({ ...e, contestant: { semiFinal: 1 } }));
+
+  it('asks for ten countries in no particular order', async () => {
+    fetchEntries.mockResolvedValue(inSemi);
+    await showPool(pool({ round: 'sf1', my_picks: topTen }));
+    expect(screen.getByText('Your qualifiers (10 of 10)')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /Move Country/ })).toBeNull();
+  });
+
+  it('gives a removed country back to choose from', async () => {
+    fetchEntries.mockResolvedValue(inSemi);
+    await showPool(pool({ round: 'sf1', my_picks: topTen }));
+    fireEvent.click(screen.getByRole('button', { name: 'Remove Country 01' }));
+    expect(screen.getByText('Your qualifiers (9 of 10)')).toBeTruthy();
+    fireEvent.click(screen.getByText('Country 01'));
+    expect(screen.getByText('Your qualifiers (10 of 10)')).toBeTruthy();
+  });
+});
+
 describe('a locked pool', () => {
   const predictions = [
     { user_id: 'u1', picks: [...topTen].reverse(), submitted_at: '' },
@@ -155,6 +175,31 @@ describe('a locked pool', () => {
     expect(screen.getByText('sigrit')).toBeTruthy();
   });
 
+  it('names a predictor who has since left the group', async () => {
+    const left = [
+      { user_id: 'u8', username: 'loreen', picks: topTen, submitted_at: '' },
+      { user_id: 'u9', picks: topTen, submitted_at: '' },
+    ];
+    api.listPoolEntries.mockResolvedValue({ locked: true, entries: left });
+    await showPool(pool({ locked: true }));
+    expect(screen.getByText('loreen')).toBeTruthy();
+    expect(screen.getByText('Member')).toBeTruthy();
+  });
+
+  it('says so when nobody predicted', async () => {
+    api.listPoolEntries.mockResolvedValue({ locked: true, entries: null });
+    await showPool(pool({ locked: true }));
+    expect(screen.getByText('Nobody predicted this one.')).toBeTruthy();
+  });
+
+  it("says so when the predictions or the entries can't be loaded", async () => {
+    fetchEntries.mockRejectedValue(new Error('offline'));
+    api.listPoolEntries.mockRejectedValue(new Error('offline'));
+    await showPool(pool({ locked: true }));
+    expect(screen.getByText("Couldn't load the year's entries.")).toBeTruthy();
+    expect(toast.error).toHaveBeenCalled();
+  });
+
   it('can be deleted but not moved', async () => {
     api.listPoolEntries.mockResolvedValue({ locked: true, entries: [] });
     await showPool(pool({ locked: true }), true);
@@ -173,6 +218,39 @@ describe('running a pool', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Move' }));
     await act(async () => {});
     expect(actions.moveLock).toHaveBeenCalledWith('p1', new Date('2099-05-16T20:00').toISOString());
+  });
+
+  it('keeps the new time on screen when moving the lock fails', async () => {
+    actions.moveLock.mockResolvedValueOnce(false);
+    await showPool(pool(), true);
+    fireEvent.click(screen.getByRole('button', { name: /Move lock time/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Move' }));
+    await act(async () => {});
+    expect(screen.getByLabelText('New lock time')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+    expect(screen.queryByLabelText('New lock time')).toBeNull();
+  });
+
+  it('checks the pool again once its lock time passes', async () => {
+    vi.useFakeTimers();
+    try {
+      await showPool(pool({ locks_at: new Date(Date.now() + 60_000).toISOString() }));
+      act(() => void vi.advanceTimersByTime(59_000));
+      expect(actions.refresh).not.toHaveBeenCalled();
+      act(() => void vi.advanceTimersByTime(3_000));
+      expect(actions.refresh).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('stays open when the pool could not be created', async () => {
+    const onClose = vi.fn();
+    render(<NewPoolSheet onCreate={async () => false} onClose={onClose} />);
+    await act(async () => {});
+    fireEvent.click(screen.getByRole('button', { name: 'Open pool' }));
+    await act(async () => {});
+    expect(onClose).not.toHaveBeenCalled();
   });
 
   it('keeps the controls from other members', async () => {
@@ -211,7 +289,73 @@ describe('running a pool', () => {
   });
 });
 
+describe('the list of pools', () => {
+  const props = { loading: false, isOwner: false, onOpen: vi.fn(), onNew: vi.fn() };
+
+  it('shows where each pool stands and opens the one tapped', () => {
+    const open = pool({ submitted: ['u2'] });
+    const locked = pool({ id: 'p2', round: 'sf1', locked: true, submitted: ['u1', 'u2'] });
+    render(<GroupPoolsSection {...props} pools={[open, locked]} />);
+    const [first, second] = screen.getAllByRole('button');
+    expect(first!.textContent).toMatch(/Locks in .+ · 1 predicted · you haven't yet$/);
+    expect(second!.textContent).toMatch(/Locked · 2 predicted$/);
+    fireEvent.click(second!);
+    expect(props.onOpen).toHaveBeenCalledWith(locked);
+  });
+
+  it("doesn't nag a member who has predicted, and says when a lock is due", () => {
+    render(
+      <GroupPoolsSection
+        {...props}
+        pools={[pool({ my_picks: topTen, locks_at: '2020-01-01T00:00:00Z' })]}
+      />,
+    );
+    expect(screen.getByRole('button').textContent).toMatch(/Locking now · 0 predicted$/);
+  });
+
+  it('says it is loading until the pools arrive', () => {
+    render(<GroupPoolsSection {...props} pools={undefined} loading />);
+    expect(screen.getByText('Loading…')).toBeTruthy();
+  });
+});
+
 describe('useGroupPools', () => {
+  it.each([
+    ['create', 'createPool', 'Pool opened.'],
+    ['moveLock', 'movePoolLock', 'Lock time moved.'],
+    ['remove', 'deletePool', 'Pool deleted.'],
+  ] as const)('confirms %s and reads the pools again', async (action, call, message) => {
+    api[call].mockResolvedValue(undefined);
+    const { result } = renderHook(() => useGroupPools('g1'));
+    await act(async () => {});
+    let ok = false;
+    await act(async () => {
+      if (action === 'create') {
+        ok = await result.current.create({
+          contest: 'esc',
+          year: 2026,
+          round: 'f',
+          locks_at: '2099-05-15T19:00:00Z',
+        });
+      } else if (action === 'moveLock') {
+        ok = await result.current.moveLock('p1', '2099-05-15T19:00:00Z');
+      } else ok = await result.current.remove('p1');
+    });
+    expect(ok).toBe(true);
+    expect(toast.success).toHaveBeenCalledWith(message);
+    expect(api.listPools).toHaveBeenCalledTimes(2);
+  });
+
+  it('reports a list that cannot be loaded, and treats none as empty', async () => {
+    api.listPools.mockRejectedValueOnce(new Error('offline')).mockResolvedValue(null);
+    const { result } = renderHook(() => useGroupPools('g1'));
+    await act(async () => {});
+    expect(toast.error).toHaveBeenCalled();
+    expect(result.current.pools).toBeUndefined();
+    await act(async () => result.current.refresh());
+    expect(result.current.pools).toEqual([]);
+  });
+
   it('reads the pools again when saving finds that one has locked', async () => {
     api.listPools.mockResolvedValueOnce([pool()]).mockResolvedValue([pool({ locked: true })]);
     api.savePoolEntry.mockRejectedValue(

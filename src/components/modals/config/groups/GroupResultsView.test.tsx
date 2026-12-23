@@ -7,7 +7,13 @@ import { CountryContestant } from '../../../../data/CountryContestant';
 import { Group, SharedRanking } from '../../../../utilities/api/types';
 import GroupResultsView from './GroupResultsView';
 
-const { fetchEntries } = vi.hoisted(() => ({ fetchEntries: vi.fn() }));
+const { fetchEntries, saveImage } = vi.hoisted(() => ({
+  fetchEntries: vi.fn(),
+  saveImage: vi.fn(),
+}));
+vi.mock('../../../../utilities/groups/groupResultsImage', () => ({
+  downloadGroupResultsImage: saveImage,
+}));
 vi.mock('../../../../utilities/ContestantRepository', () => ({
   fetchCountryContestantsByYear: fetchEntries,
 }));
@@ -117,6 +123,42 @@ describe('GroupResultsView', () => {
     await show([votes[0]!]);
     expect(screen.getByText('1 member voted')).toBeTruthy();
     expect(screen.queryByRole('button', { name: /Reveal the votes/ })).toBeNull();
+  });
+
+  it('saves an image of the scoreboard on screen', async () => {
+    await show(votes);
+    fireEvent.click(screen.getByRole('button', { name: /Save image/ }));
+    expect(saveImage).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        groupName: 'Group',
+        subtitle: expect.stringMatching(/2026 · 2 members voted$/),
+        rows: expect.arrayContaining([
+          { countryKey: 'bb', country: 'Armenia', detail: 'Song b', value: '24' },
+        ]),
+      }),
+      '2026',
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Average place' }));
+    fireEvent.click(screen.getByRole('button', { name: /Save image/ }));
+    const [image] = saveImage.mock.lastCall!;
+    expect(image.subtitle).toMatch(/average place$/);
+    expect(image.rows[0].value).toBe('1.0');
+  });
+
+  it('leaves the real result out until the contest has one', async () => {
+    fetchEntries.mockResolvedValue(
+      entries.map((e) => ({ ...e, contestant: { song: e.contestant!.song } })),
+    );
+    await show(votes);
+    expect(screen.queryByText(/in the final/)).toBeNull();
+  });
+
+  it('shows the least alike pair once three members have voted', async () => {
+    await show([...votes, shared('u3', '?r=acb', '')]);
+    expect(screen.getByText('Least alike')).toBeTruthy();
+    // no longer in the group's member list, with an unnamed ranking
+    expect(screen.getByText('Member')).toBeTruthy();
+    expect(screen.getByText('Untitled')).toBeTruthy();
   });
 
   it('says how to get results when nothing is shared', async () => {

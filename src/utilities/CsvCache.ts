@@ -15,13 +15,28 @@ function getFileContents(file: string): Promise<string> {
   return promise;
 }
 
+/**
+ * Combines CSV files that share the same columns into one. Each file starts on
+ * its own line even if the one before has no final line break, and only the
+ * first header is kept so the others aren't read as entries.
+ */
+function joinCsv(contents: string[]): string {
+  const headerOf = (text: string) => text.split('\n', 1)[0]!.trim();
+  const header = headerOf(contents[0]!);
+
+  return contents.reduce((joined, text) => {
+    const rows = headerOf(text) === header ? text.slice(text.indexOf('\n') + 1) : text;
+    return joined.endsWith('\n') ? joined + rows : `${joined}\n${rows}`;
+  });
+}
+
 function getJoinedContents(files: string[]): Promise<string> {
   if (files.length === 1) return getFileContents(files[0]!);
 
   const key = files.join('+');
   let promise = joinedCache.get(key);
   if (!promise) {
-    promise = Promise.all(files.map(getFileContents)).then((contents) => contents.join(''));
+    promise = Promise.all(files.map(getFileContents)).then((contents) => joinCsv(contents));
     joinedCache.set(key, promise);
   }
   return promise;

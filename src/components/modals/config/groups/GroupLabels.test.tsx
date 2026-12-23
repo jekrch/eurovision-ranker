@@ -50,6 +50,24 @@ describe('GroupMembersSection', () => {
     expect(screen.queryByText('me@example.com')).toBeNull();
   });
 
+  it('lets the owner act on the other members but not on themselves', () => {
+    const onRemove = vi.fn();
+    const onMakeOwner = vi.fn();
+    render(
+      <GroupMembersSection
+        detail={group([member('u1'), member('u2', 'sigrit')])}
+        user={me}
+        onRemove={onRemove}
+        onMakeOwner={onMakeOwner}
+      />,
+    );
+    expect(screen.getAllByRole('button')).toHaveLength(2);
+    fireEvent.click(screen.getByRole('button', { name: 'Remove sigrit from the group' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Make sigrit the owner' }));
+    expect(onRemove).toHaveBeenCalledWith(expect.objectContaining({ user_id: 'u2' }));
+    expect(onMakeOwner).toHaveBeenCalledWith(expect.objectContaining({ user_id: 'u2' }));
+  });
+
   it('shows a loading state before members arrive', () => {
     render(<GroupMembersSection detail={group()} user={null} />);
     expect(screen.getByText('Loading…')).toBeTruthy();

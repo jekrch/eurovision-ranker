@@ -93,6 +93,18 @@ describe('fetchContestantCsv', () => {
     expect(result).toBe('archive\ncurrent\n');
   });
 
+  it.each(['', '\n'])(
+    'keeps every entry intact and repeats no header when the archive ends with %j',
+    async (ending) => {
+      const { fetchContestantCsv } = await loadCsvCache();
+      fetchMock.mockImplementation(async (url: string) =>
+        csvResponse(String(url).endsWith('main.csv') ? `id,url\na,one${ending}` : 'id,url\nb,two'),
+      );
+
+      expect(await fetchContestantCsv()).toBe('id,url\na,one\nb,two');
+    },
+  );
+
   it('covers every year by default', async () => {
     const { fetchContestantCsv } = await loadCsvCache();
 

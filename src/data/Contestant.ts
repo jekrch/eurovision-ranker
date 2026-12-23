@@ -12,6 +12,10 @@ export interface ContestantData {
   /** Placement across the whole contest, counting semi-final eliminations. */
   contestRank?: number;
   semiFinalsRank?: number;
+  /** Which semi-final the entry competed in (1 or 2), where known. */
+  semiFinal?: number;
+  /** Running order in the grand final, so also a sign of having qualified. */
+  runningFinal?: number;
   votes?: ContestantVotes;
   year?: string;
   /** Contest the entry competed in. Missing means the traditional contest. */
@@ -27,6 +31,8 @@ export class Contestant implements ContestantData {
   finalsRank?: number;
   contestRank?: number;
   semiFinalsRank?: number;
+  semiFinal?: number;
+  runningFinal?: number;
   votes?: ContestantVotes;
   year?: string;
   contest?: ContestId;
@@ -40,6 +46,8 @@ export class Contestant implements ContestantData {
       this.finalsRank = data.finalsRank;
       this.contestRank = data.contestRank;
       this.semiFinalsRank = data.semiFinalsRank;
+      this.semiFinal = data.semiFinal;
+      this.runningFinal = data.runningFinal;
       this.votes = data.votes;
       this.year = data.year;
       this.contest = data.contest;
@@ -73,6 +81,8 @@ export class Contestant implements ContestantData {
       semiFinalsRank: this.semiFinalsRank,
       votes: this.votes,
       year: this.year,
+      ...(this.semiFinal ? { semiFinal: this.semiFinal } : {}),
+      ...(this.runningFinal ? { runningFinal: this.runningFinal } : {}),
       ...(this.contest ? { contest: this.contest } : {})
     };
   }

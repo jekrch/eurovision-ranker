@@ -125,7 +125,7 @@ Eurovision Ranker utilizes data from the [Eurovision-Dataset](https://github.com
 
 The app has always been deliberately serverless: rankings live in the URL and nothing is stored on a backend. I'm now adding an optional account layer on top of that, backed by a companion Go + Postgres service ([eurovision-api](https://github.com/jekrch/eurovision-api)). It keeps the URL-as-source-of-truth model intact: the stored ranking is the same compressed string the URL already uses, so accounts are additive rather than a rewrite.
 
-The first wave covers registration (with email verification and password reset), saving named rankings to your account, and ranking groups: create a group, invite people with single-use links, and share rankings within it. Sign-up is open to everyone, with an email address or a Google account. The rest of the planned functionality is on the way.
+The first wave covers registration (with email verification and password reset), saving named rankings to your account, and ranking groups: create a group, invite people with single-use links, and share rankings within it. A group's shared rankings add up to a scoreboard, which can be revealed vote by vote, and the owner can open prediction pools for a final or semi-final. Sign-up is open to everyone, with an email address or a Google account. The rest of the planned functionality is on the way.
 
 ## License
 

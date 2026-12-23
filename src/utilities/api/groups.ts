@@ -49,6 +49,21 @@ export function leaveGroup(id: string): Promise<{ message: string }> {
   });
 }
 
+export function removeGroupMember(id: string, userId: string): Promise<{ message: string }> {
+  return request<{ message: string }>({
+    method: 'DELETE',
+    path: `/api/groups/${encodeURIComponent(id)}/members/${encodeURIComponent(userId)}`,
+  });
+}
+
+export function transferGroup(id: string, userId: string): Promise<{ message: string }> {
+  return request<{ message: string }>({
+    method: 'POST',
+    path: `/api/groups/${encodeURIComponent(id)}/owner`,
+    body: { user_id: userId },
+  });
+}
+
 // Invites
 
 export function createInvite(groupId: string): Promise<GroupInvite> {

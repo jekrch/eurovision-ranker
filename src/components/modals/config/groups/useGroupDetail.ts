@@ -20,10 +20,18 @@ import {
   leaveGroup,
   listGroupRankings,
   listInvites,
+  removeGroupMember,
   revokeInvite,
+  transferGroup,
   unshareRankingFromGroup,
 } from '../../../../utilities/api/groups';
-import { ApiError, Group, GroupInvite, SharedRanking } from '../../../../utilities/api/types';
+import {
+  ApiError,
+  Group,
+  GroupInvite,
+  GroupMember,
+  SharedRanking,
+} from '../../../../utilities/api/types';
 import { apiErrToast } from '../cloud/helpers';
 
 /**
@@ -48,6 +56,8 @@ export function useGroupDetail(
   const [editing, setEditing] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [confirmLeave, setConfirmLeave] = useState(false);
+  const [confirmRemove, setConfirmRemove] = useState<GroupMember | null>(null);
+  const [confirmMakeOwner, setConfirmMakeOwner] = useState<GroupMember | null>(null);
   const [confirmUnshare, setConfirmUnshare] = useState<SharedRanking | null>(null);
   const [confirmLoad, setConfirmLoad] = useState<SharedRanking | null>(null);
 
@@ -154,6 +164,29 @@ export function useGroupDetail(
     }
   };
 
+  const handleRemoveMember = async (m: GroupMember) => {
+    try {
+      await removeGroupMember(groupId, m.user_id);
+      toast.success('Member removed.');
+    } catch (e) {
+      apiErrToast(e, 'Failed to remove the member.');
+      return;
+    }
+    // what they shared went with them
+    await Promise.all([fetchDetail(), fetchShared()]);
+  };
+
+  const handleMakeOwner = async (m: GroupMember) => {
+    try {
+      await transferGroup(groupId, m.user_id);
+      toast.success('The group has a new owner.');
+    } catch (e) {
+      apiErrToast(e, 'Failed to change the owner.');
+      return;
+    }
+    await fetchDetail();
+  };
+
   const handleNewInvite = async () => {
     try {
       const inv = await createInvite(groupId);
@@ -222,6 +255,10 @@ export function useGroupDetail(
     setConfirmDelete,
     confirmLeave,
     setConfirmLeave,
+    confirmRemove,
+    setConfirmRemove,
+    confirmMakeOwner,
+    setConfirmMakeOwner,
     confirmUnshare,
     setConfirmUnshare,
     confirmLoad,
@@ -233,6 +270,8 @@ export function useGroupDetail(
     fetchInvites,
     handleDelete,
     handleLeave,
+    handleRemoveMember,
+    handleMakeOwner,
     handleNewInvite,
     handleCopyInvite,
     handleRevokeInvite,

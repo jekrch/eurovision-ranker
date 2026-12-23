@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import Papa from 'papaparse';
 
 import { getContestInfo, getYearSummaries } from './ContestInfoRepository';
 
@@ -57,7 +58,6 @@ describe('getYearSummaries', () => {
         ?.winners.map((w) => w.countryKey)
         .sort(),
     ).toEqual(['es', 'fr', 'gb', 'nl']);
-    // 2024 has no place_final, so place_contest stands in
     expect(summaries.get('2024')?.winners.map((w) => w.countryKey)).toEqual(['ch']);
     expect(summaries.get('2024')?.winnersFromPoints).toBe(false);
   });
@@ -67,9 +67,31 @@ describe('getYearSummaries', () => {
   });
 
   it('falls back to final points for a year with no placings yet', async () => {
-    const summary = (await getYearSummaries('esc')).get('2026')!;
+    // the shipped data with 2026's placings taken out
+    vi.resetModules();
+    const { fetchContestantCsv } = await import('./CsvCache');
+    const { getYearSummaries: freshSummaries } = await import('./ContestInfoRepository');
+    const blankPlaces = (csv: string) => {
+      const { data, meta } = Papa.parse(csv, { header: true }) as {
+        data: Record<string, string>[];
+        meta: { fields: string[] };
+      };
+      const rows = data.map((r) =>
+        r.year === '2026' ? { ...r, place_final: '', place_contest: '' } : r,
+      );
+      return Papa.unparse({ fields: meta.fields, data: rows });
+    };
+    const original = globalThis.fetch;
+    vi.stubGlobal('fetch', async (url: string) => {
+      const text = await (await original(url)).text();
+      return { text: async () => (url.includes('main') ? blankPlaces(text) + '\n' : text) };
+    });
+    await fetchContestantCsv('', 'esc');
+    vi.stubGlobal('fetch', original);
+
+    const summary = (await freshSummaries('esc')).get('2026')!;
     expect(summary.winnersFromPoints).toBe(true);
     expect(summary.winners).toHaveLength(1);
-    expect(summary.winners[0]!.song).toBeTruthy();
+    expect(summary.winners[0]!.song).toBe('Bangaranga');
   });
 });

@@ -13,10 +13,9 @@ import { fetchCountryContestantsByYear } from '../ContestantRepository';
 
 /**
  * Years selectable in the quiz: real contests with results (no 2020 cancellation).
- * The current contest (defaultYear) is included — its contestants live in
- * mainCurrent.csv and its votes in votesCurrent.csv. mainCurrent.csv carries no
- * finals placement, so ranks for it are derived from total points (see
- * withDerivedRanks).
+ * The current contest (defaultYear) is included: its contestants live in
+ * mainCurrent.csv and its votes in votesCurrent.csv. If the votes arrive before
+ * the placings, ranks are derived from total points (see withDerivedRanks).
  */
 export const QUIZ_YEARS: string[] = supportedYears.filter((y) => y !== '2020');
 
@@ -57,7 +56,7 @@ const toEntry = (cc: CountryContestant): Entry | null => {
 
 /**
  * Fill in finals ranks for a year that has none. The current contest's
- * mainCurrent.csv has no placement column, but votesCurrent.csv supplies total
+ * mainCurrent.csv may not have its placings yet, but votesCurrent.csv supplies total
  * points (populated onto each entry's `total`). When no entry has a rank, derive
  * one by ordering on total points so the result-based question types (winner,
  * placement, zero points, televote, jury) work for the current contestants/votes

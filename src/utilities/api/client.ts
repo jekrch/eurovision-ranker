@@ -37,7 +37,7 @@ export function registerUnauthorizedHandler(handler: UnauthorizedHandler | null)
 }
 
 export interface RequestOptions {
-  method?: 'GET' | 'POST' | 'PATCH' | 'DELETE';
+  method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
   path: string;
   body?: unknown;
   auth?: boolean;

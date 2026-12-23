@@ -10,6 +10,7 @@ import SignInPrompt from './cloud/SignInPrompt';
 import { sectionLabel } from './cloud/styles';
 import AccountHeader from './saved/AccountHeader';
 import CurrentRankingCard from './saved/CurrentRankingCard';
+import DeleteAccount from './saved/DeleteAccount';
 import SavedRankingRow from './saved/SavedRankingRow';
 import ShareWithGroupsSheet from './saved/ShareWithGroupsSheet';
 import { useSavedRankings } from './saved/useSavedRankings';
@@ -112,6 +113,8 @@ const SavedRankingsTab: React.FC<SavedRankingsTabProps> = ({ openAuthModal }) =>
           </ul>
         )}
       </div>
+
+      <DeleteAccount email={c.user.email} onDeleted={c.logout} />
 
       <GlobalConfirmationModal
         isOpen={!!c.confirmDelete}

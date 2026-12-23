@@ -61,6 +61,13 @@ describe('contestant files', () => {
     expect(duplicates(uids)).toEqual([]);
   });
 
+  it('has a winner for every year the contest was held', () => {
+    const rows = [...main, ...mainCurrent];
+    const won = new Set(rows.filter((r) => r.place_final === '1').map((r) => r.year));
+    const held = supportedYears.filter((y) => y !== '2020');
+    expect(held.filter((y) => !won.has(y))).toEqual([]);
+  });
+
   it('keeps Asia entries out of the traditional contest files', () => {
     const asiaUids = new Set(asia.map((row) => row.id));
     expect([...main, ...mainCurrent].filter((row) => asiaUids.has(row.id))).toEqual([]);

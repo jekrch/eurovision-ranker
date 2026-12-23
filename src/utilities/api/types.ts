@@ -107,6 +107,45 @@ export interface SharedRanking extends UserRanking {
   shared_at: string;
 }
 
+/** The show a prediction pool is about: the final or one of the semi-finals. */
+export type PoolRound = 'f' | 'sf1' | 'sf2';
+
+export interface Pool {
+  id: string;
+  group_id: string;
+  contest: string;
+  year: number;
+  round: PoolRound;
+  locks_at: string;
+  created_at: string;
+  /** Decided by the server's clock. */
+  locked: boolean;
+  /** Ids of the members who have predicted. */
+  submitted: string[];
+  /** Your own picks, as country keys with the best first. */
+  my_picks?: string[];
+}
+
+export interface PoolEntry {
+  user_id: string;
+  username?: string;
+  picks: string[];
+  submitted_at: string;
+}
+
+export interface PoolEntries {
+  locked: boolean;
+  /** Only your own until the pool locks. */
+  entries: PoolEntry[];
+}
+
+export interface CreatePoolPayload {
+  contest: string;
+  year: number;
+  round: PoolRound;
+  locks_at: string;
+}
+
 export interface CreateGroupPayload {
   name: string;
   description?: string;

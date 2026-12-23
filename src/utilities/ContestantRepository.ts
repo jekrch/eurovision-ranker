@@ -238,6 +238,8 @@ function createContestant(
     finalsRank: resolveFinalsRank(row, yearsWithFinalsPlacements),
     contestRank: parseOptionalInt(row.place_contest),
     semiFinalsRank: parseOptionalInt(row.place_sf),
+    semiFinal: parseOptionalInt(row.sf_num),
+    runningFinal: parseOptionalInt(row.running_final),
     year: row.year,
     contest,
     votes: {

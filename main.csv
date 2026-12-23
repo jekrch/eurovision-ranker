@@ -1683,114 +1683,114 @@ bky,2022,me,Montenegro,Vladana,Breathe,37,2,,15,,,17,33,,,22,11,Darko Dimitrov;V
 bkz,2022,bg,Bulgaria,Intelligent Music Project,Intention,38,1,,7,,,16,29,,,18,11,Milen Vrabevski,,HySI2igCcx4
 bk0,2022,ge,Georgia,Circus Mircus,Lock Me In,39,2,,5,,,18,22,,,9,13,Bavonc Gevorkyan;Damocles Stavriadis;Iago Waitman;Igor Von Lichtenstein,,qgukml7zDAA
 bk1,2022,si,Slovenia,LPS,Disko,40,1,,5,,,17,15,,,8,7,Filip Vidušin;Gašper Hlupič;Jakob Korošec;Mark Semeja;Zala Velenšek;Žiga Žvižej,,g8Ezl7xucCU
-bk3,2023,fi,Finland,Käärijä,Cha Cha Cha,2,1,13,15,2,526,1,177,376,150,,,Aleksi Nurmi;Johannes Naukkarinen;Jukka Sorsa,Jere Pöyhönen,znWi3zN8Ucg
-bk4,2023,il,Israel,Noa Kirel,Unicorn,3,1,23,9,3,362,3,127,185,177,,,Doron Medalie;May Sfadia;Noa Kirel;Yinon Yahel,,r4wbdKmM3bQ
+bk3,2023,fi,Finland,Käärijä,Cha Cha Cha,2,1,13,15,2,526,1,177,376,150,177,,Aleksi Nurmi;Johannes Naukkarinen;Jukka Sorsa,Jere Pöyhönen,znWi3zN8Ucg
+bk4,2023,il,Israel,Noa Kirel,Unicorn,3,1,23,9,3,362,3,127,185,177,127,,Doron Medalie;May Sfadia;Noa Kirel;Yinon Yahel,,r4wbdKmM3bQ
 bk5,2023,it,Italy,Marco Mengoni,Due vite,4,,11,,4,350,,,174,176,,,Davide Petrella;Davide Simonetta,Davide Petrella;Marco Mengoni,_iS4STWKSvk
-bk6,2023,no,Norway,Alessandra,Queen of Kings,5,1,20,1,5,268,6,102,216,52,,,Alessandra Mele;Henning Olerud;Linda Dale;Stanley Ferdinandez,,vSfffjHjdTk
+bk6,2023,no,Norway,Alessandra,Queen of Kings,5,1,20,1,5,268,6,102,216,52,102,,Alessandra Mele;Henning Olerud;Linda Dale;Stanley Ferdinandez,,vSfffjHjdTk
 bk7,2023,ua,Ukraine,Tvorchi,Heart of Steel,6,,19,,6,243,,,189,54,,,Andrii Hutsuliak,Jeffery Augustus Kenny,neIscK1hNxs
-bk8,2023,be,Belgium,Gustaph,Because of You,7,,16,,7,182,,,55,127,,,Stef Caers;Jaouad Alloul,,ORhEoS6d8e4
-bk9,2023,ee,Estonia,Alika,Bridges,8,,12,,8,168,,,22,146,,,Alika Milova;Nina Sampermans;Wouter Hardy,,IQ27JHhR3Ug
-bla,2023,au,Australia,Voyager,Promise,9,,15,,9,151,,,21,130,,,Alex Canion;Ashley Doodkorte;Daniel Estrin;Scott Kay;Simone Dow,,aqtu2GspT80
-blb,2023,cz,Czechia,Vesna,My Sister's Crown,10,1,14,13,10,129,4,110,35,94,,,Adam Albrecht;Michal Jiráň;Patricie Kaňok Fuxová;Šimon Martínek;Tanita Yankova,Kateryna Vatchenko;Patricie Kaňok Fuxová;Tanita Yankova,-y78qgDlzAM
-blc,2023,lt,Lithuania,Monika Linkytė,Stay,11,,22,,11,127,,,46,81,,,Krists Indrišonoks;Monika Linkytė,,68lbEUDuWUQ
-bld,2023,cy,Cyprus,Andrew Lambrou,Break a Broken Heart,12,,7,,12,126,,,58,68,,,Jimmy Jansson;Jimmy Joker;Marcus Winther-John;Thomas Stengaard,,zrFUKqTy4zI
-ble,2023,hr,Croatia,Let 3,Mama ŠČ!,13,1,25,7,13,123,8,76,112,11,,,Damir Martinović Mrle;Zoran Prodanović,Damir Martinović Mrle,AyKj8jA0Qoc
-blf,2023,am,Armenia,Brunette,Future Lover,14,,17,,14,122,,,53,69,,,Brunette,,Co8ZJIejXBA
-blg,2023,at,Austria,Teya & Salena,Who The Hell Is Edgar?,15,,1,,15,120,,,16,104,,,Pele Loriano;Ronald Janeček;Selina-Maria Edbauer;Teodora Špirić,,ZMmLeV47Au4
+bk8,2023,be,Belgium,Gustaph,Because of You,7,2,16,5,7,182,8,90,55,127,90,,Stef Caers;Jaouad Alloul,,ORhEoS6d8e4
+bk9,2023,ee,Estonia,Alika,Bridges,8,2,12,4,8,168,10,74,22,146,74,,Alika Milova;Nina Sampermans;Wouter Hardy,,IQ27JHhR3Ug
+bla,2023,au,Australia,Voyager,Promise,9,2,15,16,9,151,1,149,21,130,149,,Alex Canion;Ashley Doodkorte;Daniel Estrin;Scott Kay;Simone Dow,,aqtu2GspT80
+blb,2023,cz,Czechia,Vesna,My Sister's Crown,10,1,14,13,10,129,4,110,35,94,110,,Adam Albrecht;Michal Jiráň;Patricie Kaňok Fuxová;Šimon Martínek;Tanita Yankova,Kateryna Vatchenko;Patricie Kaňok Fuxová;Tanita Yankova,-y78qgDlzAM
+blc,2023,lt,Lithuania,Monika Linkytė,Stay,11,2,22,15,11,127,4,110,46,81,110,,Krists Indrišonoks;Monika Linkytė,,68lbEUDuWUQ
+bld,2023,cy,Cyprus,Andrew Lambrou,Break a Broken Heart,12,2,7,6,12,126,7,94,58,68,94,,Jimmy Jansson;Jimmy Joker;Marcus Winther-John;Thomas Stengaard,,zrFUKqTy4zI
+ble,2023,hr,Croatia,Let 3,Mama ŠČ!,13,1,25,7,13,123,8,76,112,11,76,,Damir Martinović Mrle;Zoran Prodanović,Damir Martinović Mrle,AyKj8jA0Qoc
+blf,2023,am,Armenia,Brunette,Future Lover,14,2,17,2,14,122,6,99,53,69,99,,Brunette,,Co8ZJIejXBA
+blg,2023,at,Austria,Teya & Salena,Who The Hell Is Edgar?,15,2,1,13,15,120,2,137,16,104,137,,Pele Loriano;Ronald Janeček;Selina-Maria Edbauer;Teodora Špirić,,ZMmLeV47Au4
 blh,2023,fr,France,La Zarra,Évidemment,16,,6,,16,104,,,50,54,,,Benny Adams;La Zarra;Yannick Rastogi;Zacharie Raymond,Benny Adams;La Zarra,GWfbEFH9NvQ
 bli,2023,es,Spain,Blanca Paloma,Eaea,17,,8,,17,100,,,5,95,,,Álvaro Tato;Blanca Paloma;José Pablo Polo,,NGnEoSypBhE
-blj,2023,md,Moldova,Pasha Parfeni,Soarele și Luna,18,1,18,10,18,96,5,109,76,20,,,Andrei Vulpe;Pasha Parfeni,Iuliana Perfeni,se9LDgFW6ak
-blk,2023,pl,Poland,Blanka,Solo,19,,4,,19,93,,,81,12,,,Bartłomiej Rzeczycki;Blanka Stajkow;Maciej Puchalski;Marcin Górecki;Mikołaj Trybulec,Blanka Stajkow;Julia Sundberg;Maria Broberg,PvQRpV1-ZhY
-bll,2023,ch,Switzerland,Remo Forrer,Watergun,20,1,3,8,20,92,7,97,31,61,,,Argyle Singh;Ashley Hicklin;Mikołaj Trybulec,,_8-Sbc_GZMc
-blm,2023,si,Slovenia,Joker Out,Carpe Diem,21,,24,,21,78,,,45,33,,,Bojan Cvjetićanin;Jan Peteh;Jure Maček;Kris Guštin;Nace Jordan;Žarko Pak,Bojan Cvjetićanin,zDBSIGITdY4
-bln,2023,al,Albania,Albina & Familja Kelmendi,Duje,22,,10,,22,76,,,59,17,,,Enis Mulla,Eriona Rushiti,mp8OG4ApocI
-blo,2023,pt,Portugal,Mimicat,Ai Coração,23,1,2,5,23,59,9,74,16,43,,,Luís Pereira;Marisa Mena,Marisa Mena,-uY37gGPkNU
-blp,2023,rs,Serbia,Luke Black,Samo mi se spava,24,1,5,3,24,30,10,37,16,14,,,Luka Ivanović,,oeIVwYUge8o
+blj,2023,md,Moldova,Pasha Parfeni,Soarele și Luna,18,1,18,10,18,96,5,109,76,20,109,,Andrei Vulpe;Pasha Parfeni,Iuliana Perfeni,se9LDgFW6ak
+blk,2023,pl,Poland,Blanka,Solo,19,2,4,9,19,93,3,124,81,12,124,,Bartłomiej Rzeczycki;Blanka Stajkow;Maciej Puchalski;Marcin Górecki;Mikołaj Trybulec,Blanka Stajkow;Julia Sundberg;Maria Broberg,PvQRpV1-ZhY
+bll,2023,ch,Switzerland,Remo Forrer,Watergun,20,1,3,8,20,92,7,97,31,61,97,,Argyle Singh;Ashley Hicklin;Mikołaj Trybulec,,_8-Sbc_GZMc
+blm,2023,si,Slovenia,Joker Out,Carpe Diem,21,2,24,10,21,78,5,103,45,33,103,,Bojan Cvjetićanin;Jan Peteh;Jure Maček;Kris Guštin;Nace Jordan;Žarko Pak,Bojan Cvjetićanin,zDBSIGITdY4
+bln,2023,al,Albania,Albina & Familja Kelmendi,Duje,22,2,10,14,22,76,9,83,59,17,83,,Enis Mulla,Eriona Rushiti,mp8OG4ApocI
+blo,2023,pt,Portugal,Mimicat,Ai Coração,23,1,2,5,23,59,9,74,16,43,74,,Luís Pereira;Marisa Mena,Marisa Mena,-uY37gGPkNU
+blp,2023,rs,Serbia,Luke Black,Samo mi se spava,24,1,5,3,24,30,10,37,16,14,37,,Luka Ivanović,,oeIVwYUge8o
 blq,2023,gb,United Kingdom,Mae Muller,I Wrote A Song,25,,26,,25,24,,,9,15,,,Karen Poole;Lewis Thompson;Mae Muller,,tJ21grjN6wU
 blr,2023,de,Germany,Lord Of The Lost,Blood & Glitter,26,,21,,26,18,,,15,3,,,Chris Harms;Rupert Keplinger,Anthony J. Brown;Chris Harms;Pi Stoffers;Rupert Keplinger,5I9CYu668jA
-bls,2023,is,Iceland,Diljá,Power,27,,,,,,,,,,,,Diljá Pétursdóttir;Pálmi Ragnar Ásgeirsson,,BhlJXcCv7gw
-blt,2023,lv,Latvia,Sudden Lights,Aijā,28,1,,4,,,11,34,,,,,Andrejs Reinis Zitmanis;Kārlis Matīss Zitmanis;Kārlis Vārtiņš;Mārtiņš Matīss Zemītis,Andrejs Reinis Zitmanis,XRV2-jPqaUw
-blu,2023,ge,Georgia,Iru,Echo,29,,,,,,,,,,,,George Kukhianidze,Beni Kadagidze;Iru Khechanovi,E8kO-QPippo
-blv,2023,gr,Greece,Victor Vernicos,What They Say,30,,,,,,,,,,,,Victor Vernicos,,qL0EkId_sTY
-blx,2023,nl,Netherlands,Mia Nicolai & Dion Cooper,Burning Daylight,32,1,,14,,,13,7,,,,,Dion Cooper;Duncan Laurence;Jordan Garfield;Loek van der Grinten;Mia Nicolai,,UOf-oKDlO6A
-bly,2023,dk,Denmark,Reiley,Breaking My Heart,33,,,,,,,,,,,,Bård Mathias Bonsaksen;Hilda Stenmalm;Reiley;Sivert Hjeltnes Hagtvet,,04C8E7PUMQo
-bl0,2023,mt,Malta,The Busker,Dance (Our Own Party),35,1,,2,,,15,3,,,,,David Meilak;Jean Paul Borg;Matthew James Borg;Micheal Joe Cini;Sean Meachen,David Meilak,Apqwl0ayL6A
-bl1,2023,ro,Romania,Theodor Andrei,D.G.T. (Off and On),36,,,,,,,,,,,,Luca Udățeanu;Theodor Andrei;Xjahed,Luca De Mezzo;Luca Udățeanu;Theodor Andrei;Xjahed,NRxv-AUCinQ
-bl2,2023,sm,San Marino,Piqued Jacks,Like An Animal,37,,,,,,,,,,,,Andrea Lazzeretti;Tommaso Oliveri;Francesco Bini;Marco Sgaramella,,D1opw3IpJWA
-bk2,2023,se,Sweden,Loreen,Tattoo,1,1,9,11,1,583,2,135,243,340,,,Jimmy Jansson;Jimmy Joker;Loreen;Moa Carlebecker;Peter Boström;Thomas G:son,,b3vJfR81xO0
-blw,2023,ie,Ireland,Wild Youth,We Are One,31,1,,6,,,12,10,,,,,Conor O'Donohoe;Edward Porter;Jörgen Elofsson,,ak5Fevs424Y
-blz,2023,az,Azerbaijan,TuralTuranX,Tell Me More,34,1,,12,,,14,4,,,,,Nihad Aliyev;Tunar Tağiyev;Tural Bağmanov;Turan Bağmanov,Tural Bağmanov;Turan Bağmanov,5dvsr-L3HgY
-bmi,2024,al,Albania,Besa Kokëdhima,Titan,,,,,,,,,,,,,"Besa Kokëdhima;Fabrice ""Alias Lj."" Grandjean;Gia Koka;Kledi Bahiti",,nrjFhjpm7D8
-bmj,2024,cz,Czechia,Aiko,Pedestal,,,,,,,,,,,,,Steven Ansell;Aiko,,5DbRldMKFUU
-bmk,2024,fr,France,Slimane,Mon amour,4,,,,,,,,,,,,Slimane Nebchi;Yaacov Salah;Meïr Salah,,bal8oESDH7s
-bml,2024,ie,Ireland,Bambie Thug,Doomsday Blue,6,,,,,,,,,,,,Bambie Ray Robinson;Olivia Cassy Brooking;Sam Matlock;Tyler Ryder,,4bDWf8TMg20
-bmm,2024,lu,Luxembourg,Tali,Fighter,13,,,,,,,,,,,,Ana Zimmer;Dario Faini;Manon Romiti;Silvio Lisbonne,,HV3sORfrREE
-bmn,2024,mt,Malta,Sarah Bonnici,Loop,,,,,,,,,,,,,Kevin Lee;Leire Gotxi Angel;Michael Joe Cini;Sarah Bonnici;Sebastian Pritchard-James,,-IIxDNyIBdE
-bmo,2024,no,Norway,Gåte,Ulveham,25,,,,,,,,,,,,Gunnhild Sundli;Magnus Børmark;Jon Even Schärer;Marit Jensen Lillebuen;Ronny Graff Janssen;Sveinung Ekloo Sundli,,UipzszlJwRQ
-bmp,2024,si,Slovenia,Raiven,Veronika,23,,,,,,,,,,,,Bojan Cvjetićanin;Danilo Kapel;Klavdija Kopina;Martin Bezjak;Peter Khoo;Sara Briški Cirman,,uWcSsi7SliI
-bmq,2024,es,Spain,Nebulossa,Zorra,22,,,,,,,,,,,,María Bas;Mark Dasousa,,GdagS_0hX8k
-bmr,2024,ua,Ukraine,Alyona Alyona and Jerry Heil,Teresa & Maria,3,,,,,,,,,,,,Aliona Savranenko;Anton Chilibi;Ivan Klymenko;Yana Shemaieva,,k_8cNbF8FLI
-bms,2024,fi,Finland,Windows95man,No Rules!,19,,,,,,,,,,,,Henri Piispanen;Jussi RoineTeemu Keisteri,,Tf1NS1vEhSg
-bmt,2024,it,Italy,Angelina Mango,La noia,7,,,,,,,,,,,,Angelina Mango;Dario Faini;Francesca Calearo,,psiytW9Or2s
-bmu,2024,lv,Latvia,Dons,Hollow,16,,,,,,,,,,,,Artūrs Šingirejs;Kate Northrop;Liam Geddes,,V_Jhif6qXyY
-bmv,2024,dk,Denmark,Saba,Sand,,,,,,,,,,,,,Jonas Thander;Melanie Gabriella Hayrapetian;Pil Kalinka Nygaard Jeppesen,,3pCtdFnv9eQ
-bmw,2024,ee,Estonia,5miinust and Puuluup,(Nendest) narkootikumidest ei tea me (küll) midagi,20,,,,,,,,,,,,Kim Wennerström;Kohver;Lancelot;Marko Veisson;Päevakoer;Põhja KoreaRamo Teder,,ui_u0M7_hjs
-bmx,2024,de,Germany,Isaak,Always on the Run,12,,,,,,,,,,,,Greg Taro;Isaak Guderian;Kevin Lehr;Leo Salminen,,twhq3S4YHdQ
-bmy,2024,lt,Lithuania,Silvester Belt,Luktelk,14,,,,,,,,,,,,Džesika Šyvokaitė;Elena Jurgaitytė;Silvestras Beltė,,OrL668EQRu0
-bmz,2024,md,Moldova,Natalia Barbu,In the Middle,,,,,,,,,,,,,Khris Richards;Natalia Barbu,,Jom9sNL5whs
-bm0,2024,be,Belgium,Mustii,Before the Party's Over,,,,,,,,,,,,,Arianna Damato;Benoit Leclercq;Charlotte Clark;Nina Sampermans;Pierre Dumoulin;Thomas Mustin,,WCe9zrWEFNc
-bm1,2024,hr,Croatia,Baby Lasagna,Rim Tim Tagi Dim,2,,,,,,,,,,,,Marko Purišić,,kmg8EAD-Kjw
-bm2,2024,cy,Cyprus,Silia Kapsis,Liar,15,,,,,,,,,,,,Dimitris Kontopoulos;Elke Tiel,,8q5QozrtEPA
-bm3,2024,nl,Netherlands,Joost Klein,Europapa,,,,,,,,,,,,,Donny Ellerström;Joost Klein;Paul Elstak;Teun de Kruif;Thijmen Melissant;Tim Haars,,gT2wY0DjYGo
-bm4,2024,pl,Poland,Luna,The Tower,,,,,,,,,,,,,Aleksandra Katarzyna Wielgomas;Max Cooke;Paul Dixon,,IhvDkF9XZx0
-bm5,2024,sm,San Marino,Megara,11:11,,,,,,,,,,,,,Isra Dante Ramos Solomando;Roberto la Lueta Ruiz;Sara Jiménez Moral,,f1tgNLfcIOw
-bm6,2024,ch,Switzerland,Nemo,The Code,1,,,,,,,,,,,,Benjamin Alasu;Lasse Midtsian Nymann;Linda Dale;Nemo Mettler,,kiGDvM14Kwg
-bm7,2024,is,Iceland,Hera Björk,Scared of Heights,,,,,,,,,,,,,Ásdís María Viðarsdóttir;Ferras Alqaisi;Jaro Omar;Michael Burek,,i0zn27qa1BA
-bm8,2024,rs,Serbia,Teya Dora,Ramonda,17,,,,,,,,,,,,Andrijano Kadović;Luka Jovanović;Teodora Pavlovska,,SDXB0mXFR34
-bm9,2024,gb,United Kingdom,Olly Alexander,Dizzy,18,,,,,,,,,,,,Oliver Alexander Thornton;Danny L Harle,,lLNUj7kvn2w
-bna,2024,at,Austria,Kaleen,We Will Rave,24,,,,,,,,,,,,"Anderz Wrethov;Jimmy ""Joker"" Thörnfeldt;Julie Aagaard;Thomas Stengaard ",,Kqda15G4T-4
-bnb,2024,au,Australia,Electric Fields,One Milkali (One Blood),,,,,,,,,,,,,Michael Ross;Zaachariaha Fielding,,f1wwqQ41txw
-bnc,2024,il,Israel,Eden Golan,Hurricane,5,,,,,,,,,,,,Eden Golan,,lJYn09tuPw4
-bnd,2024,gr,Greece,Marina Satti,ZARI,11,,,,,,,,,,,,Gino 'The Ghost' Borri;Jay Lewitt Stolar;Jordan Richard Palmer;Konstantin Plamenov Beshkov;Manolis 'Solmeister' Solidakis;Marina Satti;Nick Kodonas;Oge;Vlospa ,,mTSTnLWGUPs
-bne,2024,pt,Portugal,Iolanda,Grito,10,,,,,,,,,,,,Alberto Hernández;Iolanda Costa,,K5wDGhcDSpQ
-bnf,2024,se,Sweden,Marcus & Martinus,Unforgettable,9,,,,,,,,,,,,Jimmy 'Joker' Thörnfeldt;Joy DebLinnea Deb;Marcus Gunnarsen;Martinus Gunnarsen,,yekc8t0rJqA
-bng,2024,ge,Georgia,Nutsa Buzaladze,Firefighter,21,,,,,,,,,,,,Ada Skitka;Darko Dimitrov,,blMwY8Jabyk
-bnh,2024,am,Armenia,LADANIVA,Jako,8,,,,,,,,,,,,Audrey Leclercq;Jaklin Baghdasaryan;Louis Thomas,,_6xfmW0Fc40
-bni,2024,az,Azerbaijan,FAHREE feat. Ilkin Dovlatov,Özünlə Apar,,,,,,,,,,,,,Edgar Ravinov;Fakhri Ismayilov;Hasan Haydar;Madina Salikh;Tamila Rzayeva,,NNhAk4rVgNc
-bnj,2025,al,Albania,Shkodra Elektronike,Zjerm,8,,18,,8,,2,,,,,,Beatriçe Gjergji;Kolë Laca,,RNT1SmmxuIk
-bnk,2025,am,Armenia,Parg,Survivor,20,,5,,20,,10,,,,,,Alex Wilke;Armen Paul;Benjamin Alasu;Eva Voskanian;Joshua Curran;Martin Mooradian;Parg;Thomas G:son,,zm-Kil8Hm9Q
-bnl,2025,au,Australia,Go-Jo,Milkshake Man,,,,,,,11,,,,,,Amy Sheppard;George Sheppard;Jason Bovino;Marty Zambotto,,_08I6mjHSLA
-bnm,2025,at,Austria,JJ,Wasted Love,1,,26,,1,,5,,,,,,Johannes Pietsch;Teodora Špirić,,-ieSTNpxvio
-bnn,2025,az,Azerbaijan,Mamagama,Run with U,,,,,,,15,,,,,,Hasan HayadarRoman Zee;Sefael Mishiyev,,upbiPJ9uA70
-bno,2025,be,Belgium,Red Sebastian,Strobe Lights,,,,,,,14,,,,,,Ameerah A. Roelants;Billie Bentein;Seppe Herreman;Willem Vanderstichele,,bLDuvPRDnQc
-bnp,2025,hr,Croatia,Marko Bošnjak,"Poison Cake",,,,,,,12,,,,,,Bas Wissink;Ben Pyne;Emma Gale;Filip Majdak;Marko Bošnjak,,xOodVfY8hCs
-bnq,2025,cz,Czechia,Adonxs,Kiss Kiss Goodbye,,,,,,,12,,,,,,Adam Pavlovčin;Adriano Lopes da Silva;George Masters-Clark;Ines Coulon;Lorenzo Calvo;Michaela Charvátová;Ronald Janeček,,RAeD6RNnAoU
-bnr,2025,cy,Cyprus,Theo Evan,Shh,,,,,,,11,,,,,,Dimitris Kontopoulos;Elke Tiel;Elsa Søllesvik;Lasse Nymann;Linda Dale,,rbfQqWyqgJw
-bns,2025,dk,Denmark,Sissal,Hallucination,23,,1,,23,,8,,,,,,Chris Rohde-Frisk;Lina Spangsberg;Linnea Deb;Malthe Johansen;Marcus Winther-John;Melanie Gabriella Hayrapetian,,gdCAgiSIOUc
-bnt,2025,ee,Estonia,Tommy Cash,Espresso Macchiato,3,,11,,3,,5,,,,,,Tomas Tammemets;Johannes Naukkarinen,,5MS_Fczs_98
-bnu,2025,fi,Finland,Erika Vikman,Ich Komme,11,,15,,11,,3,,,,,,Christel Roosberg;Jori Roosberg,,Kg3QoTpnqyw
-bnv,2025,fr,France,Louane,Maman,7,,10,,7,,,,,,,,Louane,,Pj2DTSLcNnI
-bnw,2025,ge,Georgia,Mariam Shengelia,Freedom,,,,,,,15,,,,,,Buka Kartozia;Keti Gabisiani,,c3wu0dUNd4c
-bnx,2025,de,Germany,Abor & Tynna,Baller,15,,14,,15,,,,,,,,"Alexander Hauer;Attila Bornemisza;Tünde Bornemisza""",,vk6Uv-TuFKk
-bny,2025,gr,Greece,Klavdia,Asteromata,6,,23,,6,,4,,,,,,Arcade,,UxzeTezgey4
-bnz,2025,is,Iceland,VÆB,RÓA,25,,3,,25,,6,,,,,,Gunnar Björn Gunnarsson;Hálfdán Helgi Matthíasson;Ingi Þór Garðarsson;Matthías Davíð Matthíasson,,LZE1WzOwtQQ
-boa,2025,ie,Ireland,Emmy,Laika Party,,,,,,,13,,,,,,Emmy Kristine Guttulsrud Kristiansen;Erlend Guttulsrud Kristiansen;Henrik Østlund;Larissa Tormey;Truls Marius Aarra,,cZnusVb7yjs
-bob,2025,il,Israel,Yuval Raphael,"New Day Will Rise",2,,7,,2,,1,,,,,,Keren Peles,,Q3BELu4z6-U
-boc,2025,it,Italy,Lucio Corsi,Volevo essere un duro,5,,20,,5,,,,,,,,Lucio Corsi;Tommaso Ottomano,,mfAf9-5Oevw
-bod,2025,lv,Latvia,Tautumeitas,Bur man laimi,13,,4,,13,,2,,,,,,Asnate Rancāne;Aurēlija Rancāne;Gabriēla Zvaigznīte;Laura Līcīte,,fAdN-OUYe54
-boe,2025,lt,Lithuania,Katarsis,Tavo akys,16,,17,,16,,6,,,,,,Lukas Radzevičius,,R2f2aZ6Fy58
-bof,2025,lu,Luxembourg,Laura Thorn,La Poupée Monte Le Son,22,,2,,22,,7,,,,,,Julien Salvia;Ludovic-Alexandre Vidal,,LVHu_KwHiKY
-bog,2025,mt,Malta,Miriana Conte,Kant,17,,12,,17,,9,,,,,,Benjamin Schmid;Matthew 'Muxu' Mercieca;Miriana Conte;Sarah Evelyn Fullerton,,_4lsnIrjrIQ
-boi,2025,me,Montenegro,Nina Žižić,Dobrodošli,,,,,,,16,,,,,,Boris Subotić;Darko Dimitrov;Violeta Mihajlovska Milić,,_zs0yq39aFA
-boj,2025,nl,Netherlands,Claude,C'est la vie,12,,22,,12,,3,,,,,,Arno Krabman;Claude Kiambe;Joren van der Voort;Léon Palmen,,hEHwr5k9pd0
-bok,2025,no,Norway,Kyle Alessandro,Lighter,18,,8,,18,,8,,,,,,Adam Woods;Kyle Alessandro,,h7jkEmoBvU0
-bol,2025,pl,Poland,Justyna Steczkowska,Gaja,14,,19,,14,,7,,,,,,Dominic Buczkowski-Wojtaszek;Emilian Waluchowski;Justyna Steczkowska;Patryk Kumór,,YXHHDjiclxA
-bom,2025,pt,Portugal,Napa,Deslocado,21,,6,,21,,9,,,,,,João Lourenço Gomes;João Rodrigues;Diogo Góis;Francisco Sousa;André Santos;Guilherme Gomes,,-s1Cc2uEj3U
-bon,2025,sm,San Marino,Gabry Ponte,Tutta l'Italia,26,,24,,26,,10,,,,,,Andrea Bonomo;Edwyn Roberts;Gabry Ponte,,iUC9eebtpvI
-boo,2025,rs,Serbia,Princ,Mila (Мила),,,,,,,14,,,,,,Dušan Bačić,,7f4RjDunEjQ
-bop,2025,si,Slovenia,Klemen,How Much Time Do We Have Left,,,,,,,13,,,,,,Klemen Slakonja;Maja Slatinšek;Ryan Small,,qTS2L0VcaVI
-boq,2025,es,Spain,Melody,Esa Diva,24,,21,,24,,,,,,,,Joy Deb;Peter Boström;Thomas G:Son;Juan Sueiro;Alberto Lorite;Melodía Ruíz,,H46FB-rLh04
-bor,2025,se,Sweden,KAJ,"Bara bada bastu",4,,16,,4,,4,,,,,,Axel Åhman;Jakob Norrgård;Kevin Holmström;Kristoffer Strandberg;Robert Skowronski,,https://www.youtube.com/watch?v=QIvtyzCYJDg
-bos,2025,ch,Switzerland,Zoë Më,Voyage,10,,9,,10,,,,,,,,Emily Middlemas;Tom Oehler;Zoë Alina Kressler,,dGX54zRExR8
-bot,2025,ua,Ukraine,Ziferblat,Bird of Pray,9,,25,,9,,1,,,,,,Valentyn Leshchynskyi;Danylo Leshchynskyi;Fedir Khodakov,,Dv4Zp_FG0qg
-bou,2025,gb,United Kingdom,Remember Monday,"What the Hell Just Happened?",19,,13,,19,,,,,,,,Charlotte Steele;Holly-Anne Hull;Julie Aagaard;Kes Kamara;Lauren Byrne;Sam Brennan;Thomas Stengaard;Tom Hollings,,-hu6R3ZnOdY
+bls,2023,is,Iceland,Diljá,Power,27,2,,7,,,11,44,,,44,,Diljá Pétursdóttir;Pálmi Ragnar Ásgeirsson,,BhlJXcCv7gw
+blt,2023,lv,Latvia,Sudden Lights,Aijā,28,1,,4,,,11,34,,,34,,Andrejs Reinis Zitmanis;Kārlis Matīss Zitmanis;Kārlis Vārtiņš;Mārtiņš Matīss Zemītis,Andrejs Reinis Zitmanis,XRV2-jPqaUw
+blu,2023,ge,Georgia,Iru,Echo,29,2,,11,,,12,33,,,33,,George Kukhianidze,Beni Kadagidze;Iru Khechanovi,E8kO-QPippo
+blv,2023,gr,Greece,Victor Vernicos,What They Say,30,2,,8,,,13,14,,,14,,Victor Vernicos,,qL0EkId_sTY
+blx,2023,nl,Netherlands,Mia Nicolai & Dion Cooper,Burning Daylight,32,1,,14,,,13,7,,,7,,Dion Cooper;Duncan Laurence;Jordan Garfield;Loek van der Grinten;Mia Nicolai,,UOf-oKDlO6A
+bly,2023,dk,Denmark,Reiley,Breaking My Heart,33,2,,1,,,14,6,,,6,,Bård Mathias Bonsaksen;Hilda Stenmalm;Reiley;Sivert Hjeltnes Hagtvet,,04C8E7PUMQo
+bl0,2023,mt,Malta,The Busker,Dance (Our Own Party),35,1,,2,,,15,3,,,3,,David Meilak;Jean Paul Borg;Matthew James Borg;Micheal Joe Cini;Sean Meachen,David Meilak,Apqwl0ayL6A
+bl1,2023,ro,Romania,Theodor Andrei,D.G.T. (Off and On),36,2,,3,,,15,0,,,0,,Luca Udățeanu;Theodor Andrei;Xjahed,Luca De Mezzo;Luca Udățeanu;Theodor Andrei;Xjahed,NRxv-AUCinQ
+bl2,2023,sm,San Marino,Piqued Jacks,Like An Animal,37,2,,12,,,16,0,,,0,,Andrea Lazzeretti;Tommaso Oliveri;Francesco Bini;Marco Sgaramella,,D1opw3IpJWA
+bk2,2023,se,Sweden,Loreen,Tattoo,1,1,9,11,1,583,2,135,243,340,135,,Jimmy Jansson;Jimmy Joker;Loreen;Moa Carlebecker;Peter Boström;Thomas G:son,,b3vJfR81xO0
+blw,2023,ie,Ireland,Wild Youth,We Are One,31,1,,6,,,12,10,,,10,,Conor O'Donohoe;Edward Porter;Jörgen Elofsson,,ak5Fevs424Y
+blz,2023,az,Azerbaijan,TuralTuranX,Tell Me More,34,1,,12,,,14,4,,,4,,Nihad Aliyev;Tunar Tağiyev;Tural Bağmanov;Turan Bağmanov,Tural Bağmanov;Turan Bağmanov,5dvsr-L3HgY
+bmi,2024,al,Albania,Besa Kokëdhima,Titan,,2,,2,,,15,14,,,14,,"Besa Kokëdhima;Fabrice ""Alias Lj."" Grandjean;Gia Koka;Kledi Bahiti",,nrjFhjpm7D8
+bmj,2024,cz,Czechia,Aiko,Pedestal,,2,,5,,,11,38,,,38,,Steven Ansell;Aiko,,5DbRldMKFUU
+bmk,2024,fr,France,Slimane,Mon amour,4,,25,,4,445,,,227,218,,,Slimane Nebchi;Yaacov Salah;Meïr Salah,,bal8oESDH7s
+bml,2024,ie,Ireland,Bambie Thug,Doomsday Blue,6,1,10,4,6,278,3,124,136,142,124,,Bambie Ray Robinson;Olivia Cassy Brooking;Sam Matlock;Tyler Ryder,,4bDWf8TMg20
+bmm,2024,lu,Luxembourg,Tali,Fighter,13,1,4,15,13,103,5,117,20,83,117,,Ana Zimmer;Dario Faini;Manon Romiti;Silvio Lisbonne,,HV3sORfrREE
+bmn,2024,mt,Malta,Sarah Bonnici,Loop,,2,,1,,,16,13,,,13,,Kevin Lee;Leire Gotxi Angel;Michael Joe Cini;Sarah Bonnici;Sebastian Pritchard-James,,-IIxDNyIBdE
+bmo,2024,no,Norway,Gåte,Ulveham,25,2,14,15,25,16,10,43,4,12,43,,Gunnhild Sundli;Magnus Børmark;Jon Even Schärer;Marit Jensen Lillebuen;Ronny Graff Janssen;Sveinung Ekloo Sundli,,UipzszlJwRQ
+bmp,2024,si,Slovenia,Raiven,Veronika,23,1,22,9,23,27,9,51,12,15,51,,Bojan Cvjetićanin;Danilo Kapel;Klavdija Kopina;Martin Bezjak;Peter Khoo;Sara Briški Cirman,,uWcSsi7SliI
+bmq,2024,es,Spain,Nebulossa,Zorra,22,,8,,22,30,,,11,19,,,María Bas;Mark Dasousa,,GdagS_0hX8k
+bmr,2024,ua,Ukraine,Alyona Alyona and Jerry Heil,Teresa & Maria,3,1,2,5,3,453,2,173,307,146,173,,Aliona Savranenko;Anton Chilibi;Ivan Klymenko;Yana Shemaieva,,k_8cNbF8FLI
+bms,2024,fi,Finland,Windows95man,No Rules!,19,1,17,10,19,38,7,59,31,7,59,,Henri Piispanen;Jussi RoineTeemu Keisteri,,Tf1NS1vEhSg
+bmt,2024,it,Italy,Angelina Mango,La noia,7,,15,,7,268,,,104,164,,,Angelina Mango;Dario Faini;Francesca Calearo,,psiytW9Or2s
+bmu,2024,lv,Latvia,Dons,Hollow,16,2,11,9,16,64,7,72,28,36,72,,Artūrs Šingirejs;Kate Northrop;Liam Geddes,,V_Jhif6qXyY
+bmv,2024,dk,Denmark,Saba,Sand,,2,,7,,,12,36,,,36,,Jonas Thander;Melanie Gabriella Hayrapetian;Pil Kalinka Nygaard Jeppesen,,3pCtdFnv9eQ
+bmw,2024,ee,Estonia,5miinust and Puuluup,(Nendest) narkootikumidest ei tea me (küll) midagi,20,2,9,13,20,37,6,79,33,4,79,,Kim Wennerström;Kohver;Lancelot;Marko Veisson;Päevakoer;Põhja KoreaRamo Teder,,ui_u0M7_hjs
+bmx,2024,de,Germany,Isaak,Always on the Run,12,,3,,12,117,,,18,99,,,Greg Taro;Isaak Guderian;Kevin Lehr;Leo Salminen,,twhq3S4YHdQ
+bmy,2024,lt,Lithuania,Silvester Belt,Luktelk,14,1,7,3,14,90,4,119,58,32,119,,Džesika Šyvokaitė;Elena Jurgaitytė;Silvestras Beltė,,OrL668EQRu0
+bmz,2024,md,Moldova,Natalia Barbu,In the Middle,,1,,11,,,13,20,,,20,,Khris Richards;Natalia Barbu,,Jom9sNL5whs
+bm0,2024,be,Belgium,Mustii,Before the Party's Over,,2,,12,,,13,18,,,18,,Arianna Damato;Benoit Leclercq;Charlotte Clark;Nina Sampermans;Pierre Dumoulin;Thomas Mustin,,WCe9zrWEFNc
+bm1,2024,hr,Croatia,Baby Lasagna,Rim Tim Tagi Dim,2,1,23,7,2,547,1,177,337,210,177,,Marko Purišić,,kmg8EAD-Kjw
+bm2,2024,cy,Cyprus,Silia Kapsis,Liar,15,1,20,1,15,78,6,67,44,34,67,,Dimitris Kontopoulos;Elke Tiel,,8q5QozrtEPA
+bm3,2024,nl,Netherlands,Joost Klein,Europapa,,2,5,16,,,2,182,,,182,,Donny Ellerström;Joost Klein;Paul Elstak;Teun de Kruif;Thijmen Melissant;Tim Haars,,gT2wY0DjYGo
+bm4,2024,pl,Poland,Luna,The Tower,,1,,6,,,12,35,,,35,,Aleksandra Katarzyna Wielgomas;Max Cooke;Paul Dixon,,IhvDkF9XZx0
+bm5,2024,sm,San Marino,Megara,11:11,,2,,10,,,14,16,,,16,,Isra Dante Ramos Solomando;Roberto la Lueta Ruiz;Sara Jiménez Moral,,f1tgNLfcIOw
+bm6,2024,ch,Switzerland,Nemo,The Code,1,2,21,4,1,591,4,132,226,365,132,,Benjamin Alasu;Lasse Midtsian Nymann;Linda Dale;Nemo Mettler,,kiGDvM14Kwg
+bm7,2024,is,Iceland,Hera Björk,Scared of Heights,,1,,8,,,15,3,,,3,,Ásdís María Viðarsdóttir;Ferras Alqaisi;Jaro Omar;Michael Burek,,i0zn27qa1BA
+bm8,2024,rs,Serbia,Teya Dora,Ramonda,17,1,16,2,17,54,10,47,32,22,47,,Andrijano Kadović;Luka Jovanović;Teodora Pavlovska,,SDXB0mXFR34
+bm9,2024,gb,United Kingdom,Olly Alexander,Dizzy,18,,13,,18,46,,,0,46,,,Oliver Alexander Thornton;Danny L Harle,,lLNUj7kvn2w
+bna,2024,at,Austria,Kaleen,We Will Rave,24,2,26,6,24,24,9,46,5,19,46,,"Anderz Wrethov;Jimmy ""Joker"" Thörnfeldt;Julie Aagaard;Thomas Stengaard ",,Kqda15G4T-4
+bnb,2024,au,Australia,Electric Fields,One Milkali (One Blood),,1,,13,,,11,41,,,41,,Michael Ross;Zaachariaha Fielding,,f1wwqQ41txw
+bnc,2024,il,Israel,Eden Golan,Hurricane,5,2,6,14,5,375,1,194,323,52,194,,Eden Golan,,lJYn09tuPw4
+bnd,2024,gr,Greece,Marina Satti,ZARI,11,2,12,3,11,126,5,86,85,41,86,,Gino 'The Ghost' Borri;Jay Lewitt Stolar;Jordan Richard Palmer;Konstantin Plamenov Beshkov;Manolis 'Solmeister' Solidakis;Marina Satti;Nick Kodonas;Oge;Vlospa ,,mTSTnLWGUPs
+bne,2024,pt,Portugal,Iolanda,Grito,10,1,18,14,10,152,8,58,13,139,58,,Alberto Hernández;Iolanda Costa,,K5wDGhcDSpQ
+bnf,2024,se,Sweden,Marcus & Martinus,Unforgettable,9,,1,,9,174,,,49,125,,,Jimmy 'Joker' Thörnfeldt;Joy DebLinnea Deb;Marcus Gunnarsen;Martinus Gunnarsen,,yekc8t0rJqA
+bng,2024,ge,Georgia,Nutsa Buzaladze,Firefighter,21,2,24,11,21,34,8,54,19,15,54,,Ada Skitka;Darko Dimitrov,,blMwY8Jabyk
+bnh,2024,am,Armenia,LADANIVA,Jako,8,2,19,8,8,183,3,137,82,101,137,,Audrey Leclercq;Jaklin Baghdasaryan;Louis Thomas,,_6xfmW0Fc40
+bni,2024,az,Azerbaijan,FAHREE feat. Ilkin Dovlatov,Özünlə Apar,,1,,12,,,14,11,,,11,,Edgar Ravinov;Fakhri Ismayilov;Hasan Haydar;Madina Salikh;Tamila Rzayeva,,NNhAk4rVgNc
+bnj,2025,al,Albania,Shkodra Elektronike,Zjerm,8,1,26,12,8,218,2,122,173,45,122,,Beatriçe Gjergji;Kolë Laca,,RNT1SmmxuIk
+bnk,2025,am,Armenia,Parg,Survivor,20,2,18,5,20,72,10,51,30,42,51,,Alex Wilke;Armen Paul;Benjamin Alasu;Eva Voskanian;Joshua Curran;Martin Mooradian;Parg;Thomas G:son,,zm-Kil8Hm9Q
+bnl,2025,au,Australia,Go-Jo,Milkshake Man,,2,,1,,,11,41,,,41,,Amy Sheppard;George Sheppard;Jason Bovino;Marty Zambotto,,_08I6mjHSLA
+bnm,2025,at,Austria,JJ,Wasted Love,1,2,9,6,1,436,5,104,178,258,104,,Johannes Pietsch;Teodora Špirić,,-ieSTNpxvio
+bnn,2025,az,Azerbaijan,Mamagama,Run with U,,1,,10,,,15,7,,,7,,Hasan HayadarRoman Zee;Sefael Mishiyev,,upbiPJ9uA70
+bno,2025,be,Belgium,Red Sebastian,Strobe Lights,,1,,9,,,14,23,,,23,,Ameerah A. Roelants;Billie Bentein;Seppe Herreman;Willem Vanderstichele,,bLDuvPRDnQc
+bnp,2025,hr,Croatia,Marko Bošnjak,Poison Cake,,1,,14,,,12,28,,,28,,Bas Wissink;Ben Pyne;Emma Gale;Filip Majdak;Marko Bošnjak,,xOodVfY8hCs
+bnq,2025,cz,Czechia,Adonxs,Kiss Kiss Goodbye,,2,,12,,,12,29,,,29,,Adam Pavlovčin;Adriano Lopes da Silva;George Masters-Clark;Ines Coulon;Lorenzo Calvo;Michaela Charvátová;Ronald Janeček,,RAeD6RNnAoU
+bnr,2025,cy,Cyprus,Theo Evan,Shh,,1,,15,,,11,44,,,44,,Dimitris Kontopoulos;Elke Tiel;Elsa Søllesvik;Lasse Nymann;Linda Dale,,rbfQqWyqgJw
+bns,2025,dk,Denmark,Sissal,Hallucination,23,2,22,11,23,47,8,61,2,45,61,,Chris Rohde-Frisk;Lina Spangsberg;Linnea Deb;Malthe Johansen;Marcus Winther-John;Melanie Gabriella Hayrapetian,,gdCAgiSIOUc
+bnt,2025,ee,Estonia,Tommy Cash,Espresso Macchiato,3,1,3,4,3,356,5,113,258,98,113,,Tomas Tammemets;Johannes Naukkarinen,,5MS_Fczs_98
+bnu,2025,fi,Finland,Erika Vikman,Ich Komme,11,2,13,16,11,196,3,115,108,88,115,,Christel Roosberg;Jori Roosberg,,Kg3QoTpnqyw
+bnv,2025,fr,France,Louane,Maman,7,,24,,7,230,,,50,180,,,Louane,,Pj2DTSLcNnI
+bnw,2025,ge,Georgia,Mariam Shengelia,Freedom,,2,,10,,,15,28,,,28,,Buka Kartozia;Keti Gabisiani,,c3wu0dUNd4c
+bnx,2025,de,Germany,Abor & Tynna,Baller,15,,16,,15,151,,,74,77,,,"Alexander Hauer;Attila Bornemisza;Tünde Bornemisza""",,vk6Uv-TuFKk
+bny,2025,gr,Greece,Klavdia,Asteromata,6,2,17,7,6,231,4,112,126,105,112,,Arcade,,UxzeTezgey4
+bnz,2025,is,Iceland,VÆB,RÓA,25,1,10,1,25,33,6,97,33,0,97,,Gunnar Björn Gunnarsson;Hálfdán Helgi Matthíasson;Ingi Þór Garðarsson;Matthías Davíð Matthíasson,,LZE1WzOwtQQ
+boa,2025,ie,Ireland,Emmy,Laika Party,,2,,3,,,13,28,,,28,,Emmy Kristine Guttulsrud Kristiansen;Erlend Guttulsrud Kristiansen;Henrik Østlund;Larissa Tormey;Truls Marius Aarra,,cZnusVb7yjs
+bob,2025,il,Israel,Yuval Raphael,New Day Will Rise,2,2,4,14,2,357,1,203,297,60,203,,Keren Peles,,Q3BELu4z6-U
+boc,2025,it,Italy,Lucio Corsi,Volevo essere un duro,5,,14,,5,256,,,97,159,,,Lucio Corsi;Tommaso Ottomano,,mfAf9-5Oevw
+bod,2025,lv,Latvia,Tautumeitas,Bur man laimi,13,2,11,4,13,158,2,130,42,116,130,,Asnate Rancāne;Aurēlija Rancāne;Gabriēla Zvaigznīte;Laura Līcīte,,fAdN-OUYe54
+boe,2025,lt,Lithuania,Katarsis,Tavo akys,16,2,5,8,16,96,6,103,62,34,103,,Lukas Radzevičius,,R2f2aZ6Fy58
+bof,2025,lu,Luxembourg,Laura Thorn,La Poupée Monte Le Son,22,2,2,13,22,47,7,62,24,23,62,,Julien Salvia;Ludovic-Alexandre Vidal,,LVHu_KwHiKY
+bog,2025,mt,Malta,Miriana Conte,Kant,17,2,20,9,17,91,9,53,8,83,53,,Benjamin Schmid;Matthew 'Muxu' Mercieca;Miriana Conte;Sarah Evelyn Fullerton,,_4lsnIrjrIQ
+boi,2025,me,Montenegro,Nina Žižić,Dobrodošli,,2,,2,,,16,12,,,12,,Boris Subotić;Darko Dimitrov;Violeta Mihajlovska Milić,,_zs0yq39aFA
+boj,2025,nl,Netherlands,Claude,C'est la vie,12,1,12,13,12,175,3,121,42,133,121,,Arno Krabman;Claude Kiambe;Joren van der Voort;Léon Palmen,,hEHwr5k9pd0
+bok,2025,no,Norway,Kyle Alessandro,Lighter,18,1,1,8,18,89,8,82,67,22,82,,Adam Woods;Kyle Alessandro,,h7jkEmoBvU0
+bol,2025,pl,Poland,Justyna Steczkowska,Gaja,14,1,15,2,14,156,7,85,139,17,85,,Dominic Buczkowski-Wojtaszek;Emilian Waluchowski;Justyna Steczkowska;Patryk Kumór,,YXHHDjiclxA
+bom,2025,pt,Portugal,Napa,Deslocado,21,1,21,7,21,50,9,56,13,37,56,,João Lourenço Gomes;João Rodrigues;Diogo Góis;Francisco Sousa;André Santos;Guilherme Gomes,,-s1Cc2uEj3U
+bon,2025,sm,San Marino,Gabry Ponte,Tutta l'Italia,26,1,25,11,26,27,10,46,18,9,46,,Andrea Bonomo;Edwyn Roberts;Gabry Ponte,,iUC9eebtpvI
+boo,2025,rs,Serbia,Princ,Mila (Мила),,2,,15,,,14,28,,,28,,Dušan Bačić,,7f4RjDunEjQ
+bop,2025,si,Slovenia,Klemen,How Much Time Do We Have Left,,1,,3,,,13,23,,,23,,Klemen Slakonja;Maja Slatinšek;Ryan Small,,qTS2L0VcaVI
+boq,2025,es,Spain,Melody,Esa Diva,24,,6,,24,37,,,10,27,,,Joy Deb;Peter Boström;Thomas G:Son;Juan Sueiro;Alberto Lorite;Melodía Ruíz,,H46FB-rLh04
+bor,2025,se,Sweden,KAJ,Bara bada bastu,4,1,23,6,4,321,4,118,195,126,118,,Axel Åhman;Jakob Norrgård;Kevin Holmström;Kristoffer Strandberg;Robert Skowronski,,https://www.youtube.com/watch?v=QIvtyzCYJDg
+bos,2025,ch,Switzerland,Zoë Më,Voyage,10,,19,,10,214,,,0,214,,,Emily Middlemas;Tom Oehler;Zoë Alina Kressler,,dGX54zRExR8
+bot,2025,ua,Ukraine,Ziferblat,Bird of Pray,9,1,7,5,9,218,1,137,158,60,137,,Valentyn Leshchynskyi;Danylo Leshchynskyi;Fedir Khodakov,,Dv4Zp_FG0qg
+bou,2025,gb,United Kingdom,Remember Monday,What the Hell Just Happened?,19,,8,,19,88,,,0,88,,,Charlotte Steele;Holly-Anne Hull;Julie Aagaard;Kes Kamara;Lauren Byrne;Sam Brennan;Thomas Stengaard;Tom Hollings,,-hu6R3ZnOdY

@@ -76,7 +76,7 @@ There's also an analysis view (currently in beta) for putting a ranking in conte
 ### Prerequisites
 
 - [Bun](https://bun.sh/) (used as both the package manager and script runner)
-- Node.js 18 or later (required by Vite 6)
+- Node.js 22.12 or later (required by Vite 8 and Vitest 5)
 
 ### Installation
 
@@ -105,6 +105,8 @@ To show the "Sign in with Google" button, set the OAuth client ID in `.env.local
 VITE_GOOGLE_CLIENT_ID=your-client-id.apps.googleusercontent.com
 ```
 
+On iPhones and iPads, where Google's popup doesn't work, the button goes to Google's page and back instead. For that, the site's root address (such as `https://www.eurovision-ranker.com/`, with the slash) must be listed under "Authorized redirect URIs" for the client ID in the Google Cloud console.
+
 ### Running Tests
 
 ```
@@ -115,11 +117,11 @@ Additional useful scripts: `bun run build` (production build), `bun run typechec
 
 ## Continuous Integration
 
-This project uses GitHub Actions for continuous integration. The "Run Tests" workflow (`test_on_push.yml`) automatically runs the test suite on every push to the `main` and `dev` branches.
+This project uses GitHub Actions for continuous integration. The "Run Tests" workflow (`test_on_push.yml`) automatically runs the typecheck, lint and test suite (with coverage) on every push to the `main` and `dev` branches.
 
 ## Data Source
 
-Eurovision Ranker utilizes data from the [Eurovision-Dataset](https://github.com/Spijkervet/eurovision-dataset), which covers contest years from 1956 onwards. Much of this data was originally sourced from [Eurovisionworld](https://www.Eurovisionworld.com).
+Eurovision Ranker utilizes data from the [Eurovision-Dataset](https://github.com/Spijkervet/eurovision-dataset), which covers contest years from 1956 onwards. Much of this data was originally sourced from [Eurovisionworld](https://www.Eurovisionworld.com). Contest results are updated from [eurovision-scraper](https://github.com/jekrch/eurovision-scraper), which reads them from Wikipedia, and contest details such as hosts and venues also come from Wikipedia.
 
 ## Accounts & Sharing (in progress)
 

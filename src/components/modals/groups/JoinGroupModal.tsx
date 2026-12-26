@@ -19,6 +19,8 @@ import ModalHeader from '../ModalHeader';
 interface JoinGroupModalProps {
   isOpen: boolean;
   token: string | null;
+  /** the sign-in form is open over it; the invite waits underneath */
+  covered?: boolean;
   onClose: () => void;
   onSignInRequired: () => void;
   onJoined: (groupId: string) => void;
@@ -32,6 +34,7 @@ const secondaryBtn =
 const JoinGroupModal: React.FC<JoinGroupModalProps> = ({
   isOpen,
   token,
+  covered,
   onClose,
   onSignInRequired,
   onJoined,
@@ -101,7 +104,12 @@ const JoinGroupModal: React.FC<JoinGroupModalProps> = ({
   // is still in URL state when they come back.
   if (isOpen && !user) {
     return (
-      <Modal isOpen={isOpen} onClose={onClose} className="max-w-md p-0! overflow-hidden">
+      <Modal
+        isOpen={isOpen}
+        onClose={onClose}
+        covered={covered}
+        className="max-w-md p-0! overflow-hidden"
+      >
         <ModalHeader
           icon={faShieldHalved}
           title="Join a group"
@@ -123,7 +131,12 @@ const JoinGroupModal: React.FC<JoinGroupModalProps> = ({
   }
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} className="max-w-md p-0! overflow-hidden">
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      covered={covered}
+      className="max-w-md p-0! overflow-hidden"
+    >
       <ModalHeader
         icon={faUserGroup}
         title="Join a group"

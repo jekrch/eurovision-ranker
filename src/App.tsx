@@ -36,6 +36,7 @@ import {
   removeWindowEventListeners,
   setVh,
 } from './utilities/EventListenerUtil';
+import { hasGoogleReturn } from './utilities/googleRedirect';
 import { SKIP_WELCOME_AFTER_TOUR_KEY } from './utilities/JoyrideUtil';
 import { urlHasRankings } from './utilities/UrlUtil';
 
@@ -64,7 +65,8 @@ const App: React.FC = () => {
       !isAuthDeepLink() &&
       !hasIdParam() &&
       !hasJoinToken() &&
-      !hasQuizCode(),
+      !hasQuizCode() &&
+      !hasGoogleReturn(),
   );
   const [isOverlayExit, setIsOverlayExit] = useState(false);
   useThemeEffect();

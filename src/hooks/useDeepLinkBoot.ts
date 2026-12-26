@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 
 import { useModalController } from '../components/modals/ModalControllerContext';
+import { hasGoogleReturn } from '../utilities/googleRedirect';
 
 interface DeepLinkBootArgs {
   // Loads a `?id=<ranking_id>` shared ranking into the store. Owned by App
@@ -22,6 +23,12 @@ export function useDeepLinkBoot({ loadPublicRankingById }: DeepLinkBootArgs): vo
     useModalController();
 
   useEffect(() => {
+    // back from Google's page: the sign-in form finishes the job
+    if (hasGoogleReturn()) {
+      setAuthModalView({ tab: 'login' });
+      setAuthModalOpen(true);
+    }
+
     const params = new URLSearchParams(window.location.search);
     const path = window.location.pathname;
 

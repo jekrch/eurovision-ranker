@@ -1,13 +1,19 @@
 import React, { useEffect, useRef, useState } from 'react';
 
 import { getGoogleClientId, loadGoogleIdentity } from '../../../utilities/googleIdentity';
+import { needsGoogleRedirect, prepareGoogleRedirect } from '../../../utilities/googleRedirect';
 
 // the widest button Google will draw
 const MAX_WIDTH = 400;
 
 type GoogleSignInProps = {
   onCredential: (credential: string) => void;
+  /** a group invite to come back to, when signing in leaves the page */
+  joinToken?: string | null;
 };
+
+const themedButton =
+  'flex h-full w-full items-center justify-center gap-2.5 rounded-lg border border-white/10 bg-(--er-surface-primary) text-sm font-medium text-(--er-text-primary) transition-colors';
 
 // Google's logo in its own colors, which their branding rules ask to keep
 const GoogleLogo: React.FC = () => (
@@ -38,11 +44,15 @@ const GoogleLogo: React.FC = () => (
  * to take the click. The themed one is there from the first paint, so nothing
  * moves when the script arrives.
  *
+ * On iOS the themed button is the real one, and leaves for Google's page: see
+ * googleRedirect.
+ *
  * Renders nothing when no client ID is configured, or if the script can't load
  * (a content blocker, say): the email form above it still works.
  */
-const GoogleSignIn: React.FC<GoogleSignInProps> = ({ onCredential }) => {
+const GoogleSignIn: React.FC<GoogleSignInProps> = ({ onCredential, joinToken }) => {
   const clientId = getGoogleClientId();
+  const redirects = needsGoogleRedirect();
   const buttonRef = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState(false);
 
@@ -53,7 +63,7 @@ const GoogleSignIn: React.FC<GoogleSignInProps> = ({ onCredential }) => {
   }, [onCredential]);
 
   useEffect(() => {
-    if (!clientId) return;
+    if (!clientId || redirects) return;
     let cancelled = false;
     loadGoogleIdentity()
       .then((google) => {
@@ -80,7 +90,7 @@ const GoogleSignIn: React.FC<GoogleSignInProps> = ({ onCredential }) => {
     return () => {
       cancelled = true;
     };
-  }, [clientId]);
+  }, [clientId, redirects]);
 
   if (!clientId || failed) return null;
 
@@ -92,15 +102,28 @@ const GoogleSignIn: React.FC<GoogleSignInProps> = ({ onCredential }) => {
         <span className="h-px flex-1 bg-white/10" />
       </div>
       <div data-google-button className="group relative h-10 overflow-hidden rounded-lg">
-        {/* hidden from assistive tech: Google's button is the real one */}
-        <div
-          aria-hidden="true"
-          className="flex h-full items-center justify-center gap-2.5 rounded-lg border border-white/10 bg-(--er-surface-primary) text-sm font-medium text-(--er-text-primary) transition-colors group-hover:border-(--er-button-primary)/50 group-hover:bg-(--er-button-primary)/10 group-focus-within:border-(--er-button-primary) group-focus-within:ring-2 group-focus-within:ring-inset group-focus-within:ring-(--er-button-primary)/40"
-        >
-          <GoogleLogo />
-          Continue with Google
-        </div>
-        <div ref={buttonRef} className="absolute inset-0 flex justify-center opacity-[0.001]" />
+        {redirects ? (
+          <button
+            type="button"
+            onClick={() => window.location.assign(prepareGoogleRedirect(joinToken))}
+            className={`${themedButton} hover:border-(--er-button-primary)/50 hover:bg-(--er-button-primary)/10`}
+          >
+            <GoogleLogo />
+            Continue with Google
+          </button>
+        ) : (
+          <>
+            {/* hidden from assistive tech: Google's button is the real one */}
+            <div
+              aria-hidden="true"
+              className={`${themedButton} group-hover:border-(--er-button-primary)/50 group-hover:bg-(--er-button-primary)/10 group-focus-within:border-(--er-button-primary) group-focus-within:ring-2 group-focus-within:ring-inset group-focus-within:ring-(--er-button-primary)/40`}
+            >
+              <GoogleLogo />
+              Continue with Google
+            </div>
+            <div ref={buttonRef} className="absolute inset-0 flex justify-center opacity-[0.001]" />
+          </>
+        )}
       </div>
     </div>
   );

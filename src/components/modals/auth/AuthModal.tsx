@@ -28,9 +28,17 @@ interface AuthModalProps {
   onClose: () => void;
   initialView?: AuthView;
   onAuthSuccess?: () => void;
+  /** the group invite being accepted, if that's what signing in is for */
+  joinToken?: string | null;
 }
 
-const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialView, onAuthSuccess }) => {
+const AuthModal: React.FC<AuthModalProps> = ({
+  isOpen,
+  onClose,
+  initialView,
+  onAuthSuccess,
+  joinToken,
+}) => {
   const form = useAuthForms({ isOpen, onClose, initialView, onAuthSuccess });
   const { view } = form;
 
@@ -168,7 +176,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialView, onA
 
         {(view.tab === 'login' ||
           (view.tab === 'register' && view.step !== 2 && !form.signupsFull && !form.emailSent)) && (
-          <GoogleSignIn onCredential={form.handleGoogle} />
+          <GoogleSignIn onCredential={form.handleGoogle} joinToken={joinToken} />
         )}
 
         {view.tab === 'login' && (

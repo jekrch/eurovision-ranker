@@ -15,6 +15,7 @@ import {
   registerStatus,
 } from '../../../utilities/api/auth';
 import { ApiError } from '../../../utilities/api/types';
+import { takeGoogleReturn } from '../../../utilities/googleRedirect';
 import { AuthTab, AuthView } from './authTypes';
 
 const SIGNUPS_FULL_MESSAGE =
@@ -22,6 +23,8 @@ const SIGNUPS_FULL_MESSAGE =
 
 // the API can still limit sign-ups to certain addresses
 const SIGNUP_DECLINED_MESSAGE = "We can't create an account for this email address right now.";
+
+const GOOGLE_FAILED_MESSAGE = "Google sign-in didn't work. Please try again.";
 
 type UseAuthFormsArgs = {
   isOpen: boolean;
@@ -152,7 +155,7 @@ export function useAuthForms({ isOpen, onClose, initialView, onAuthSuccess }: Us
   const handleGoogleError = (e: unknown) => {
     if (e instanceof ApiError) {
       if (e.kind === 'unauthorized') {
-        dispatch(setAuthError("Google sign-in didn't work. Please try again."));
+        dispatch(setAuthError(GOOGLE_FAILED_MESSAGE));
         return;
       }
       if (e.status === 409) {
@@ -178,6 +181,16 @@ export function useAuthForms({ isOpen, onClose, initialView, onAuthSuccess }: Us
       handleGoogleError(err);
     }
   };
+
+  // back from Google's page: finish signing in, or say why not
+  useEffect(() => {
+    if (!isOpen) return;
+    const result = takeGoogleReturn();
+    if (!result) return;
+    if ('credential' in result) handleGoogle(result.credential);
+    else if (result.failed === 'error') dispatch(setAuthError(GOOGLE_FAILED_MESSAGE));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOpen]);
 
   const handleResetInitiate = async (e: React.FormEvent) => {
     e.preventDefault();

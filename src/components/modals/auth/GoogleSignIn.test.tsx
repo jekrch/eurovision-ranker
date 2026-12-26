@@ -160,4 +160,33 @@ describe('signing in with Google', () => {
     expect(screen.queryByText('or')).toBeNull();
     expect(screen.getByPlaceholderText('Password')).toBeTruthy();
   });
+
+  it('finishes a sign-in that comes back from the Google page', async () => {
+    reply(200, JSON.stringify({ token: 'api-token' }));
+    const credential = `h.${btoa('{"nonce":"n1"}')}.s`;
+    window.__googleReturn = { credential, nonce: 'n1' };
+    const { onClose, store } = renderModal();
+
+    await waitFor(() => expect(onClose).toHaveBeenCalled());
+    expect(store.getState().auth.token).toBe('api-token');
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({ credential });
+  });
+
+  it('explains a return from Google that cannot be trusted', async () => {
+    window.__googleReturn = { error: 'unexpected' };
+    renderModal();
+
+    expect(await screen.findByText(/google sign-in didn't work/i)).toBeTruthy();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("uses its own button on an iPhone, without Google's script", async () => {
+    vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 (iPhone)');
+    renderModal();
+    await act(async () => {});
+
+    expect(screen.getByRole('button', { name: 'Continue with Google' })).toBeTruthy();
+    expect(loadGoogleIdentity).not.toHaveBeenCalled();
+    vi.restoreAllMocks();
+  });
 });

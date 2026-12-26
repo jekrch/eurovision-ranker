@@ -87,6 +87,32 @@
   }
   </script>
 
+  <!-- Coming back from Google sign-in, which puts its reply in the URL fragment.
+       This has to run before the analytics script, so the token is never part of
+       a URL it records, and before the theme is read from the restored URL. The
+       rest of the flow is in src/utilities/googleRedirect.ts. -->
+  <script>
+    (function (l) {
+      var reply = new URLSearchParams(l.hash.slice(1));
+      if (!reply.has('state') || !(reply.has('id_token') || reply.has('error'))) return;
+
+      var pending = null;
+      try {
+        pending = JSON.parse(localStorage.getItem('googleSignIn'));
+        localStorage.removeItem('googleSignIn');
+      } catch (e) {}
+
+      var ours =
+        pending &&
+        pending.state === reply.get('state') &&
+        Date.now() - pending.startedAt < 60 * 60 * 1000;
+      window.__googleReturn = ours
+        ? { credential: reply.get('id_token'), nonce: pending.nonce, error: reply.get('error') }
+        : { error: 'unexpected' };
+      window.history.replaceState(null, '', ours ? pending.returnTo : l.pathname + l.search);
+    })(window.location);
+  </script>
+
   <!-- gh-pages SPA decoder: pairs with public/404.html to restore deep-link URLs
        before the React bundle reads window.location. -->
   <script>

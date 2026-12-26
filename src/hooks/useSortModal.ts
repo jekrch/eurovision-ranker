@@ -42,7 +42,11 @@ export const useSorterModal = () => {
     const itemsToSort = [...unrankedItems];
     if (itemsToSort.length > 20) {
       // Take a random subset if there are too many items
-      return itemsToSort.sort(() => 0.5 - Math.random()).slice(0, 20);
+      for (let i = 0; i < 20; i++) {
+        const j = i + Math.floor(Math.random() * (itemsToSort.length - i));
+        [itemsToSort[i], itemsToSort[j]] = [itemsToSort[j]!, itemsToSort[i]!];
+      }
+      return itemsToSort.slice(0, 20);
     }
     return itemsToSort;
   }, [rankedItems, unrankedItems]);

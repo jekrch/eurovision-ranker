@@ -214,11 +214,33 @@ const AppModals: React.FC<AppModalsProps> = ({ setRefreshUrl }) => {
         </Suspense>
       )}
 
+      <JoinGroupModal
+        isOpen={!!joinGroupToken}
+        token={joinGroupToken}
+        covered={authModalOpen}
+        onClose={() => setJoinGroupToken(null)}
+        onSignInRequired={openLoginModal}
+        onJoined={() => {
+          // Sticky-tab so the Groups tab is what they see when the
+          // config modal opens.
+          try {
+            localStorage.setItem('configModalActiveTab', 'groups');
+          } catch {
+            /* ignore */
+          }
+          openConfigModalWithTab('groups');
+        }}
+      />
+
+      {/* after the invite, so signing in to accept one opens on top of it */}
       <AuthModal
         isOpen={authModalOpen}
         onClose={() => setAuthModalOpen(false)}
         initialView={authModalView}
+        joinToken={joinGroupToken}
         onAuthSuccess={() => {
+          // the invite they signed in for is waiting underneath
+          if (joinGroupToken) return;
           // Pre-seed the ConfigModal's sticky-tab storage so a first-mount
           // (modal never opened this session) still lands on Account.
           try {
@@ -242,23 +264,6 @@ const AppModals: React.FC<AppModalsProps> = ({ setRefreshUrl }) => {
           />
         </Suspense>
       )}
-
-      <JoinGroupModal
-        isOpen={!!joinGroupToken}
-        token={joinGroupToken}
-        onClose={() => setJoinGroupToken(null)}
-        onSignInRequired={openLoginModal}
-        onJoined={() => {
-          // Sticky-tab so the Groups tab is what they see when the
-          // config modal opens.
-          try {
-            localStorage.setItem('configModalActiveTab', 'groups');
-          } catch {
-            /* ignore */
-          }
-          openConfigModalWithTab('groups');
-        }}
-      />
 
       <Toaster toastOptions={toastOptions} position="top-center" />
     </>
